@@ -27,6 +27,10 @@ rec {
   # Gamepad polling/latency testers: not in nixpkgs. The fork needs freesimpleguiqt for its GUI.
   gamepadla = pkgs.callPackage ./gamepadla/package.nix { };
   gamepadla-plus = pkgs.callPackage ./gamepadla/plus.nix { };
+  # Shadows nixpkgs' parabolic on purpose: nixpkgs ships the old C++ release, upstream is C# now.
+  parabolic = pkgs.callPackage ./parabolic/parabolic.nix { };
+  # Tauri frontend for yt-dlp (imsyy): prebuilt .deb, yt-dlp and Deno taken from nixpkgs.
+  yt-dlp-gui = pkgs.callPackage ./yt-dlp-gui/yt-dlp-gui.nix { };
   # Touchscreen gestures plugin, built against the Hyprland of this nixpkgs.
   hyprgrass = pkgs.callPackage ./hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.

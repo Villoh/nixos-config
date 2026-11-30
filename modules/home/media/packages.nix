@@ -64,6 +64,10 @@ in
     pkgs.ffmpeg
     pkgs.frame-media-converter
     pkgs.yt-dlp
+    # yt-dlp frontends on trial (packages/parabolic, packages/yt-dlp-gui): keep one. Both use the
+    # yt-dlp and Deno from nixpkgs, not their own downloads.
+    pkgs.parabolic
+    pkgs.yt-dlp-gui
     pkgs.imagemagick
     pkgs.img2pdf
     pkgs.tesseract

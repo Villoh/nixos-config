@@ -173,11 +173,15 @@ let
     (bind "SUPER + SHIFT + ALT + S" "screenshot" "Screenshot region (annotate)")
     (bind "SUPER + CTRL + C" "captureMenu" "Capture menu")
     (bind "SUPER + CTRL + Print" "captureToolbar" "Capture toolbar")
-    (bind "ALT + Print" "record" "Toggle screen recording")
+    # Alt turns PrtSc into Sys_Req (xkb level 2), so the Alt combos bind its keycode.
+    # Same key as the kernel's SysRq (kernel.sysrq = 1, egpu-nvidia.nix): the kernel acts
+    # only on Alt+SysRq+<letter>, so these binds are harmless unless you hold PrtSc and
+    # press a letter (B reboots, O powers off).
+    (bind "ALT + code:107" "record" "Toggle screen recording")
     (bind "SHIFT + Print" "screenshotWindow" "Screenshot window (copy and save)")
     (bind "CTRL + Print" "screenshotFull" "Screenshot full screen (copy and save)")
-    (bind "SHIFT + ALT + Print" "screenshotWindowEdit" "Screenshot window (annotate)")
-    (bind "CTRL + ALT + Print" "screenshotFullEdit" "Screenshot full screen (annotate)")
+    (bind "SHIFT + ALT + code:107" "screenshotWindowEdit" "Screenshot window (annotate)")
+    (bind "CTRL + ALT + code:107" "screenshotFullEdit" "Screenshot full screen (annotate)")
     (bind "SUPER + Print" "colorPicker" "Color picker")
     (bind "SUPER + CTRL + Print" "ocr" "OCR region")
 

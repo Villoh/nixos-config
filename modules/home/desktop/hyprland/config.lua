@@ -35,6 +35,9 @@ hl.config({
 hl.unbind("SUPER + CTRL + H")
 hl.unbind("SUPER + CTRL + J")
 hl.unbind("SUPER + CTRL + K")
+-- DMS's ALT+Print (dms screenshot window): shell-binds.nix binds that key as code:107, so
+-- the automatic unbind misses it and both would fire.
+hl.unbind("ALT + Print")
 
 -- Passthrough for the Windows VM (windows-vm) or any remote desktop: SUPER+F12 turns every other
 -- Hyprland bind off, so SUPER combos reach the focused window; press it again to get them back.
@@ -44,9 +47,11 @@ local function vm_keys(submap, message)
     hl.dispatch(hl.dsp.exec_cmd("dms ipc call toast info '" .. message .. "'"))
   end
 end
-hl.bind("SUPER + F12", vm_keys("vm", "Keys go to the window: SUPER+F12 to leave"))
+hl.bind("SUPER + F12", vm_keys("vm", "Keys go to the window: SUPER+F12 to leave"),
+  { description = "VM passthrough: keys go to the window" })
 hl.define_submap("vm", function()
-  hl.bind("SUPER + F12", vm_keys("reset", "Keys back to Hyprland"))
+  hl.bind("SUPER + F12", vm_keys("reset", "Keys back to Hyprland"),
+    { description = "VM passthrough: keys back to Hyprland" })
 end)
 
 -- Cycle through the windows of the workspace and raise the focused one.

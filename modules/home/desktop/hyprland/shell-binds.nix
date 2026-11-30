@@ -55,7 +55,7 @@ let
         captureMenu = ipc "quickCapture toggle";
         # Screen Capture Toolbar plugin.
         captureToolbar = ipc "screenCaptureToolbar toggle";
-        record = ipc "quickCapture recordToggle region";
+        record = ipc "quickCapture recordToggleMode region";
         colorPicker = ipc "color-picker toggle";
         audioPanel = "${ccPanel} audioOutput";
         bluetoothPanel = "${ccPanel} bluetooth";
@@ -173,15 +173,13 @@ let
     (bind "SUPER + SHIFT + ALT + S" "screenshot" "Screenshot region (annotate)")
     (bind "SUPER + CTRL + C" "captureMenu" "Capture menu")
     (bind "SUPER + CTRL + Print" "captureToolbar" "Capture toolbar")
-    # Alt turns PrtSc into Sys_Req (xkb level 2), so the Alt combos bind its keycode.
-    # Same key as the kernel's SysRq (kernel.sysrq = 1, egpu-nvidia.nix): the kernel acts
-    # only on Alt+SysRq+<letter>, so these binds are harmless unless you hold PrtSc and
-    # press a letter (B reboots, O powers off).
-    (bind "ALT + code:107" "record" "Toggle screen recording")
+    # No Alt with PrtSc: the kernel's SysRq handler swallows Alt+PrtSc and re-injects it
+    # on Alt release, so Hyprland never sees the combo with its modifiers.
+    (bind "SHIFT + CTRL + Print" "record" "Toggle screen recording")
     (bind "SHIFT + Print" "screenshotWindow" "Screenshot window (copy and save)")
     (bind "CTRL + Print" "screenshotFull" "Screenshot full screen (copy and save)")
-    (bind "SHIFT + ALT + code:107" "screenshotWindowEdit" "Screenshot window (annotate)")
-    (bind "CTRL + ALT + code:107" "screenshotFullEdit" "Screenshot full screen (annotate)")
+    (bind "SUPER + SHIFT + Print" "screenshotWindowEdit" "Screenshot window (annotate)")
+    (bind "SUPER + SHIFT + CTRL + Print" "screenshotFullEdit" "Screenshot full screen (annotate)")
     (bind "SUPER + Print" "colorPicker" "Color picker")
     (bind "SUPER + CTRL + Print" "ocr" "OCR region")
 

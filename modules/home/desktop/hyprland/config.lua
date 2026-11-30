@@ -35,8 +35,8 @@ hl.config({
 hl.unbind("SUPER + CTRL + H")
 hl.unbind("SUPER + CTRL + J")
 hl.unbind("SUPER + CTRL + K")
--- DMS's ALT+Print (dms screenshot window): shell-binds.nix binds that key as code:107, so
--- the automatic unbind misses it and both would fire.
+-- DMS's ALT+Print (dms screenshot window): nothing replaces it, and the kernel re-injects
+-- Alt+PrtSc after a SysRq sequence, which would fire a stray screenshot.
 hl.unbind("ALT + Print")
 
 -- Passthrough for the Windows VM (windows-vm) or any remote desktop: SUPER+F12 turns every other

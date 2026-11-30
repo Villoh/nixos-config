@@ -11,8 +11,13 @@
 # snapshots if that gets too big or too slow.
 # Needs modules/nixos/services/docker.nix, the docker group and /dev/kvm.
 let
-  # `username` and `disk` are only applied when Windows is installed: changing them later
-  # means `windows-vm reset`. `ram` and `cores` apply to a new container (`windows-vm remove`).
+  # `username` is only applied when Windows is installed: changing it later means
+  # `windows-vm reset`. `ram`, `cores` and a larger `disk` apply to a new container
+  # (`windows-vm remove`): dockur grows ~/.windows/data.img, a sparse file, and the new space
+  # shows as unallocated until C: is extended inside Windows. Shrinking needs a reset.
+  # A disk cannot shrink: to go down from a larger size, set the smaller one here, then
+  # `windows-vm restore <checkpoint of that size> --yes` and `windows-vm remove`. The full
+  # dotfiles profile (winget/scoop/mise) did not fit in 64G; it needed 160G.
   username = "mikel";
   ram = "8G";
   cores = "4";
@@ -212,7 +217,7 @@ let
           exit
           ;;
         reset)
-          # Forgets the installed Windows (needed to change the username or disk size). An ISO
+          # Forgets the installed Windows (needed to change the username or shrink the disk). An ISO
           # left over from an unfinished install is kept; dockur deletes it once Windows is set up.
           read -r -p "Delete the Windows VM and its disk in ~/.windows? [y/N] " answer
           [ "$answer" = y ] || exit 1

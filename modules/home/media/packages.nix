@@ -57,10 +57,7 @@ in
     pkgs.recordly
     # Simple Wayland recorder that writes GIF directly.
     pkgs.kooha
-    # Video editors on trial: keep one, drop the other. Resolve is unfree; nixpkgs downloads
-    # its ~4 GB installer from Blackmagic at build time.
     pkgs.kdePackages.kdenlive
-    pkgs.davinci-resolve
     pkgs.ffmpeg
     pkgs.frame-media-converter
     pkgs.yt-dlp

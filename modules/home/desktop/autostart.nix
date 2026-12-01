@@ -26,7 +26,6 @@ let
         "anomaly.hex"
         "zapfast"
         "serein"
-        "filen\\x2ddesktop"
         "tunnelagent"
         "org.kde.kdeconnect.daemon"
       ]
@@ -80,17 +79,6 @@ in
       Name=Serein
       Comment=Start Serein at login
       Exec=${lib.getExe pkgs.serein-bin} --start-minimized
-      StartupNotify=false
-      Terminal=false
-    '';
-    "autostart/filen-desktop.desktop".text = ''
-      [Desktop Entry]
-      Type=Application
-      Name=Filen Desktop
-      Comment=Start Filen Desktop at login
-      # The home profile one: it is built with Electron 43 (../cloud/packages.nix); the
-      # default pkgs.filen-desktop crashes on load with Electron 45.
-      Exec=${config.home.path}/bin/filen-desktop
       StartupNotify=false
       Terminal=false
     '';

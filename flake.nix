@@ -140,8 +140,10 @@
     # modules/nixos/core/nix.nix) only holds the build against the nixpkgs its own flake.lock pins,
     # and only for some commits. Before `nixup update kopuz`, check that the new head is cached
     # (narinfo of the kopuz output at kopuz.cachix.org), or it compiles about 2,200 derivations.
+    # Fetched as git with submodules, not as `github:`: its CI builds from a checkout, so the
+    # `github:` tarball (no apps/ submodules) gives other store paths and never hits that cache.
     kopuz = {
-      url = "github:Kopuz-org/kopuz";
+      url = "git+https://github.com/Kopuz-org/kopuz?submodules=1";
     };
 
     # Affinity v3 on Wine. No nixpkgs follows on purpose: cache.forall.systems (see

@@ -213,7 +213,11 @@ let
   ) (directions // vimDirections)
   ++ [
     # Apps by desktop id or command; the ones with a role are in shell-binds.nix.
-    # SUPER+SHIFT+N stays the DMS notepad toggle.
+    # DMS notepad expand: SUPER+N is its toggle; Shift is for apps, so expand is on Alt+E
+    # (SUPER+SHIFT+N is unbound in config.lua).
+    # Night mode is also DMS's SUPER+ALT+N; declared here so the keys it shares are visible.
+    (exec "SUPER + ALT + N" "Night mode" "dms ipc call night toggle")
+    (exec "SUPER + ALT + E" "Notepad: expand" "dms ipc call notepad toggleExpand")
     (exec "SUPER + SHIFT + ALT + B" "Private browser window" "${BROWSER} --private-window")
     (exec "SUPER + SHIFT + ALT + M" "New mail" "xdg-open mailto:")
     (exec "SUPER + SHIFT + Q" "Calculator" "qalculate-qt")
@@ -232,6 +236,8 @@ let
     # starts the VM directly, and closing its window shuts it down.
     (exec "SUPER + SHIFT + W" "Windows VM" "windows-vm launcher")
     (exec "SUPER + SHIFT + ALT + W" "Windows VM: start" "windows-vm launch")
+    # V for VPN (Alt: Shift is for apps): search and connect a profile (DMS plugin ./dms/ovpn, backed by the chezmoi `ovpn` script).
+    (exec "SUPER + ALT + V" "OpenVPN" "dms ipc call ovpn show")
     # P for PlayStation: the form of the low-latency ezcap401 view (modules/home/desktop/game-capture.nix).
     (exec "SUPER + SHIFT + P" "Game capture" "game-capture launcher")
     (exec "SUPER + SHIFT + ALT + P" "Capture audio: toggle" "capture-audio")

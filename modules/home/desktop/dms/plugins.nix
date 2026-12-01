@@ -66,6 +66,12 @@
         enable = true;
         src = ./windows-vm;
       };
+      # Local: connect/disconnect menu for the `ovpn` script (chezmoi, ~/.local/bin/ovpn).
+      # Open it with `dms ipc call ovpn show` (SUPER+ALT+V in hyprland/default.nix).
+      ovpn = {
+        enable = true;
+        src = ./ovpn;
+      };
       # Not in the registry. Installed only: dms-glass (./profiles.nix) turns it on for the
       # liquid-* profiles and off for the rest.
       liquidGlassBar = {

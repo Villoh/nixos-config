@@ -35,6 +35,8 @@ hl.config({
 hl.unbind("SUPER + CTRL + H")
 hl.unbind("SUPER + CTRL + J")
 hl.unbind("SUPER + CTRL + K")
+-- DMS's notepad expand moved to SUPER+ALT+E (default.nix; SUPER+ALT+N is night mode): Shift is for apps.
+hl.unbind("SUPER + SHIFT + N")
 -- DMS's ALT+Print (dms screenshot window): nothing replaces it, and the kernel re-injects
 -- Alt+PrtSc after a SysRq sequence, which would fire a stray screenshot.
 hl.unbind("ALT + Print")

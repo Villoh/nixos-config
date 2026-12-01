@@ -216,9 +216,10 @@
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
     # Agent CLIs (claude-code, codex, omp, opencode2, ...) and claude-desktop (official .deb repackaged, daily-updated).
+    # No nixpkgs follows on purpose: cache.numtide.com (see modules/nixos/core/nix.nix) only holds the
+    # builds against its own pinned nixpkgs; following ours compiles omp and the other agent CLIs.
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # PENDING: cache. Off while the modules use arca-bin (packages/prebuilt): uncomment it

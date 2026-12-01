@@ -88,7 +88,7 @@
     };
 
     goopdl = {
-      url = "github:Villoh/goopdl/v2.0.3";
+      url = "github:Villoh/goopdl/v2.0.4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -124,7 +124,7 @@
     };
 
     ytm-player = {
-      url = "github:peternaame-boop/ytm-player/v2.2.0";
+      url = "github:peternaame-boop/ytm-player/v2.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -132,7 +132,7 @@
     # No nixpkgs follows on purpose: its CI cache (sonora.cachix.org, see modules/nixos/core/nix.nix)
     # only matches the build against the nixpkgs its own flake.lock pins.
     sonora = {
-      url = "github:sonorahq/sonora/v0.50.3";
+      url = "github:sonorahq/sonora/v0.51.0";
     };
 
     # Kopuz (GPUI), following master: its tags are no use here, nixup would offer the stray v2.0
@@ -153,7 +153,7 @@
 
     # Dictation. Same rule: the handy-computer.cachix.org cache matches its own nixpkgs.
     handy = {
-      url = "github:cjpais/Handy/v0.10.1";
+      url = "github:cjpais/Handy/v0.10.2";
     };
 
     # Local voice dictation. Must follow our nixpkgs: its own pinned glibc can be older than the
@@ -200,13 +200,13 @@
 
     # Upstream flake (added after v1.1.1, so tracked on main until a release has it).
     strata = {
-      url = "github:lgse/strata/v1.2.1";
+      url = "github:lgse/strata/v1.2.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Update checker for this repo (nixup check / update); activates only with --test, --switch or --boot.
     nixup = {
-      url = "github:Villoh/nixup/v0.12.1";
+      url = "github:Villoh/nixup/v0.14.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -215,7 +215,7 @@
     # here: on 2026-11-09 it returned 404 for the path its CI says it pushed, so it builds locally.
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
-    # Only used for claude-desktop (official .deb repackaged, daily-updated).
+    # Agent CLIs (claude-code, codex, omp, opencode2, ...) and claude-desktop (official .deb repackaged, daily-updated).
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";

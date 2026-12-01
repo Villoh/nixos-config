@@ -25,7 +25,7 @@ let
         "Handy"
         "anomaly.hex"
         "zapfast"
-        "serein"
+        "yapfast"
         "tunnelagent"
         "org.kde.kdeconnect.daemon"
       ]
@@ -70,15 +70,13 @@ in
       StartupNotify=false
       Terminal=false
     '';
-    # shortcut: --start-minimized only asks for a minimize, which Hyprland ignores, so the window
-    # may still open; revisit if Serein gets a real start-in-tray on Linux.
-    "autostart/serein.desktop".text = ''
+    "autostart/yapfast.desktop".text = ''
       [Desktop Entry]
       Type=Application
       Version=1.0
-      Name=Serein
-      Comment=Start Serein at login
-      Exec=${lib.getExe pkgs.serein-bin} --start-minimized
+      Name=Yapfast
+      Comment=Start Yapfast at login
+      Exec=${lib.getExe pkgs.yapfast-bin} --background
       StartupNotify=false
       Terminal=false
     '';

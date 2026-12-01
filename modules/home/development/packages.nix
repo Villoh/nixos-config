@@ -5,36 +5,45 @@ let
   llm-agents = inputs.llm-agents.packages.${system};
 
   # Default providerPackages would build codex/opencode/grok/cursor-agent from
-  # source; claude, codex and omp come from mise (~/.config/mise/config.toml).
+  # source; the agents below come from the same input instead.
   # Electron only picks the libsecret backend on known DEs; Hyprland is not one.
   claude-desktop = llm-agents.claude-desktop.override {
     commandLineArgs = "--password-store=gnome-libsecret";
   };
 
   t3code-desktop = (llm-agents.t3code.override { providerPackages = [ ]; }).desktop;
+
+  # OpenCode v2 ships `opencode2` only; keep the `opencode` command the old mise install had.
+  opencode = pkgs.symlinkJoin {
+    name = "opencode";
+    paths = [ llm-agents.opencode2 ];
+    postBuild = "ln -sf $out/bin/opencode2 $out/bin/opencode";
+  };
 in
 {
   home.packages = with pkgs; [
-    # Editor + LSP
+    # Editor and formatters
     zed-editor
-    nil
-    nixd
     nixfmt
     nixpkgs-review
-    qt6.qtdeclarative # qmlls, qmlformat, qmllint
 
-    # LSP + linters (replace pnpm/uv globals)
+    # Language servers (rust-analyzer comes from rustup, see Languages below)
+    nil
+    nixd
+    qt6.qtdeclarative # qmlls, qmlformat, qmllint
     vtsls
-    typescript
-    typescript-language-server
+    typescript-language-server # alternative to vtsls (pi-lens, Zed)
     bash-language-server
-    vscode-langservers-extracted
-    eslint
-    oxlint
+    powershell # pwsh, which runs the PowerShell language server
+    powershell-editor-services
+    lua-language-server
     basedpyright
-    pyright
     zuban
-    pre-commit
+    ty
+    gopls
+    clang-tools # clangd, clang-format, clang-tidy
+    jdt-language-server # jdtls, used by the Claude Code Java plugin
+    csharp-ls # used by the Claude Code csharp-lsp plugin and pi-lens
 
     # Databases
     mysql84.client
@@ -45,20 +54,28 @@ in
     bruno-cli # bru
 
     # AI agents
-    # claude-code
-    # codex
+    llm-agents.claude-code
+    llm-agents.codex
+    llm-agents.omp
+    llm-agents.cli-proxy-api
+    llm-agents.prime-agent
+    llm-agents.tokscale
+    llm-agents.happy-coder # CLI (npm `happy`), not the desktop app
+    opencode
     pi-coding-agent
-    # omp
     claude-desktop
     t3code-desktop
     herdr
-    happy-coder
     openspec
     spec-kit
     graphify
     moji
 
     # CLI tools
+    pre-commit
+    gitleaks
+    bun
+    git-filter-repo
     acli
     nchat
     agent-browser
@@ -69,6 +86,10 @@ in
     android-tools
 
     # Languages + toolchains
+    # Toolchains live in ~/.rustup, not in Nix. On a new machine run once:
+    #   rustup default stable
+    #   rustup component add rust-analyzer
+    # (default stable installs cargo, clippy, rustfmt, rust-docs, rust-std and rustc.)
     rustup
     go
     gcc
@@ -95,4 +116,9 @@ in
     inputs.goopdl.packages.${system}.default
     inputs.masamune.packages.${system}.default
   ];
+
+  # The Claude Code powershell-editor-services plugin runs `Get-Module -ListAvailable
+  # PowerShellEditorServices`; the CurrentUser module path is on pwsh's default PSModulePath.
+  home.file.".local/share/powershell/Modules/PowerShellEditorServices".source =
+    "${pkgs.powershell-editor-services}/lib/powershell-editor-services/PowerShellEditorServices";
 }

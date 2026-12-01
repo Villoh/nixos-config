@@ -6,7 +6,7 @@
     "flakes"
   ];
 
-  # Upstream CI caches for sonora, kopuz, handy, llm-agents (t3code, claude-desktop) and affinity-nix. A flake
+  # Upstream CI caches for sonora, kopuz, handy, llm-agents (agent CLIs, t3code, claude-desktop) and affinity-nix. A flake
   # input's nixConfig is ignored, so they are trusted here; without them these compile from source.
   nix.settings = {
     extra-substituters = [

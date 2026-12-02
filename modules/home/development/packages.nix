@@ -24,6 +24,7 @@ in
   home.packages = with pkgs; [
     # Editor and formatters
     zed-editor
+    ttt # terminal editor, opened by the ttt.editor Herdr plugin
     nixfmt
     nixpkgs-review
 

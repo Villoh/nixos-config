@@ -28,6 +28,7 @@
       "x-scheme-handler/chrome" = [ "zen-beta.desktop" ];
       "text/html" = [ "zen-beta.desktop" ];
       "text/plain" = [ "dev.zed.Zed.desktop" ];
+      "application/json" = [ "dev.zed.Zed.desktop" ];
       "application/xhtml+xml" = [ "zen-beta.desktop" ];
       "x-scheme-handler/codex" = [ "chatgpt.desktop" ];
       "x-scheme-handler/about" = [ "zen-beta.desktop" ];

@@ -18,6 +18,7 @@
     ../../modules/nixos/services/libvirt.nix
     ../../modules/nixos/services/flatpak.nix
     ../../modules/nixos/services/printing.nix
+    ../../modules/nixos/services/nordvpn.nix
     ../../modules/nixos/services/tailscale.nix
     ../../modules/nixos/services/kdeconnect.nix
     ../../profiles/laptop.nix

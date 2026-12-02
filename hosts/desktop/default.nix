@@ -21,6 +21,7 @@
     # Optional desktop services, selected by this host rather than the profile.
     ../../modules/nixos/services/flatpak.nix
     ../../modules/nixos/services/printing.nix
+    ../../modules/nixos/services/nordvpn.nix
     ../../modules/nixos/services/tailscale.nix
     ../../modules/nixos/services/kdeconnect.nix
     # NVIDIA-only: the compositor must run on the NVIDIA GPU (not the zenbook).

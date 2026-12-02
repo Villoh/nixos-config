@@ -25,6 +25,7 @@ in
     # Editor and formatters
     zed-editor
     ttt # terminal editor, opened by the ttt.editor Herdr plugin
+    fresh-editor # terminal IDE with agent workboard
     nixfmt
     nixpkgs-review
 

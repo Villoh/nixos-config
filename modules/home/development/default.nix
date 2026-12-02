@@ -7,5 +7,6 @@
     ./codex.nix
     ./tunnel-agent.nix
     ./tern.nix
+    ./zenbu.nix
   ];
 }

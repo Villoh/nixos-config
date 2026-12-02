@@ -29,7 +29,8 @@ let
 
   tern = pkgs.writeShellApplication {
     name = "tern";
-    runtimeInputs = [ pkgs.glib ]; # gdbus
+    # gdbus; zenity draws the confirm-before-close dialog (without it Tern never closes)
+    runtimeInputs = [ pkgs.glib pkgs.zenity ];
     text = ''
       export NIX_LD_LIBRARY_PATH=${lib.makeLibraryPath libs}''${NIX_LD_LIBRARY_PATH:+:$NIX_LD_LIBRARY_PATH}
       exec "$HOME/.local/opt/tern/tern" "$@"

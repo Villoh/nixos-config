@@ -138,6 +138,14 @@
     ipv4 = {
       method = "auto";
       address1 = "192.168.1.250/32";
+      # The Wi-Fi profile (ADAMO-0922) has route-metric 100 too, the same as a wired default, and
+      # with equal metrics the kernel takes the first default route, wlo1: all traffic, NordVPN's
+      # tunnel included, left over Wi-Fi with the cable plugged in. Lower wins.
+      route-metric = 50;
+    };
+    ipv6 = {
+      method = "auto";
+      route-metric = 50;
     };
     ipv6.method = "auto";
   };

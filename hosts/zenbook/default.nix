@@ -147,7 +147,6 @@
       method = "auto";
       route-metric = 50;
     };
-    ipv6.method = "auto";
   };
 
   # One shared login appearance, imported by nixpkgs before greetd starts. Missing

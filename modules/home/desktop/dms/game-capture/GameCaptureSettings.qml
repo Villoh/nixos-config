@@ -10,7 +10,7 @@ PluginSettings {
     SelectionSetting {
         settingKey: "menuType"
         label: "Menu"
-        description: "What `game-capture launcher` and `dms ipc call gameCapture show` open. Overlay: centered over everything, closes on click outside. Window: a real floating window, so the border and rounding come from your compositor config. Dash tab: the Game capture tab of the dash. Dialog: the yad dialog, which does not need this plugin."
+        description: "What `game-capture launcher` and `dms ipc call gameCapture show` open. Overlay: centered over everything, closes on click outside. Window: a real floating window, so the border and rounding come from your compositor config. Dialog: the yad dialog, which does not need this plugin."
         options: [
             {
                 label: "Overlay",
@@ -19,10 +19,6 @@ PluginSettings {
             {
                 label: "Window",
                 value: "window"
-            },
-            {
-                label: "Dash tab",
-                value: "dash"
             },
             {
                 label: "Dialog (yad)",

@@ -10,7 +10,7 @@ PluginSettings {
     SelectionSetting {
         settingKey: "menuType"
         label: "Menu"
-        description: "What `windows-vm launcher` and `dms ipc call windowsVm show` open. Overlay: centered over everything, closes on click outside. Window: a real floating window, so the border and rounding come from your compositor config. Dash tab: the Windows VM tab of the dash. Dialog: the yad dialog (`windows-vm menu`), which does not need this plugin."
+        description: "What `windows-vm launcher` and `dms ipc call windowsVm show` open. Overlay: centered over everything, closes on click outside. Window: a real floating window, so the border and rounding come from your compositor config. Dialog: the yad dialog (`windows-vm menu`), which does not need this plugin."
         options: [
             {
                 label: "Overlay",
@@ -19,10 +19,6 @@ PluginSettings {
             {
                 label: "Window",
                 value: "window"
-            },
-            {
-                label: "Dash tab",
-                value: "dash"
             },
             {
                 label: "Dialog (yad)",

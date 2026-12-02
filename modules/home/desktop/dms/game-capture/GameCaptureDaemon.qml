@@ -9,7 +9,6 @@ import qs.Modules.Plugins
 // `dms ipc call gameCapture show` opens the menu picked in Settings -> Plugins -> Game capture:
 //   overlay (default)  a DMS modal, centered over everything
 //   window             a real floating window
-//   dash               the Game capture tab of the dash
 //   dialog             prints GAME_CAPTURE_DIALOG, so `game-capture launcher` shows its yad dialog
 PluginComponent {
     id: root
@@ -20,9 +19,6 @@ PluginComponent {
         switch (menuType) {
         case "dialog":
             return "GAME_CAPTURE_DIALOG";
-        case "dash":
-            Quickshell.execDetached(["dms", "ipc", "call", "dash", "open", "plugin_gameCapture"]);
-            break;
         case "window":
             floatWin.visible = true;
             break;

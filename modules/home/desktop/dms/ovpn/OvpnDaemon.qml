@@ -5,10 +5,15 @@ import qs.Modals.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
-// `dms ipc call ovpn show` opens a DMS modal to connect or disconnect an OpenVPN profile.
+// `dms ipc call ovpn show` opens a DMS modal with the profile manager (desktop entry and
+// SUPER+ALT+V call it).
 // Everything is done by the `ovpn` script (chezmoi: dot_local/bin/ovpn); this only shows it.
 PluginComponent {
     id: root
+
+    // The tallest the dialog has been on the servers page: its implicit height shrinks on the
+    // credentials page and the modal must not follow it.
+    property real dialogHeight: 0
 
     IpcHandler {
         target: "ovpn"
@@ -27,13 +32,16 @@ PluginComponent {
         shouldBeVisible: false
         shouldHaveFocus: true
         modalWidth: Math.min(Theme.dialogMaxWidth, screenWidth - Theme.spacingXL * 2)
-        modalHeight: contentLoader.item ? Math.min(contentLoader.item.implicitHeight, screenHeight - Theme.spacingXL * 2) : 320
+        modalHeight: Math.min(root.dialogHeight > 0 ? root.dialogHeight : 560, screenHeight - Theme.spacingXL * 2)
         onBackgroundClicked: close()
 
         content: DDialog {
             title: "OpenVPN"
-            onAccepted: form.connect()
             onRejected: modal.close()
+            onImplicitHeightChanged: {
+                if (!form.editCreds)
+                    root.dialogHeight = Math.max(root.dialogHeight, implicitHeight);
+            }
 
             OvpnForm {
                 id: form
@@ -42,29 +50,7 @@ PluginComponent {
                 pluginId: root.pluginId
                 pluginService: root.pluginService
                 transientSurfaceTracker: modal.transientSurfaceTracker
-                onDone: modal.close()
             }
-
-            actions: [
-                DButton {
-                    text: "Close"
-                    variant: "text"
-                    onClicked: modal.close()
-                },
-                DButton {
-                    text: "Disconnect"
-                    variant: "text"
-                    iconName: "link_off"
-                    enabled: form.active !== "" && !form.busy
-                    onClicked: form.disconnect()
-                },
-                DButton {
-                    text: "Connect"
-                    iconName: "vpn_key"
-                    enabled: form.selected !== "" && !form.busy
-                    onClicked: form.connect()
-                }
-            ]
         }
     }
 }

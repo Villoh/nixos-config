@@ -4,7 +4,7 @@ import qs.Common
 import qs.DCommon.Widgets
 import qs.Widgets
 
-// The pickers of `game-capture run`, shared by the overlay, the window and the dash tab. The
+// The pickers of `game-capture run`, shared by the overlay and the window. The
 // choices are kept as plugin state ("cfg"), so every surface opens with the last ones.
 Column {
     id: root

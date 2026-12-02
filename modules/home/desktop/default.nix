@@ -9,6 +9,7 @@
     ./gtk.nix
     ./mime.nix
     ./noctalia
+    ./ovpn.nix
     ./packages.nix
     ./qt.nix
     ./windows-vm.nix

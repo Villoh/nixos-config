@@ -6,7 +6,7 @@ import qs.Modals.Common
 import qs.DCommon.Widgets
 import qs.Widgets
 
-// The controls of `windows-vm`, shared by the overlay, the window and the dash tab. The choices are
+// The controls of `windows-vm`, shared by the overlay and the window. The choices are
 // kept as plugin state ("cfg"), so every surface opens with the last ones. Restore and delete are
 // confirmed here with a DMS dialog, so the script gets --yes (its own yad dialog is only for the
 // desktop actions, which have no form).

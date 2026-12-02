@@ -3,8 +3,7 @@
 # Low-latency view of the ezcap401 capture card (PS5) in mpv: raw V4L2 frames, no buffering.
 # `game-capture` is 4K60 NV12, `game-capture 1080` is 1080p120 and `game-capture menu` asks for
 # resolution, frame rate, pixel format, color range, latency, audio and fullscreen in a yad dialog.
-# The launcher (`game-capture launcher`) opens a floating DMS form instead (./dms/game-capture, also
-# a dash tab), which calls `game-capture run RES FPS FMT LAT AUDIO FS [RANGE]`; yad is the fallback.
+# The launcher (`game-capture launcher`) opens a floating DMS form instead (./dms/game-capture), which calls `game-capture run RES FPS FMT LAT AUDIO FS [RANGE]`; yad is the fallback.
 # The sound is the video-capture loopback in modules/nixos/hardware/audio.nix; the menu starts
 # or stops it. Close the window to stop. For the least latency play on the monitor on the
 # card's HDMI OUT; this view is for the PC.

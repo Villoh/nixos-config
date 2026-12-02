@@ -9,7 +9,6 @@ import qs.Modules.Plugins
 // `dms ipc call windowsVm show` opens the menu picked in Settings -> Plugins -> Windows VM:
 //   overlay (default)  a DMS modal, centered over everything
 //   window             a real floating window
-//   dash               the Windows VM tab of the dash
 //   dialog             prints WINDOWS_VM_DIALOG, so `windows-vm launcher` shows its yad dialog
 PluginComponent {
     id: root
@@ -20,9 +19,6 @@ PluginComponent {
         switch (menuType) {
         case "dialog":
             return "WINDOWS_VM_DIALOG";
-        case "dash":
-            Quickshell.execDetached(["dms", "ipc", "call", "dash", "open", "plugin_windowsVm"]);
-            break;
         case "window":
             floatWin.visible = true;
             break;

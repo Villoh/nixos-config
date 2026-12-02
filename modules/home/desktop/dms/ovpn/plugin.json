@@ -1,13 +1,19 @@
 {
     "id": "ovpn",
     "name": "OpenVPN",
-    "description": "Connect and disconnect the NetworkManager OpenVPN profiles managed by the ovpn script",
-    "version": "1.0.0",
+    "description": "Search NordVPN servers, then import, connect, disconnect and delete OpenVPN profiles through the ovpn script",
+    "version": "1.2.0",
     "author": "mikel",
     "icon": "vpn_key",
     "type": "daemon",
-    "capabilities": ["ipc"],
-    "component": "./OvpnDaemon.qml",
+    "capabilities": [
+        "ipc"
+    ],
     "requires_dms": ">=2.0.0",
-    "permissions": ["settings_read", "settings_write", "process"]
+    "permissions": [
+        "settings_read",
+        "settings_write",
+        "process"
+    ],
+    "component": "./OvpnDaemon.qml"
 }

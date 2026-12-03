@@ -30,14 +30,18 @@
   nix-update-script,
 }:
 
-# The Arch package (a plain tar.zst), used as an archive: the AppImage would need an FHS env.
+# The nightly channel's Arch package (a plain tar.zst), used as an archive: the AppImage would
+# need an FHS env. Nightlies are GitHub pre-releases, so nix-update needs --version=unstable.
 stdenv.mkDerivation (finalAttrs: {
   pname = "yapfast";
-  version = "0.4.1";
+  version = "0.5.0-nightly.20261128.22";
 
   src = fetchurl {
-    url = "https://github.com/yapfast/yapfast/releases/download/v${finalAttrs.version}/yapfast-${finalAttrs.version}-1-x86_64.pkg.tar.zst";
-    hash = "sha256-E+7XhmBphR8//V7PmMfizuuWfKzNWx5enNBYJ5si0xA=";
+    # The Arch file name spells the version "0.5.0nightly.<date>.<n>" (no dash).
+    url = "https://github.com/yapfast/yapfast/releases/download/v${finalAttrs.version}/yapfast-${
+      lib.replaceStrings [ "-" ] [ "" ] finalAttrs.version
+    }-1-x86_64.pkg.tar.zst";
+    hash = "sha256-1scg8S9EPiGiLoCNoI99KGCSstDEC4qo+Q59FndwwMM=";
   };
 
   sourceRoot = ".";
@@ -87,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
 
   meta = {
     description = "Native Discord client that stays light on memory";

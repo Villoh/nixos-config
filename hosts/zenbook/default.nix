@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 {
   # Generate this host's hardware-configuration.nix on the Zenbook before
@@ -30,6 +30,7 @@
     ./keyboard.nix
     ./touchscreen.nix
     inputs.acid-boot.nixosModules.default
+    inputs.lanzaboote.nixosModules.lanzaboote
   ];
 
   home-manager.users.mikel.imports = [ ../../modules/home/gaming ];
@@ -65,11 +66,20 @@
   # (2026-11-24). Remove once the cause is found; it makes logind noisy.
   systemd.services.systemd-logind.environment.SYSTEMD_LOG_LEVEL = "debug";
 
+  # Secure Boot via Lanzaboote (replaces the stock systemd-boot installer but keeps the
+  # systemd-boot menu). Keys live in /var/lib/sbctl and must exist before the first rebuild.
+  # Windows (WinToGo on an external SSD) is not in this menu: boot it with BootNext or the
+  # firmware menu. See docs/secure-boot.md.
   boot.loader = {
-    systemd-boot.enable = true;
-    systemd-boot.configurationLimit = 5;
+    systemd-boot.enable = lib.mkForce false;
     efi.canTouchEfiVariables = true;
   };
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    configurationLimit = 5;
+  };
+  environment.systemPackages = [ pkgs.sbctl ];
 
   # Unlocks the swap partition declared in hardware-configuration.nix; the installer
   # kept this entry in /etc/nixos/configuration.nix, which the flake does not import.

@@ -4,7 +4,9 @@
   fetchurl,
   autoPatchelfHook,
   dpkg,
+  makeWrapper,
   dbus,
+  dejavu_fonts,
   fontconfig,
   libglvnd,
   libx11,
@@ -35,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoPatchelfHook
     dpkg
+    makeWrapper
   ];
   buildInputs = [
     stdenv.cc.cc.lib
@@ -59,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out
     cp -a usr/bin usr/lib usr/share $out/
+    # alpha.7 panics on right-click (Slint 1.18.1 fallbackfont unwrap, systemfonts.rs:71) when
+    # fontique finds no font for the menu; a pinned primary font avoids it. Drop with a release
+    # that includes flectar/mail#564 if the crash is gone without it.
+    wrapProgram $out/bin/flectar-mail \
+      --set-default SLINT_DEFAULT_FONT ${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf
     # The .desktop file already points at `flectar-mail` on PATH, which is what the profile provides.
     runHook postInstall
   '';

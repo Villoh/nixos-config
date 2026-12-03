@@ -43,7 +43,7 @@ If `bootctl status` still shows `Default Entry: @saved` after removing the old s
 
 ## Zenbook: Windows To Go on an external SSD
 
-The Zenbook boots Windows (AtlasOS) from a Windows To Go SSD in a USB-NVMe enclosure behind a Thunderbolt/USB4 dock. Do not use the copy-to-`/boot` method above here: it did not work. With `EFI/Microsoft` copied to the NVMe ESP, a second `Windows Boot Manager` entry for it appeared in the firmware and booting it ended in `0xc000000e` ("A required device isn't connected or can't be accessed"). The cause was not established; the `BCD` entries were correct (partition and disk GUIDs matching the SSD). If you copied it, remove the copy and the stale entry:
+The Zenbook boots Windows (AtlasOS) from a Windows To Go SSD in a USB-NVMe enclosure behind a Thunderbolt/USB4 dock. Do not use the copy-to-`/boot` method above here: it did not work. With `EFI/Microsoft` copied to the NVMe ESP, a second `Windows Boot Manager` entry for it appeared in the firmware and booting it ended in `0xc000000e` ("A required device isn't connected or can't be accessed"). It failed twice, with the SSD at 480 Mbit/s and again at 10 Gbit/s, so the link speed is not the cause. The cause was not established; the `BCD` entries were correct (partition and disk GUIDs matching the SSD). Because of this, Windows does not appear in the systemd-boot/Lanzaboote menu. If you copied it, remove the copy and the stale entry (`<NNNN>` is the number of the entry whose path is on the NVMe ESP, never the one on the SSD's ESP):
 
 ```bash
 sudo rm -r /boot/EFI/Microsoft
@@ -51,7 +51,13 @@ nix shell nixpkgs#efibootmgr -c efibootmgr -v   # find the entry whose path is o
 nix shell nixpkgs#efibootmgr -c sh -c 'sudo "$(command -v efibootmgr)" -B -b <NNNN>'
 ```
 
-Boot Windows from its own ESP instead. The firmware already has a `Windows Boot Manager` entry that points at the SSD's ESP by PARTUUID, so it does not depend on the port or on `sda`/`sdb` letters, which change between boots. Select it once with `BootNext`; the boot after that returns to NixOS:
+Boot Windows from its own ESP instead. The firmware already has a `Windows Boot Manager` entry that points at the SSD's ESP by PARTUUID, so it does not depend on the port or on `sda`/`sdb` letters, which change between boots. `hosts/zenbook` installs a `boot-windows` command that finds that entry by PARTUUID, refuses to continue if the SSD link is not SuperSpeed, sets `BootNext` and reboots; the boot after that returns to NixOS:
+
+```bash
+sudo boot-windows
+```
+
+By hand, the equivalent is:
 
 ```bash
 nix shell nixpkgs#efibootmgr -c sh -c 'sudo "$(command -v efibootmgr)" -n <NNNN>' && reboot

@@ -79,7 +79,37 @@
     pkiBundle = "/var/lib/sbctl";
     configurationLimit = 5;
   };
-  environment.systemPackages = [ pkgs.sbctl ];
+  # `sudo boot-windows`: boot the Windows To Go SSD once, through the firmware entry that points
+  # at its own ESP. systemd-boot cannot chain-load another disk's ESP, and a copy of
+  # EFI/Microsoft under /boot fails with 0xc000000e. See docs/dual-boot-windows.md.
+  environment.systemPackages = [
+    pkgs.sbctl
+    (pkgs.writeShellApplication {
+      name = "boot-windows";
+      runtimeInputs = [
+        pkgs.efibootmgr
+        pkgs.gawk
+        pkgs.util-linux
+      ];
+      text = ''
+        esp=3b30f580-380a-4a52-a1d8-e37f2d6d1a5b # PARTUUID of the SSD's ESP
+        [ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+
+        entry=$(efibootmgr -v | awk -v g="$esp" 'tolower($0) ~ g && /Windows Boot Manager/ { print substr($1, 5, 4); exit }')
+        [ -n "$entry" ] || { echo "no firmware entry for the Windows ESP $esp" >&2; exit 1; }
+
+        # The link is negotiated at power-on; Windows dies with 0x7B when it fell back to USB 2.
+        disk=$(lsblk -no PKNAME "/dev/disk/by-partuuid/$esp")
+        usbdev=$(readlink -f "/sys/block/$disk" | grep -oE '/[0-9]+-[0-9.]+/[0-9]+-[0-9.]+:1\.0' | head -n1 | sed -E 's|/[0-9.-]+:1\.0||; s|^/||')
+        speed=$(cat "/sys/bus/usb/devices/$usbdev/speed")
+        [ "$speed" -ge 5000 ] || { echo "SSD linked at $speed Mbit/s, not SuperSpeed: reseat the cable" >&2; exit 1; }
+
+        efibootmgr -n "$entry" > /dev/null
+        echo "Booting Windows once (firmware entry $entry, SSD at $speed Mbit/s)"
+        systemctl reboot
+      '';
+    })
+  ];
 
   # Unlocks the swap partition declared in hardware-configuration.nix; the installer
   # kept this entry in /etc/nixos/configuration.nix, which the flake does not import.

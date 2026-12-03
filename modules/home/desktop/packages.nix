@@ -23,6 +23,7 @@ in
     tela-icon-theme
     fluent-icon-theme
     kdePackages.dolphin
+    krusader # two-pane commander with SFTP over KIO and a transfer queue
     kdePackages.kio-extras
     kdePackages.kde-cli-tools
     kdePackages.plasma-workspace

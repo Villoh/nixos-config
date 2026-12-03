@@ -214,8 +214,10 @@ Zenbook: an output that cannot evaluate breaks `nix flake check` for every host.
 
 `hosts/zenbook/default.nix` selects:
 
-- hostname `nixos-zenbook`, state version `26.05`, `systemd-boot` (no Secure Boot, no
-  Lanzaboote: those are desktop-only; Acid Boot is on, palette `nix-blue`);
+- hostname `nixos-zenbook`, state version `26.05`, Lanzaboote with Secure Boot enabled (keys
+  in `/var/lib/sbctl`, see [Secure Boot](secure-boot.md#zenbook-procedure-asus-zenbook-14-ux3405ca));
+  Acid Boot is on, palette `nix-blue`. Windows (To Go on an external SSD) is not in the boot menu:
+  see [Windows dual boot](dual-boot-windows.md#zenbook-windows-to-go-on-an-external-ssd);
 - the `laptop` profile: audio, Bluetooth, zswap, the desktop session (Hyprland, DMS,
   Dux Greeter), power-profiles-daemon and UPower (battery in the shell);
 - Intel `thermald`, the NVIDIA eGPU module (see below), and the optional services Docker,

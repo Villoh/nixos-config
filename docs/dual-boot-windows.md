@@ -41,6 +41,37 @@ sudo bootctl set-oneshot auto-windows && reboot
 
 If `bootctl status` still shows `Default Entry: @saved` after removing the old setting, clear the stale EFI variable with `sudo bootctl set-default ""`, then run `nh os boot .#desktop`.
 
+## Zenbook: Windows To Go on an external SSD
+
+The Zenbook boots Windows (AtlasOS) from a Windows To Go SSD in a USB-NVMe enclosure behind a Thunderbolt/USB4 dock. Do not use the copy-to-`/boot` method above here: it did not work. With `EFI/Microsoft` copied to the NVMe ESP, a second `Windows Boot Manager` entry for it appeared in the firmware and booting it ended in `0xc000000e` ("A required device isn't connected or can't be accessed"). The cause was not established; the `BCD` entries were correct (partition and disk GUIDs matching the SSD). If you copied it, remove the copy and the stale entry:
+
+```bash
+sudo rm -r /boot/EFI/Microsoft
+nix shell nixpkgs#efibootmgr -c efibootmgr -v   # find the entry whose path is on the NVMe ESP
+nix shell nixpkgs#efibootmgr -c sh -c 'sudo "$(command -v efibootmgr)" -B -b <NNNN>'
+```
+
+Boot Windows from its own ESP instead. The firmware already has a `Windows Boot Manager` entry that points at the SSD's ESP by PARTUUID, so it does not depend on the port or on `sda`/`sdb` letters, which change between boots. Select it once with `BootNext`; the boot after that returns to NixOS:
+
+```bash
+nix shell nixpkgs#efibootmgr -c sh -c 'sudo "$(command -v efibootmgr)" -n <NNNN>' && reboot
+```
+
+The firmware boot menu (`Esc`) also lists the SSD, as `Windows Boot Manager (<model>)`. Pick that one, not the one named after the NVMe.
+
+This works with Secure Boot on: the Windows boot manager is signed by Microsoft and `sbctl enroll-keys --microsoft` puts those certificates in `db`.
+
+Limits seen on this machine:
+
+- **The USB link must be SuperSpeed.** When the SSD had fallen back to the USB 2.0 branch of the dock (480 Mbit/s, bus 3 in `lsusb -t`), Windows died with `INACCESSIBLE_BOOT_DEVICE (0x7B)`; at 10 Gbit/s it boots. The link is negotiated at power-on. Before booting Windows, check that the speed reads `10000` and reseat the cable if it does not (`<dev>` is the USB device of the SSD bridge, found with `lsusb -t`):
+
+  ```bash
+  cat /sys/bus/usb/devices/<dev>/speed
+  ```
+
+- After failed boots Windows goes straight to Automatic Repair without trying to boot. Press `Enter` and choose to continue to Windows.
+- **Shutdown and restart hang on a black screen** and the machine has to be powered off with the button. Cause not established (seen with and without the eGPU). The SSD holds the running system's NTFS, so avoid forced power-offs when you can, and never mount that volume read-write from Linux; mount it read-only if you need to look at it.
+
 ## GRUB with os-prober (alternative)
 
 GRUB can probe other disks and add Windows to its menu during bootloader

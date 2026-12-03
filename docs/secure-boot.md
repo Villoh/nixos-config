@@ -132,6 +132,56 @@ The Lanzaboote guide's own remedy for an empty `dbx` is to restore the firmware'
 
 If `bootctl status` still shows `Default Entry: @saved` from the old setting, clear the EFI variable with `sudo bootctl set-default ""` (an empty ID unsets it, per `man bootctl`). Lanzaboote's default is `nixos-*`, which selects the newest generation.
 
+### Zenbook procedure (ASUS Zenbook 14 UX3405CA)
+
+Lanzaboote is also configured in `hosts/zenbook/default.nix` (same input, `boot.lanzaboote` with `configurationLimit = 5`, `pkgs.sbctl`). Secure Boot is enabled there (`bootctl status`: `Secure Boot: enabled (user)`, `sbctl status` vendor keys `microsoft`). Differences from the desktop:
+
+- The firmware shipped in User Mode (`Platform Mode: Deployed`, `PK` source `Factory`, a populated `dbx`), so it had to be put in Setup Mode before enrolling. On the desktop it was already in Setup Mode.
+- The flake attribute is `.#zenbook`, not `.#desktop`. Check `hostname` before running `nh os boot`.
+
+Steps, in this order (Secure Boot stays off until step 7):
+
+1. Back up the ESP: `sudo tar -czf ~/esp-backup.tar.gz -C /boot .`
+2. Create the keys before the first rebuild and move the backup to encrypted external storage; never commit it:
+
+   ```bash
+   nix shell nixpkgs#sbctl -c sh -c 'sudo "$(command -v sbctl)" create-keys'
+   sudo tar -czf ~/sbctl-keys-backup.tar.gz -C /var/lib sbctl
+   ```
+
+3. Install Lanzaboote without activating it, then verify. `sbctl` is not in `PATH` until the generation is active:
+
+   ```bash
+   nh os boot .#zenbook
+   nix shell nixpkgs#sbctl -c sh -c 'sudo "$(command -v sbctl)" verify'
+   ```
+
+   `BOOTX64.EFI`, `systemd-bootx64.efi` and `EFI/Linux/nixos-generation-*.efi` must be signed. `EFI/nixos/kernel-*.efi` and `systemd-boot-fallbackx64.efi` are expected to be unsigned (see step 3 of the desktop procedure).
+
+4. Reboot with Secure Boot still off. `bootctl status` must show `Current Entry: nixos-generation-N-*.efi` and `Current Stub: lanzastub`. Then remove the stale systemd-boot entries. `/boot` is mode `0077`, so the shell cannot expand the glob; let root do it (zsh otherwise fails with `no matches found` and `rm` never runs):
+
+   ```bash
+   sudo sh -c 'rm /boot/loader/entries/nixos-*.conf'
+   ```
+
+5. BIOS (`F2`, then `F7`): `Security` > `Secure Boot` > `Expert Key Management`. Open `Platform Key (PK)` and delete only the PK. This puts the firmware in Setup Mode and keeps `KEK`, `db` and `dbx`. Do **not** use `Reset To Setup Mode` on that page: its help text says it deletes all Secure Boot key databases from NVRAM, which would include `dbx` (not tried). Save with `F10`; with Setup Mode on, NixOS still boots.
+6. In NixOS, check `sudo sbctl status` (`Setup Mode: Enabled`) and enroll. Plain `enroll-keys` stops with `File is immutable` on `KEK` and `db` because `efivarfs` marks them immutable:
+
+   ```bash
+   sudo sbctl enroll-keys --microsoft --ignore-immutable
+   ```
+
+   `--ignore-immutable` is required. `--firmware-builtin` is left out on purpose (the desktop note about duplicate entries applies). `sbctl status` keeps saying `Setup Mode: Enabled` until the next reboot even though `PK`, `KEK` and `db` are already written; after rebooting it reads `Setup Mode: Disabled`.
+7. In the BIOS, `Secure Boot Control` must be `Enabled`. Confirm with `bootctl status` (`Secure Boot: enabled (user)`).
+
+Checked on this machine with Secure Boot on:
+
+- The Windows To Go boot manager (Microsoft-signed) boots through `BootNext`; see [Windows dual boot](./dual-boot-windows.md).
+- Hibernate and resume work. The kernel (6.18.65) keeps `/sys/kernel/security/lockdown` at `[none]` with Secure Boot on (`CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y`), so hibernation is not blocked. Re-check this after a kernel change.
+- `dbx` is untouched after enrolling.
+
+**Rollback:** set `Secure Boot Control` to `Disabled` in the BIOS. The signed generations keep booting with it off. Not done yet: a BIOS administrator password, without which anyone can switch Secure Boot off from the firmware.
+
 ## Option B: systemd-boot with manual `sbctl` signing
 
 This keeps `boot.loader.systemd-boot.enable = true`, with no Lanzaboote input. Add `pkgs.sbctl` to `environment.systemPackages`, keep Secure Boot disabled, and install that configuration. Create keys, identify the actual loader and kernel EFI paths using `bootctl status` and `bootctl list`, then sign them:

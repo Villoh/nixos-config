@@ -78,7 +78,6 @@ in
     gitleaks
     bun
     git-filter-repo
-    acli
     nchat
     agent-browser
     ctx7

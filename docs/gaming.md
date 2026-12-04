@@ -181,12 +181,22 @@ with default (higher) values, so re-apply them; back up `Saved/Config` before de
 The specialisation also installs `epic-games-launcher` (new EGLv2; data in
 `~/.local/share/com.epicgames.eglv2`, own GE-Proton10-34). It works, with two caveats:
 
-- **DualSense:** GE-Proton10-34 ships `libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`, while
-  the NixOS `libSDL3` that `winebus` loads needs `V_1.10.0`. `winebus` logged `Failed loading SDL3
+- **DualSense:** GE-Proton10-34 puts its own `libxkbcommon` first in `LD_LIBRARY_PATH` (the file is
+  `libxkbcommon.so.0.9.2`, which provides symbols up to `V_1.9.0`), while the nixpkgs `libSDL3`
+  that `winebus` loads in the launcher's FHS sandbox needs `V_1.10.0`. `winebus` logged `Failed loading SDL3
   library`, the service died (error 1053) and no controller reached the game. The module starts
   the launcher with `LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` and `PROTON_PREFER_SDL=1`
   (`epic-games-launcher.override { extraEnv = ... }`). The pad then arrives as a generic SDL
   gamepad (`is_gamepad 1`) and the game shows **Xbox glyphs**.
 - Without `PROTON_PREFER_SDL=1` it fails even with the preload: the raw `hidraw` path breaks in
   `plugplay` (`Failed to create or open device ... 0xe000020b`), also in a fresh prefix.
-- Heroic's GE-Proton does not show this problem. The reason was not measured.
+- Heroic does not show this problem because `umu` runs Proton inside Steam Linux Runtime 4
+  (`~/.local/share/umu/steamrt4`): `winebus` loads that runtime's `libSDL3`, which needs
+  `libxkbcommon` only up to `V_1.0.0`, and the pad arrives as a raw DualSense (PlayStation
+  glyphs). Measured on the running `winebus` process (mapped libraries, environment), with
+  `objdump -T`, and in Heroic's prefix registry: the DualSense node
+  `USB\VID_054C&PID_0CE6&MI_03\256&4C:...` is complete (`HIDClass`, `Service=winehid`, a `HID\`
+  child) with neither `PROTON_PREFER_SDL` nor `PROTON_DISABLE_HIDRAW` set. That is the same device
+  ID that failed with `0xe000020b` in the Epic launcher's GE-Proton10-34, so the ID itself (colons
+  included) is not the problem; the hidraw failure looks specific to that older Proton or its
+  sandbox (not verified).

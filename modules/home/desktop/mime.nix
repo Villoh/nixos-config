@@ -23,23 +23,23 @@
       # Strata browses trash:/// but its .desktop doesn't declare the scheme.
       "x-scheme-handler/trash" = [ "io.github.lgse.Strata.desktop" ];
       "application/pdf" = [ "okularApplication_pdf.desktop" ];
-      "x-scheme-handler/http" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/https" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/chrome" = [ "zen-beta.desktop" ];
-      "text/html" = [ "zen-beta.desktop" ];
+      "x-scheme-handler/http" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/https" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/chrome" = [ "brave-origin.desktop" ];
+      "text/html" = [ "brave-origin.desktop" ];
       "text/plain" = [ "dev.zed.Zed.desktop" ];
       "application/json" = [ "dev.zed.Zed.desktop" ];
-      "application/xhtml+xml" = [ "zen-beta.desktop" ];
+      "application/xhtml+xml" = [ "brave-origin.desktop" ];
       "x-scheme-handler/codex" = [ "chatgpt.desktop" ];
-      "x-scheme-handler/about" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/unknown" = [ "zen-beta.desktop" ];
+      "x-scheme-handler/about" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/unknown" = [ "brave-origin.desktop" ];
     };
 
     associations.added = {
-      "x-scheme-handler/http" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/https" = [ "zen-beta.desktop" ];
-      "text/html" = [ "zen-beta.desktop" ];
-      "x-scheme-handler/chrome" = [ "zen-beta.desktop" ];
+      "x-scheme-handler/http" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/https" = [ "brave-origin.desktop" ];
+      "text/html" = [ "brave-origin.desktop" ];
+      "x-scheme-handler/chrome" = [ "brave-origin.desktop" ];
     };
   };
 }

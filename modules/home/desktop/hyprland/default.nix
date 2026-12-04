@@ -218,7 +218,7 @@ let
     # Night mode is also DMS's SUPER+ALT+N; declared here so the keys it shares are visible.
     (exec "SUPER + ALT + N" "Night mode" "dms ipc call night toggle")
     (exec "SUPER + ALT + E" "Notepad: expand" "dms ipc call notepad toggleExpand")
-    (exec "SUPER + SHIFT + ALT + B" "Private browser window" "${BROWSER} --private-window")
+    (exec "SUPER + SHIFT + ALT + B" "Private browser window" "${BROWSER} --incognito")
     (exec "SUPER + SHIFT + ALT + M" "New mail" "xdg-open mailto:")
     (exec "SUPER + SHIFT + Q" "Calculator" "qalculate-qt")
     (exec "SUPER + SHIFT + T" "System monitor" "${TERMINAL} -e btop")

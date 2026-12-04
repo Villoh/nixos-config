@@ -4,7 +4,7 @@ let
   sessionVariables = {
     EDITOR = "zeditor";
     VISUAL = "zeditor";
-    BROWSER = "zen-beta";
+    BROWSER = "brave-origin";
     TERMINAL = "ghostty";
     EXPLORER = "strata";
     PAGER = "less";

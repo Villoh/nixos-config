@@ -24,6 +24,7 @@
 # One-time steps are manual: `sudo easy-anti-cheat-enroll-ca` (dry run; `--execute` appends the
 # CachyOS EAC CA to the Secure Boot `db`), then `nh os boot` once to copy the chain to the ESP.
 let
+  cfg = config.easyAntiCheat;
   eac = pkgs.cachyosKernels;
   eacPackages = eac.linuxPackages-cachyos-eac;
   # Upstream throws when nixpkgs has no NVIDIA userspace of the signed module's exact version.
@@ -40,8 +41,8 @@ let
 
   # Copies the CachyOS-signed boot chain to the ESP, after Lanzaboote's own install hook.
   # Adapted from patrickhaahr/nixos-config#41 (MIT, Copyright (c) 2026 patrickhaahr). Unlike that
-  # one it leaves BootOrder and the default entry alone: Lanzaboote stays the default boot and this
-  # chain only runs when `boot-eac` asks for it once.
+  # one it leaves BootOrder and the default entry alone unless `easyAntiCheat.bootByDefault` is on:
+  # Lanzaboote stays the default boot and this chain only runs when `boot-eac` asks for it once.
   installEntry = pkgs.writeShellApplication {
     name = "install-eac-entry";
     runtimeInputs = with pkgs; [
@@ -49,7 +50,9 @@ let
       diffutils
       efibootmgr
       gnugrep
+      gnused
       sbsigntool
+      systemd
       util-linux
     ];
     text = ''
@@ -93,6 +96,27 @@ let
           --label "$label" \
           --loader '\EFI\cachyos-eac\systemd-bootx64.efi'
       fi
+    ''
+    + lib.optionalString cfg.bootByDefault ''
+
+      # Boot the CachyOS chain by default. The entry goes first in BootOrder so the firmware starts
+      # CachyOS's systemd-boot. Nothing is changed unless the firmware entry exists, and BootOrder
+      # is only touched after the default entry is set. Lanzaboote's loader reads the same
+      # LoaderEntryDefault, so `boot-normal` sets a one-shot entry to get back to the normal system.
+      boot_list=$(efibootmgr)
+      num=$(sed -n "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} \+$label\b.*/\1/p" <<< "$boot_list" | head -n1)
+      [ -n "$num" ] || {
+        echo "easy-anti-cheat: no \"$label\" firmware entry, BootOrder left as it was" >&2
+        exit 1
+      }
+      bootctl --esp-path="$esp" set-default ${entry}
+      order=$(sed -n 's/^BootOrder: //p' <<< "$boot_list")
+      new=$num
+      IFS=, read -ra ids <<< "$order"
+      for id in "''${ids[@]}"; do
+        [ "$id" = "$num" ] || new="$new,$id"
+      done
+      [ "$order" = "$new" ] || efibootmgr --quiet --bootorder "$new"
     '';
   };
 
@@ -108,7 +132,7 @@ let
       [ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
 
       boot_list=$(efibootmgr)
-      num=$(sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} CachyOS EAC\b.*/\1/p' <<< "$boot_list" | head -n1)
+      num=$(sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\} \+CachyOS EAC\b.*/\1/p' <<< "$boot_list" | head -n1)
       [ -n "$num" ] || {
         echo 'no "CachyOS EAC" firmware entry: the boot loader install (nh os boot) creates it' >&2
         exit 1
@@ -120,6 +144,47 @@ let
       bootctl set-oneshot ${entry} || echo 'note: no one-shot entry set; pick "CachyOS (EAC)" in the menu' >&2
 
       echo "Booting CachyOS (EAC) once (firmware entry $num)"
+      systemctl reboot
+    '';
+  };
+
+  # Counterpart of boot-eac when the CachyOS chain is the default: start Lanzaboote's boot manager
+  # once, on the newest generation. Lanzaboote's loader also honours LoaderEntryDefault (the EAC
+  # entry), so a one-shot entry is needed on top of BootNext.
+  bootNormal = pkgs.writeShellApplication {
+    name = "boot-normal";
+    runtimeInputs = with pkgs; [
+      coreutils
+      efibootmgr
+      findutils
+      gnugrep
+      gnused
+      systemd
+    ];
+    text = ''
+      [ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+
+      esp=${lib.escapeShellArg esp}
+      # Lanzaboote's entries are EFI/Linux/nixos-generation-<N>-<hash>.efi; specialisations have a
+      # longer name and are skipped. The newest generation is the one its menu lists first.
+      gen=$(find "$esp/EFI/Linux" -maxdepth 1 -name 'nixos-generation-*.efi' -printf '%f\n' \
+        | grep -E '^nixos-generation-[0-9]+-[0-9a-z]+\.efi$' | sort -t- -k3,3n | tail -n1 || true)
+      [ -n "$gen" ] || {
+        echo "no nixos-generation-*.efi under $esp/EFI/Linux" >&2
+        exit 1
+      }
+
+      boot_list=$(efibootmgr -v)
+      num=$(grep -iF '\EFI\systemd\systemd-bootx64.efi' <<< "$boot_list" | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\).*/\1/p' | head -n1)
+      [ -n "$num" ] || {
+        echo "no firmware entry for Lanzaboote's systemd-boot (EFI\systemd\systemd-bootx64.efi)" >&2
+        exit 1
+      }
+
+      bootctl --esp-path="$esp" set-oneshot "$gen"
+      efibootmgr --quiet --bootnext "$num"
+
+      echo "Booting the normal system once ($gen, firmware entry $num)"
       systemctl reboot
     '';
   };
@@ -363,138 +428,152 @@ in
 {
   imports = [ inputs.nix-cachyos-kernel.nixosModules.epic-eac ];
 
-  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
+  options.easyAntiCheat.bootByDefault = lib.mkEnableOption ''
+    booting the CachyOS EAC session by default: `nh os boot`/`switch` put its firmware entry first
+    in BootOrder and set it as the default loader entry. `boot-normal` then boots the normal
+    system once. Off: Lanzaboote stays the default and `boot-eac` boots the EAC session once.
+    Turning it off later does not undo it: run `sudo bootctl set-default ""` and reorder with
+    `sudo efibootmgr -o`'';
 
-  assertions = [
-    {
-      assertion = config.boot.loader.external.enable;
-      message = "easy-anti-cheat installs its boot entry after the external boot loader hook (Lanzaboote).";
-    }
-  ];
+  config = {
 
-  environment.systemPackages = [
-    bootEac
-    # boot-eac asks for the sudo password and then reboots, so it needs a terminal; the window stays
-    # open after it exits so errors can be read.
-    (pkgs.makeDesktopItem {
-      name = "boot-eac";
-      desktopName = "Reboot into Fortnite (CachyOS EAC)";
-      comment = "Boot the CachyOS Easy Anti-Cheat session once";
-      exec = "ghostty --wait-after-command=true -e boot-eac";
-      icon = "system-reboot";
-      categories = [ "System" ];
-    })
-    enrollCa
-    checkEac
-    verifySources
-  ];
+    nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
 
-  # NixOS only compares the inhibitors present in both systems, so the key must exist in the normal
-  # system too. A different value stops `switch`/`test` from moving between this session and the
-  # normal one (different kernel and modules); `nh os boot` is still fine.
-  system.switch.inhibitors.easy-anti-cheat = "normal";
-
-  # Run Lanzaboote's hook (its failure still fails the install), then copy the CachyOS chain. A
-  # failure of that second step only warns: it must never stop the normal boot loader install.
-  system.build.installBootLoader = lib.mkForce (
-    pkgs.writeShellScript "install-bootloader" ''
-      ${config.boot.loader.external.installHook} "$@" || exit
-      ${lib.getExe installEntry} "$1" || echo "warning: the CachyOS EAC boot entry was not updated" >&2
-    ''
-  );
-
-  specialisation.${specialisation}.configuration = {
-    boot = {
-      kernelPackages = lib.mkForce eacPackages;
-      kernelPatches = lib.mkForce [ ];
-
-      # Only modules CachyOS signed load: usb_oc and v4l2loopback (out-of-tree, ours) go; the NVIDIA
-      # module is CachyOS's signed build, the same version as the userspace driver. hardware.nvidia
-      # blacklists nouveau as usual.
-      extraModulePackages = lib.mkForce (lib.optional hasNvidia nvidiaModule.value);
-      kernelModules = lib.mkForce (
-        lib.filter (
-          m: !(lib.elem m [ "usb_oc" "v4l2loopback" ]) && (hasNvidia || !(lib.hasPrefix "nvidia" m))
-        ) config.boot.kernelModules
-      );
-
-      # Fallback without NVIDIA: nouveau would bind the eGPU and hang its display engine ("core
-      # notifier timeout", GSP RPC warning), blocking the greeter's Hyprland: black screen after
-      # the LUKS prompt (seen on 2026-12-04). hardware.nvidia blocks it when enabled, so block it
-      # here; with no driver bound there is no /dev/dri/egpu and Hyprland uses the iGPU.
-      blacklistedKernelModules = lib.optionals (!hasNvidia) [
-        "nouveau"
-        "nova_core"
-        "nvidiafb"
-      ];
-      initrd.availableKernelModules = lib.mkIf (!hasNvidia) (
-        lib.mkForce (
-          lib.filter (m: !(lib.hasPrefix "nvidia" m)) config.boot.initrd.availableKernelModules
-        )
-      );
-
-      # CONFIG_HIBERNATION=n; also keeps the eGPU resume units out of its initrd.
-      resumeDevice = lib.mkForce "";
-
-      # What EAC checks on the measured command line (CachyOS's eac-setup writes the same).
-      kernelParams = lib.mkAfter (
-        [
-          "lockdown=integrity"
-          "iommu.passthrough=0"
-          "intel_iommu=on"
-          "module.sig_enforce=1"
-          "sysctl.kernel.kexec_load_disabled=1"
-        ]
-        # The blacklist above is read from /etc/modprobe.d; this one also covers the first boot stage.
-        ++ lib.optional (!hasNvidia) "modprobe.blacklist=nouveau,nova_core,nvidiafb"
-      );
-      kernel.sysctl."kernel.kexec_load_disabled" = 1;
-    };
-
-    security.lsm = lib.mkForce [
-      "landlock"
-      "lockdown"
-      "yama"
-      "integrity"
-      "bpf"
+    assertions = [
+      {
+        assertion = config.boot.loader.external.enable;
+        message = "easy-anti-cheat installs its boot entry after the external boot loader hook (Lanzaboote).";
+      }
     ];
 
-    # Inside this session `nh os switch` must pick this specialisation (nh reads /etc/specialisation,
-    # which NixOS does not write) and NixOS must refuse to switch to the normal system; a new EAC
-    # kernel or NVIDIA module version needs a reboot too.
-    environment.etc."specialisation".text = specialisation;
-    system.switch.inhibitors.easy-anti-cheat = lib.mkForce (
-      "eac-${eacPackages.kernel.modDirVersion}"
-      + lib.optionalString hasNvidia "-nvidia-${nvidiaModule.value.version}"
+    environment.systemPackages = [
+      bootEac
+      # boot-eac asks for the sudo password and then reboots, so it needs a terminal; the window stays
+      # open after it exits so errors can be read.
+      (pkgs.makeDesktopItem {
+        name = "boot-eac";
+        desktopName = "Reboot into Fortnite (CachyOS EAC)";
+        comment = "Boot the CachyOS Easy Anti-Cheat session once";
+        exec = "ghostty --wait-after-command=true -e boot-eac";
+        icon = "system-reboot";
+        categories = [ "System" ];
+      })
+      enrollCa
+      checkEac
+      verifySources
+    ]
+    ++ lib.optional cfg.bootByDefault bootNormal;
+
+    # NixOS only compares the inhibitors present in both systems, so the key must exist in the normal
+    # system too. A different value stops `switch`/`test` from moving between this session and the
+    # normal one (different kernel and modules); `nh os boot` is still fine.
+    system.switch.inhibitors.easy-anti-cheat = "normal";
+
+    # Run Lanzaboote's hook (its failure still fails the install), then copy the CachyOS chain. A
+    # failure of that second step only warns: it must never stop the normal boot loader install.
+    system.build.installBootLoader = lib.mkForce (
+      pkgs.writeShellScript "install-bootloader" ''
+        ${config.boot.loader.external.installHook} "$@" || exit
+        ${lib.getExe installEntry} "$1" || echo "warning: the CachyOS EAC boot entry was not updated" >&2
+      ''
     );
 
-    # Epic's installer/service and launcher exist only in this session, not in the normal system.
-    services.epic-eac.enable = true;
-    # DualSense: GE-Proton10-34 puts its own libxkbcommon (up to V_1.9.0) first in LD_LIBRARY_PATH,
-    # but the nixpkgs libSDL3 that winebus loads in this FHS sandbox needs V_1.10.0, so winebus dies
-    # ("Failed loading SDL3 library") and no controller reaches the game. Heroic is not affected:
-    # umu runs Proton in Steam Linux Runtime 4, whose libSDL3 needs only V_1.0.0. Preloading the
-    # sandbox's own libxkbcommon fixes the launcher. The raw hidraw path still fails in plugplay
-    # (0xe000020b), so SDL is preferred: the pad shows up as an Xbox controller (Xbox glyphs).
-    environment.systemPackages = [
-      (pkgs.epic-games-launcher.override {
-        extraEnv = {
-          LD_PRELOAD = "/usr/lib64/libxkbcommon.so.0";
-          PROTON_PREFER_SDL = "1";
-        };
-      })
-    ];
+    specialisation.${specialisation}.configuration = {
+      boot = {
+        kernelPackages = lib.mkForce eacPackages;
+        kernelPatches = lib.mkForce [ ];
 
-    systemd.services.usb-oc.enable = lib.mkForce false;
+        # Only modules CachyOS signed load: usb_oc and v4l2loopback (out-of-tree, ours) go; the NVIDIA
+        # module is CachyOS's signed build, the same version as the userspace driver. hardware.nvidia
+        # blacklists nouveau as usual.
+        extraModulePackages = lib.mkForce (lib.optional hasNvidia nvidiaModule.value);
+        kernelModules = lib.mkForce (
+          lib.filter (
+            m:
+            !(lib.elem m [
+              "usb_oc"
+              "v4l2loopback"
+            ])
+            && (hasNvidia || !(lib.hasPrefix "nvidia" m))
+          ) config.boot.kernelModules
+        );
 
-    warnings = lib.optional (!hasNvidia) ''
-      easy-anti-cheat: nixpkgs has no NVIDIA userspace matching CachyOS's signed module, so the EAC
-      session runs without NVIDIA: the monitors wired to the eGPU stay off there. Pin the driver in
-      the specialisation or wait for nix-cachyos-kernel to follow.
-    '';
+        # Fallback without NVIDIA: nouveau would bind the eGPU and hang its display engine ("core
+        # notifier timeout", GSP RPC warning), blocking the greeter's Hyprland: black screen after
+        # the LUKS prompt (seen on 2026-12-04). hardware.nvidia blocks it when enabled, so block it
+        # here; with no driver bound there is no /dev/dri/egpu and Hyprland uses the iGPU.
+        blacklistedKernelModules = lib.optionals (!hasNvidia) [
+          "nouveau"
+          "nova_core"
+          "nvidiafb"
+        ];
+        initrd.availableKernelModules = lib.mkIf (!hasNvidia) (
+          lib.mkForce (lib.filter (m: !(lib.hasPrefix "nvidia" m)) config.boot.initrd.availableKernelModules)
+        );
 
-    # Fallback only: without the signed module the NVIDIA driver cannot be used at all.
-    services.xserver.videoDrivers = lib.mkIf (!hasNvidia) (lib.mkForce [ "modesetting" ]);
-    hardware.nvidia.powerManagement.enable = lib.mkIf (!hasNvidia) (lib.mkForce false);
+        # CONFIG_HIBERNATION=n; also keeps the eGPU resume units out of its initrd.
+        resumeDevice = lib.mkForce "";
+
+        # What EAC checks on the measured command line (CachyOS's eac-setup writes the same).
+        kernelParams = lib.mkAfter (
+          [
+            "lockdown=integrity"
+            "iommu.passthrough=0"
+            "intel_iommu=on"
+            "module.sig_enforce=1"
+            "sysctl.kernel.kexec_load_disabled=1"
+          ]
+          # The blacklist above is read from /etc/modprobe.d; this one also covers the first boot stage.
+          ++ lib.optional (!hasNvidia) "modprobe.blacklist=nouveau,nova_core,nvidiafb"
+        );
+        kernel.sysctl."kernel.kexec_load_disabled" = 1;
+      };
+
+      security.lsm = lib.mkForce [
+        "landlock"
+        "lockdown"
+        "yama"
+        "integrity"
+        "bpf"
+      ];
+
+      # Inside this session `nh os switch` must pick this specialisation (nh reads /etc/specialisation,
+      # which NixOS does not write) and NixOS must refuse to switch to the normal system; a new EAC
+      # kernel or NVIDIA module version needs a reboot too.
+      environment.etc."specialisation".text = specialisation;
+      system.switch.inhibitors.easy-anti-cheat = lib.mkForce (
+        "eac-${eacPackages.kernel.modDirVersion}"
+        + lib.optionalString hasNvidia "-nvidia-${nvidiaModule.value.version}"
+      );
+
+      # Epic's installer/service and launcher exist only in this session, not in the normal system.
+      services.epic-eac.enable = true;
+      # DualSense: GE-Proton10-34 puts its own libxkbcommon (up to V_1.9.0) first in LD_LIBRARY_PATH,
+      # but the nixpkgs libSDL3 that winebus loads in this FHS sandbox needs V_1.10.0, so winebus dies
+      # ("Failed loading SDL3 library") and no controller reaches the game. Heroic is not affected:
+      # umu runs Proton in Steam Linux Runtime 4, whose libSDL3 needs only V_1.0.0. Preloading the
+      # sandbox's own libxkbcommon fixes the launcher. The raw hidraw path still fails in plugplay
+      # (0xe000020b), so SDL is preferred: the pad shows up as an Xbox controller (Xbox glyphs).
+      environment.systemPackages = [
+        (pkgs.epic-games-launcher.override {
+          extraEnv = {
+            LD_PRELOAD = "/usr/lib64/libxkbcommon.so.0";
+            PROTON_PREFER_SDL = "1";
+          };
+        })
+      ];
+
+      systemd.services.usb-oc.enable = lib.mkForce false;
+
+      warnings = lib.optional (!hasNvidia) ''
+        easy-anti-cheat: nixpkgs has no NVIDIA userspace matching CachyOS's signed module, so the EAC
+        session runs without NVIDIA: the monitors wired to the eGPU stay off there. Pin the driver in
+        the specialisation or wait for nix-cachyos-kernel to follow.
+      '';
+
+      # Fallback only: without the signed module the NVIDIA driver cannot be used at all.
+      services.xserver.videoDrivers = lib.mkIf (!hasNvidia) (lib.mkForce [ "modesetting" ]);
+      hardware.nvidia.powerManagement.enable = lib.mkIf (!hasNvidia) (lib.mkForce false);
+    };
   };
 }

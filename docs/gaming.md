@@ -112,12 +112,31 @@ from the `nix-cachyos-kernel` flake input (experimental upstream; pins kernel `7
 | Specialisation `eac` | CachyOS-signed kernel, signed NVIDIA module (`620.73.04`, the nixpkgs userspace version), `lockdown=integrity`, `module.sig_enforce=1`, `services.epic-eac` and the Epic Games Launcher (`epic-games-launcher`, see below) |
 | ESP install hook | After Lanzaboote's own hook, `nh os boot`/`switch` copy the chain to `/boot/EFI/cachyos-eac`, write `loader/entries/cachyos-eac.conf` and create a `CachyOS EAC` firmware entry. `BootOrder` and the default entry are not touched. A failure only warns. `nh os test` does not run it |
 | `sudo boot-eac` | Boots the EAC chain **once** (`BootNext` plus `bootctl set-oneshot`); the next boot is Lanzaboote again. The launcher entry "Reboot into Fortnite (CachyOS EAC)" runs it in Ghostty (it asks for the sudo password, then reboots; the window stays open after the command exits) |
+| `easyAntiCheat.bootByDefault` | Option, **off** by default. On: `nh os boot`/`switch` put `CachyOS EAC` first in `BootOrder` and run `bootctl set-default cachyos-eac.conf`, so the EAC session is the normal boot, and `sudo boot-normal` boots Lanzaboote once on its newest generation |
 | `sudo easy-anti-cheat-enroll-ca` | Dry run; `--execute` appends the CachyOS EAC CA to the Secure Boot `db`. Done once on this machine; it refuses to enrol twice |
 | `sudo easy-anti-cheat-check` | Checks the running session (kernel, lockdown, enrolled CA, TPM event log). Only the EAC session should pass |
 | `easy-anti-cheat-verify-sources` | Verifies hash and GPG signature of the 5 pinned CachyOS packages |
 
 Setup, once: `sudo easy-anti-cheat-enroll-ca --execute`, then `nh os boot .#zenbook` (copies
 the chain to the ESP), then `sudo boot-eac`.
+
+### EAC session as the default boot
+
+Set `easyAntiCheat.bootByDefault = true;` in `hosts/zenbook/default.nix`, then `nh os boot .#zenbook`
+from the EAC session and reboot. The hook sets `LoaderEntryDefault` first and only then reorders
+`BootOrder`; if the `CachyOS EAC` firmware entry is missing it changes nothing and warns. Lanzaboote
+(`Boot0005`) stays second in `BootOrder`, so the firmware falls back to it if the CachyOS boot
+manager does not start.
+
+- You lose hibernation, `usb_oc` and `v4l2loopback` in daily use (see Limits).
+- `sudo boot-normal` (also installed only with the option on) sets a one-shot entry to the newest
+  `nixos-generation-N-<hash>.efi` and `BootNext` to Lanzaboote's `systemd-boot`.
+- Turning the option off later does **not** undo it: `sudo bootctl set-default ""` and
+  `sudo efibootmgr -o 0005,0001,000A,0000` (adapt to your list).
+- Tested only with stubbed `efibootmgr`/`bootctl` on a fake ESP (ordering, missing entry, newest
+  generation, specialisation skipped). **Not tested on the real firmware**: that CachyOS's
+  `systemd-boot` honours `LoaderEntryDefault` over `loader.conf`, that the one-shot entry from
+  Lanzaboote's loader reaches the generation, and the real file names under `EFI/Linux`.
 
 ### Rules
 

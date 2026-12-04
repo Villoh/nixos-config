@@ -112,6 +112,16 @@
         systemctl reboot
       '';
     })
+    # Needs a terminal for the sudo password; the window stays open after it exits so errors can be
+    # read (e.g. SSD not SuperSpeed).
+    (pkgs.makeDesktopItem {
+      name = "boot-windows";
+      desktopName = "Reboot into Windows";
+      comment = "Boot the Windows To Go SSD once";
+      exec = "ghostty --wait-after-command=true -e boot-windows";
+      icon = "system-reboot";
+      categories = [ "System" ];
+    })
   ];
 
   # Unlocks the swap partition declared in hardware-configuration.nix; the installer

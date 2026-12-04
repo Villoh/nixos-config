@@ -57,6 +57,8 @@ Boot Windows from its own ESP instead. The firmware already has a `Windows Boot 
 sudo boot-windows
 ```
 
+The launcher entry "Reboot into Windows" runs the same command in Ghostty (sudo password, then reboot); the window stays open after it exits so an error such as the SuperSpeed refusal can be read.
+
 By hand, the equivalent is:
 
 ```bash

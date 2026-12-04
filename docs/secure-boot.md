@@ -180,6 +180,8 @@ Checked on this machine with Secure Boot on:
 - Hibernate and resume work. The kernel (6.18.65) keeps `/sys/kernel/security/lockdown` at `[none]` with Secure Boot on (`CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y`), so hibernation is not blocked. Re-check this after a kernel change.
 - `dbx` is untouched after enrolling.
 
+A second, CachyOS-signed boot chain for Easy Anti-Cheat games is installed next to Lanzaboote and started once with `sudo boot-eac`; it adds one CA to `db`. See [Fortnite and Easy Anti-Cheat](./gaming.md#fortnite-and-easy-anti-cheat-zenbook).
+
 **Rollback:** set `Secure Boot Control` to `Disabled` in the BIOS. The signed generations keep booting with it off. Not done yet: a BIOS administrator password, without which anyone can switch Secure Boot off from the firmware.
 
 ## Option B: systemd-boot with manual `sbctl` signing

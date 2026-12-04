@@ -96,4 +96,75 @@ count means the game uses it. It did not change the stalls above.
 
 The Zenbook has no gaming profile. Add `profiles/gaming.nix` and
 `modules/home/gaming` deliberately if games should run on the eGPU (see
-[installation-laptop](installation-laptop.md#nvidia-egpu)).
+[installation-laptop](installation-laptop.md#nvidia-egpu)). The one exception is
+the Easy Anti-Cheat boot path below.
+
+## Fortnite and Easy Anti-Cheat (Zenbook)
+
+EAC Linux v2 only accepts a boot manager and kernel signed by a key Epic recognises.
+Lanzaboote signs with our own key and nixpkgs kernels are built locally, so neither passes.
+`modules/nixos/gaming/easy-anti-cheat.nix` (imported by `hosts/zenbook/default.nix`) keeps
+Lanzaboote as the normal boot and adds a second chain made only of files CachyOS signed,
+from the `nix-cachyos-kernel` flake input (experimental upstream; pins kernel `7.3.5-2`).
+
+| Piece | What it does |
+| --- | --- |
+| Specialisation `eac` | CachyOS-signed kernel, signed NVIDIA module (`620.73.04`, the nixpkgs userspace version), `lockdown=integrity`, `module.sig_enforce=1`, the Epic Games Launcher (`epic-games-launcher`) and `services.epic-eac` |
+| ESP install hook | After Lanzaboote's own hook, `nh os boot`/`switch` copy the chain to `/boot/EFI/cachyos-eac`, write `loader/entries/cachyos-eac.conf` and create a `CachyOS EAC` firmware entry. `BootOrder` and the default entry are not touched. A failure only warns. `nh os test` does not run it |
+| `sudo boot-eac` | Boots the EAC chain **once** (`BootNext` plus `bootctl set-oneshot`); the next boot is Lanzaboote again |
+| `sudo easy-anti-cheat-enroll-ca` | Dry run; `--execute` appends the CachyOS EAC CA to the Secure Boot `db`. Done once on this machine; it refuses to enrol twice |
+| `sudo easy-anti-cheat-check` | Checks the running session (kernel, lockdown, enrolled CA, TPM event log). Only the EAC session should pass |
+| `easy-anti-cheat-verify-sources` | Verifies hash and GPG signature of the 5 pinned CachyOS packages |
+
+Setup, once: `sudo easy-anti-cheat-enroll-ca --execute`, then `nh os boot .#zenbook` (copies
+the chain to the ESP), then `sudo boot-eac`.
+
+### Rules
+
+- **Inside the EAC session use `nh os boot` (or `nh os switch -s eac`), never `switch` to the
+  normal system.** `system.switch.inhibitors` carries a value that changes with the EAC kernel
+  and NVIDIA version; the blocking itself was not tested.
+- After `nixup update nix-cachyos-kernel` run `easy-anti-cheat-verify-sources`, and read the
+  diff first (the input follows `master`).
+- If nixpkgs moves to an NVIDIA version other than the signed module's, the session falls
+  back to the iGPU (nouveau blocked) and prints a warning instead of failing the rebuild; the
+  eGPU monitors are then off in that session.
+- Changes to the module only reach the ESP after `nh os boot` and a reboot through
+  `sudo boot-eac`; a running session predicts an older generation.
+
+### Limits (by design)
+
+- The EAC kernel loads only modules CachyOS signed: **no `usb_oc`** (DualSense at 250 Hz),
+  no `v4l2loopback`, and **no hibernation** (`resumeDevice = ""`). The normal system keeps
+  all of them.
+- The ESP holds the extra chain (kernel, initrd, boot manager); it was at 53 % after the
+  first install.
+- Verified on this machine: `easy-anti-cheat-check` passes (the TPM event log shows the boot
+  verified by the CachyOS CA and not by our own key), the eGPU monitors work with the signed
+  NVIDIA module, and Epic accepts the kernel (Fortnite runs). The control run of the check on
+  the normal session (it must fail) was not done.
+
+### Fortnite settings on the eGPU
+
+The RTX 3080 has 10 GB. At 4K with Epic quality, D3D12 crashed with "Out of video memory".
+With shadows 1, global illumination 0, reflections 0, textures 1 and DLSS Quality it runs at
+about 100 fps using ~7 of 10 GiB. `-dx11` was not needed. The `NVRM ... paramsStatus=0x19`
+kernel lines are `NV_ERR_INSERT_DUPLICATE_NAME` noise, not out-of-memory.
+
+The game (~38 GB) lives in `~/Games/Fortnite`; the launcher's Wine prefix is
+`~/.local/share/com.epicgames.eglv2/compat/compatdata/Fortnite/pfx` (3 GB, created by the
+launcher's own GE-Proton10-34, independent of the NixOS `proton-ge-bin`). Your settings are in
+`pfx/drive_c/users/steamuser/AppData/Local/FortniteGame/Saved/Config/WindowsClient`; back that
+up before deleting the prefix.
+
+### Known issue: DualSense in the EAC session
+
+The controller does not work in Fortnite. Measured cause: GE-Proton10-34 ships
+`libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`; the NixOS `libSDL3` that `winebus` loads
+needs `V_1.10.0`, so `winebus` logs `Failed loading SDL3 library`, the service dies (error
+1053) and no controller reaches the game. Starting the launcher with
+`LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` (a path inside its FHS sandbox) makes `winebus`
+load SDL3 and read the DualSense, and Fortnite reports a controller connection, but the
+menu still did not respond as expected, so **this is not fixed and not in the module**.
+Recreating the prefix and `PROTON_PREFER_SDL=1` did not change the first result. Heroic with
+the NixOS `proton-ge-bin` (a different Proton and prefix) is the planned comparison.

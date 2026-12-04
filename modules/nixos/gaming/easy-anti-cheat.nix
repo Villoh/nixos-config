@@ -374,6 +374,16 @@ in
 
   environment.systemPackages = [
     bootEac
+    # boot-eac asks for the sudo password and then reboots, so it needs a terminal; the window stays
+    # open after it exits so errors can be read.
+    (pkgs.makeDesktopItem {
+      name = "boot-eac";
+      desktopName = "Reboot into Fortnite (CachyOS EAC)";
+      comment = "Boot the CachyOS Easy Anti-Cheat session once";
+      exec = "ghostty --wait-after-command=true -e boot-eac";
+      icon = "system-reboot";
+      categories = [ "System" ];
+    })
     enrollCa
     checkEac
     verifySources

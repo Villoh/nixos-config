@@ -111,7 +111,7 @@ from the `nix-cachyos-kernel` flake input (experimental upstream; pins kernel `7
 | --- | --- |
 | Specialisation `eac` | CachyOS-signed kernel, signed NVIDIA module (`620.73.04`, the nixpkgs userspace version), `lockdown=integrity`, `module.sig_enforce=1`, the Epic Games Launcher (`epic-games-launcher`) and `services.epic-eac` |
 | ESP install hook | After Lanzaboote's own hook, `nh os boot`/`switch` copy the chain to `/boot/EFI/cachyos-eac`, write `loader/entries/cachyos-eac.conf` and create a `CachyOS EAC` firmware entry. `BootOrder` and the default entry are not touched. A failure only warns. `nh os test` does not run it |
-| `sudo boot-eac` | Boots the EAC chain **once** (`BootNext` plus `bootctl set-oneshot`); the next boot is Lanzaboote again |
+| `sudo boot-eac` | Boots the EAC chain **once** (`BootNext` plus `bootctl set-oneshot`); the next boot is Lanzaboote again. The launcher entry "Reboot into Fortnite (CachyOS EAC)" runs it in Ghostty (it asks for the sudo password, then reboots; the window stays open after the command exits) |
 | `sudo easy-anti-cheat-enroll-ca` | Dry run; `--execute` appends the CachyOS EAC CA to the Secure Boot `db`. Done once on this machine; it refuses to enrol twice |
 | `sudo easy-anti-cheat-check` | Checks the running session (kernel, lockdown, enrolled CA, TPM event log). Only the EAC session should pass |
 | `easy-anti-cheat-verify-sources` | Verifies hash and GPG signature of the 5 pinned CachyOS packages |

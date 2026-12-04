@@ -109,7 +109,7 @@ from the `nix-cachyos-kernel` flake input (experimental upstream; pins kernel `7
 
 | Piece | What it does |
 | --- | --- |
-| Specialisation `eac` | CachyOS-signed kernel, signed NVIDIA module (`620.73.04`, the nixpkgs userspace version), `lockdown=integrity`, `module.sig_enforce=1`, the Epic Games Launcher (`epic-games-launcher`) and `services.epic-eac` |
+| Specialisation `eac` | CachyOS-signed kernel, signed NVIDIA module (`620.73.04`, the nixpkgs userspace version), `lockdown=integrity`, `module.sig_enforce=1`, `services.epic-eac` and the Epic Games Launcher (`epic-games-launcher`, see below) |
 | ESP install hook | After Lanzaboote's own hook, `nh os boot`/`switch` copy the chain to `/boot/EFI/cachyos-eac`, write `loader/entries/cachyos-eac.conf` and create a `CachyOS EAC` firmware entry. `BootOrder` and the default entry are not touched. A failure only warns. `nh os test` does not run it |
 | `sudo boot-eac` | Boots the EAC chain **once** (`BootNext` plus `bootctl set-oneshot`); the next boot is Lanzaboote again. The launcher entry "Reboot into Fortnite (CachyOS EAC)" runs it in Ghostty (it asks for the sudo password, then reboots; the window stays open after the command exits) |
 | `sudo easy-anti-cheat-enroll-ca` | Dry run; `--execute` appends the CachyOS EAC CA to the Secure Boot `db`. Done once on this machine; it refuses to enrol twice |
@@ -144,32 +144,49 @@ the chain to the ESP), then `sudo boot-eac`.
   NVIDIA module, and Epic accepts the kernel (Fortnite runs). The control run of the check on
   the normal session (it must fail) was not done.
 
+### Fortnite with Heroic (recommended)
+
+Heroic (`modules/home/gaming/packages.nix`) runs Fortnite in the EAC session with no extra
+Nix configuration. Setup, in the EAC session:
+
+1. Heroic → **Wine Manager** → *GE-Proton* tab → download **GE-Proton-latest**. Heroic's default
+   list only offers the system `wine`, which is not Proton and not usable for EAC. The NixOS
+   `proton-ge-bin` is invisible to Heroic (its `compatibilitytools.d` is empty).
+2. Install Fortnite from the Epic store, choose GE-Proton-latest as Wine version and untick *all
+   DLCs*, *Save the World* and *LEGO Fortnite* (about 43 GiB instead of 145 GiB).
+3. Game: `~/Games/Heroic/Fortnite`; prefix: `~/Games/Heroic/Prefixes/Fortnite` (created by
+   GE-Proton-latest, prefix version `11.0-100`). Settings:
+   `pfx/drive_c/users/steamuser/AppData/Local/FortniteGame/Saved/Config/WindowsClient/GameUserSettings.ini`.
+
+Checked on this machine: the DualSense works in the menu **with PlayStation glyphs**, and the
+Epic service `/usr/local/bin/easyanticheat_eos` is running for the game. The log shows a match
+join passing its `Anticheat` step. Not checked: playing a full match, haptics, adaptive
+triggers, gyro. `GE-Proton-latest` is an alias that moves: pin a specific version in the game's
+Wine settings once it works.
+
+`services.epic-eac` (Epic's installer and service) must stay enabled: it provides the system
+service and socket that every launcher uses. `easyanticheat_eos` in `/usr/local/bin` dates
+from 2026-12-04 18:19, before Heroic was used; which program ran Epic's installer was not checked.
+
 ### Fortnite settings on the eGPU
 
 The RTX 3080 has 10 GB. At 4K with Epic quality, D3D12 crashed with "Out of video memory".
 With shadows 1, global illumination 0, reflections 0, textures 1 and DLSS Quality it runs at
 about 100 fps using ~7 of 10 GiB. `-dx11` was not needed. The `NVRM ... paramsStatus=0x19`
-kernel lines are `NV_ERR_INSERT_DUPLICATE_NAME` noise, not out-of-memory.
+kernel lines are `NV_ERR_INSERT_DUPLICATE_NAME` noise, not out-of-memory. A fresh prefix starts
+with default (higher) values, so re-apply them; back up `Saved/Config` before deleting a prefix.
 
-The game (~38 GB) lives in `~/Games/Fortnite`; the launcher's Wine prefix is
-`~/.local/share/com.epicgames.eglv2/compat/compatdata/Fortnite/pfx` (3 GB, created by the
-launcher's own GE-Proton10-34, independent of the NixOS `proton-ge-bin`). Your settings are in
-`pfx/drive_c/users/steamuser/AppData/Local/FortniteGame/Saved/Config/WindowsClient`; back that
-up before deleting the prefix.
+### Epic Games Launcher in the EAC session (alternative)
 
-### DualSense in the EAC session
+The specialisation also installs `epic-games-launcher` (new EGLv2; data in
+`~/.local/share/com.epicgames.eglv2`, own GE-Proton10-34). It works, with two caveats:
 
-Fixed in the module (`epic-games-launcher.override { extraEnv = ...; }`): the launcher runs with
-`LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` and `PROTON_PREFER_SDL=1`. Cause: GE-Proton10-34 ships
-`libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`, while the NixOS `libSDL3` that `winebus`
-loads needs `V_1.10.0`. `winebus` logged `Failed loading SDL3 library`, the service died (error
-1053) and no controller reached the game. The preload makes it use the sandbox's 1.13.2.
-
-- Result: the controller works in the Fortnite menu, but it arrives as a generic SDL gamepad
-  (`is_gamepad 1`), so the game shows **Xbox glyphs**. PlayStation-only features (haptics,
-  adaptive triggers, gyro) were not checked.
-- Without `PROTON_PREFER_SDL=1` it does not work even with the preload: the raw `hidraw` path
-  fails in `plugplay` (`Failed to create or open device ... 0xe000020b`), also in a freshly
-  created prefix.
-- Not checked: whether the in-game controls work in a match, and whether Fortnite has a setting
-  to force PlayStation glyphs.
+- **DualSense:** GE-Proton10-34 ships `libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`, while
+  the NixOS `libSDL3` that `winebus` loads needs `V_1.10.0`. `winebus` logged `Failed loading SDL3
+  library`, the service died (error 1053) and no controller reached the game. The module starts
+  the launcher with `LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` and `PROTON_PREFER_SDL=1`
+  (`epic-games-launcher.override { extraEnv = ... }`). The pad then arrives as a generic SDL
+  gamepad (`is_gamepad 1`) and the game shows **Xbox glyphs**.
+- Without `PROTON_PREFER_SDL=1` it fails even with the preload: the raw `hidraw` path breaks in
+  `plugplay` (`Failed to create or open device ... 0xe000020b`), also in a fresh prefix.
+- Heroic's GE-Proton does not show this problem. The reason was not measured.

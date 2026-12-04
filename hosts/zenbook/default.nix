@@ -116,7 +116,7 @@
     # read (e.g. SSD not SuperSpeed).
     (pkgs.makeDesktopItem {
       name = "boot-windows";
-      desktopName = "Reboot into Windows";
+      desktopName = "Restart PC into Windows (To Go)";
       comment = "Boot the Windows To Go SSD once";
       exec = "ghostty --wait-after-command=true -e boot-windows";
       icon = "system-reboot";

@@ -452,7 +452,7 @@ in
       # open after it exits so errors can be read.
       (pkgs.makeDesktopItem {
         name = "boot-eac";
-        desktopName = "Reboot into Fortnite (CachyOS EAC)";
+        desktopName = "Restart PC into Fortnite (CachyOS EAC)";
         comment = "Boot the CachyOS Easy Anti-Cheat session once";
         exec = "ghostty --wait-after-command=true -e boot-eac";
         icon = "system-reboot";

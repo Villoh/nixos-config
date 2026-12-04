@@ -470,7 +470,19 @@ in
 
     # Epic's installer/service and launcher exist only in this session, not in the normal system.
     services.epic-eac.enable = true;
-    environment.systemPackages = [ pkgs.epic-games-launcher ];
+    # DualSense: GE-Proton10-34 puts its own libxkbcommon 0.9.2 first in LD_LIBRARY_PATH, but the
+    # libSDL3 that winebus loads needs V_1.10.0, so winebus dies ("Failed loading SDL3 library") and
+    # no controller reaches the game. Preloading the sandbox's own libxkbcommon fixes that. The raw
+    # hidraw path still fails in plugplay (0xe000020b), so SDL is preferred: the pad shows up as an
+    # Xbox controller (Xbox glyphs; PlayStation-only features were not checked).
+    environment.systemPackages = [
+      (pkgs.epic-games-launcher.override {
+        extraEnv = {
+          LD_PRELOAD = "/usr/lib64/libxkbcommon.so.0";
+          PROTON_PREFER_SDL = "1";
+        };
+      })
+    ];
 
     systemd.services.usb-oc.enable = lib.mkForce false;
 

@@ -157,14 +157,19 @@ launcher's own GE-Proton10-34, independent of the NixOS `proton-ge-bin`). Your s
 `pfx/drive_c/users/steamuser/AppData/Local/FortniteGame/Saved/Config/WindowsClient`; back that
 up before deleting the prefix.
 
-### Known issue: DualSense in the EAC session
+### DualSense in the EAC session
 
-The controller does not work in Fortnite. Measured cause: GE-Proton10-34 ships
-`libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`; the NixOS `libSDL3` that `winebus` loads
-needs `V_1.10.0`, so `winebus` logs `Failed loading SDL3 library`, the service dies (error
-1053) and no controller reaches the game. Starting the launcher with
-`LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` (a path inside its FHS sandbox) makes `winebus`
-load SDL3 and read the DualSense, and Fortnite reports a controller connection, but the
-menu still did not respond as expected, so **this is not fixed and not in the module**.
-Recreating the prefix and `PROTON_PREFER_SDL=1` did not change the first result. Heroic with
-the NixOS `proton-ge-bin` (a different Proton and prefix) is the planned comparison.
+Fixed in the module (`epic-games-launcher.override { extraEnv = ...; }`): the launcher runs with
+`LD_PRELOAD=/usr/lib64/libxkbcommon.so.0` and `PROTON_PREFER_SDL=1`. Cause: GE-Proton10-34 ships
+`libxkbcommon.so.0` 0.9.2 first in `LD_LIBRARY_PATH`, while the NixOS `libSDL3` that `winebus`
+loads needs `V_1.10.0`. `winebus` logged `Failed loading SDL3 library`, the service died (error
+1053) and no controller reached the game. The preload makes it use the sandbox's 1.13.2.
+
+- Result: the controller works in the Fortnite menu, but it arrives as a generic SDL gamepad
+  (`is_gamepad 1`), so the game shows **Xbox glyphs**. PlayStation-only features (haptics,
+  adaptive triggers, gyro) were not checked.
+- Without `PROTON_PREFER_SDL=1` it does not work even with the preload: the raw `hidraw` path
+  fails in `plugplay` (`Failed to create or open device ... 0xe000020b`), also in a freshly
+  created prefix.
+- Not checked: whether the in-game controls work in a match, and whether Fortnite has a setting
+  to force PlayStation glyphs.

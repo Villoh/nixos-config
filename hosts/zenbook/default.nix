@@ -23,6 +23,9 @@
     ../../modules/nixos/services/kdeconnect.nix
     ../../profiles/laptop.nix
     ../../profiles/gaming.nix
+    # Every `nh os boot`/`switch` also copies the CachyOS EAC chain to the ESP and creates a
+    # "CachyOS EAC" firmware entry (BootOrder is not changed); `nh os test` does not.
+    ../../modules/nixos/gaming/easy-anti-cheat.nix
     ../../users/mikel
     ../../users/mikel/al68.nix
     ../../modules/nixos/home-manager.nix

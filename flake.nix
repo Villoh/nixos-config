@@ -18,6 +18,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Prebuilt, CachyOS-signed kernel and boot manager for games protected by Easy Anti-Cheat
+    # Linux v2 (experimental upstream); see modules/nixos/gaming/easy-anti-cheat. Follows master:
+    # read the diff before `nixup update nix-cachyos-kernel` (`nixup check --review`).
+    nix-cachyos-kernel = {
+      url = "github:xddxdd/nix-cachyos-kernel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

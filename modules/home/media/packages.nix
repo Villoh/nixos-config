@@ -60,6 +60,12 @@ in
     pkgs.kdePackages.kdenlive
     pkgs.ffmpeg
     pkgs.frame-media-converter
+    pkgs.aria2
+    pkgs.transmission_4-gtk
+    # HTTP/BitTorrent/magnet download manager with queues and browser extension.
+    pkgs.gopeed
+    # GTK4 frontend for aria2 and yt-dlp, on trial next to gopeed: keep one.
+    pkgs.varia
     pkgs.yt-dlp
     # yt-dlp frontends on trial (packages/parabolic, packages/yt-dlp-gui): keep one. Both use the
     # yt-dlp and Deno from nixpkgs, not their own downloads.

@@ -25,6 +25,7 @@ let
         "Handy"
         "anomaly.hex"
         "zapfast"
+        "serein"
         "tunnelagent"
         "org.kde.kdeconnect.daemon"
       ]
@@ -66,6 +67,18 @@ in
       Comment=Start ZapFast at login
       # Ordered after dms.service (above), which is ready once the tray exists.
       Exec=${lib.getExe pkgs.zapfast} --start-hidden
+      StartupNotify=false
+      Terminal=false
+    '';
+    # Serein has no built-in autostart on Linux; `--start-minimized` keeps the window hidden
+    # (it stays reachable from the tray and its global shortcuts keep working).
+    "autostart/serein.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Version=1.0
+      Name=Serein
+      Comment=Start Serein at login
+      Exec=${lib.getExe pkgs.serein-bin} --start-minimized
       StartupNotify=false
       Terminal=false
     '';

@@ -104,7 +104,6 @@ those flags, so `nixup update <name>` follows the same rules:
   Hyprland update fails to load the plugin).
 
 A matching hash does not prove the new version runs: build it and try it before `switch`.
-Not covered: `dms-bitwarden` (pinned on purpose, audited by hand).
 
 ## Temporary nixpkgs workarounds
 

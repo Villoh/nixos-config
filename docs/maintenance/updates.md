@@ -119,7 +119,7 @@ libraries (nixpkgs 44cddf9, 2026-10-12).
 
 ## Prebuilt releases (`packages/prebuilt/`, temporary)
 
-`arca`, `aube`, `hex`, `serein`, `sheprd`, `strata`, `workmux` and `yapfast` are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
+`arca`, `aube`, `hex`, `serein`, `sheprd`, `strata` and `workmux` are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
 compile locally (no binary cache yet). They are bumped like the packages above, with
 `nixup update workmux-bin`.
 
@@ -178,7 +178,6 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | workmux | yes (364 crates) | yes (tar.gz) | no | Binary |
 | zapfast | yes (864 crates), and nixpkgs (cached) | yes (tar.gz) | yes (release bundle, app ID not checked) | nixpkgs |
 | arca | yes (477 crates) | yes (tar.gz) | no | Binary |
-| yapfast | yes (about 10 min measured) | yes (pkg.tar.zst) | no | Binary |
 | sheprd | yes (1,177 crates) | yes (tar.gz) | no | Binary |
 | hex | yes (767 crates) | yes (.deb) | no | Binary |
 | handy | yes (own flake, handy-computer.cachix.org) | yes (.deb) | no | Flake (cached) |
@@ -197,7 +196,7 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | cherry-studio | nixpkgs, 1.9.11 on EOL Electron | ? | yes (Flathub) | Flatpak: Flathub tracks 2.x |
 
 "Crates" is the size of the project's `Cargo.lock`, a rough proxy for compile cost. Only
-yapfast (about 10 minutes) and kopuz (2,184 derivations) were measured.
+kopuz (2,184 derivations) was measured.
 
 Rule of thumb: flake when compiling is cheap or the app needs patches or options; binary
 when the flake is expensive and the app needs no deep host integration; Flatpak only with an

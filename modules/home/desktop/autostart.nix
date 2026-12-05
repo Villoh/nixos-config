@@ -25,7 +25,6 @@ let
         "Handy"
         "anomaly.hex"
         "zapfast"
-        "yapfast"
         "tunnelagent"
         "org.kde.kdeconnect.daemon"
       ]
@@ -67,16 +66,6 @@ in
       Comment=Start ZapFast at login
       # Ordered after dms.service (above), which is ready once the tray exists.
       Exec=${lib.getExe pkgs.zapfast} --start-hidden
-      StartupNotify=false
-      Terminal=false
-    '';
-    "autostart/yapfast.desktop".text = ''
-      [Desktop Entry]
-      Type=Application
-      Version=1.0
-      Name=Yapfast
-      Comment=Start Yapfast at login
-      Exec=${lib.getExe pkgs.yapfast-bin} --background
       StartupNotify=false
       Terminal=false
     '';

@@ -9,9 +9,9 @@ pkgs: {
   arca-bin = pkgs.callPackage ./arca/package.nix { };
   aube-bin = pkgs.callPackage ./aube/package.nix { };
   hex-bin = pkgs.callPackage ./hex/package.nix { };
+  rustcord-bin = pkgs.callPackage ./rustcord/package.nix { };
   serein-bin = pkgs.callPackage ./serein/package.nix { };
   sheprd-bin = pkgs.callPackage ./sheprd/package.nix { };
   strata-bin = pkgs.callPackage ./strata/package.nix { };
   workmux-bin = pkgs.callPackage ./workmux/package.nix { };
-  yapfast-bin = pkgs.callPackage ./yapfast/package.nix { };
 }

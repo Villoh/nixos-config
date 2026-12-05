@@ -188,16 +188,6 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    # Follows our nixpkgs although upstream tests against 25.11: it builds and starts on ours
-    # (glibc 2.44). Its build hardcodes llvmPackages_21; if a nixpkgs bump drops it, go back to
-    # `yapfast.url = "github:yapfast/yapfast";` without follows.
-    # PENDING: cache. Off while the modules use yapfast-bin (packages/prebuilt): uncomment it
-    # together with the source-built line next to that package.
-    # yapfast = {
-    #   url = "github:yapfast/yapfast";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     # Builds from source with the toolchain its rust-toolchain.toml pins, so it keeps its own
     # nixpkgs: a nixpkgs bump here does not recompile it, only a new Sheprd commit does.
     # PENDING: cache. Off while the modules use sheprd-bin (packages/prebuilt): uncomment it
@@ -263,7 +253,11 @@
     {
       # Own packages (packages/): overlay for the hosts, plain outputs for nix-update/CI.
       overlays.default = _final: prev: import ./packages prev;
-      packages.${system} = import ./packages nixpkgs.legacyPackages.${system};
+      # allowUnfree like the hosts: rustcord-bin is PolyForm Noncommercial.
+      packages.${system} = import ./packages (import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      });
 
       nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
         inherit system;

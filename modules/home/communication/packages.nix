@@ -34,10 +34,9 @@
     # PID). Global shortcuts need a rev with ViceVerse-cz/Serein#906.
     # inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein
     serein-bin
-    # Fallback client (beta; compiles libwebrtc/Skia).
-    # PENDING: cache. Source build, swapped for the prebuilt release meanwhile.
-    # inputs.yapfast.packages.${pkgs.stdenv.hostPlatform.system}.yapfast
-    yapfast-bin
+    # Alternative client on trial (egui, unofficial): its mute/deafen keys are forwarded to its
+    # window, see discordClients in modules/home/desktop/hyprland/default.nix.
+    rustcord-bin
     # Fluxer client (official .deb via a community flake, see flake.nix).
     inputs.fluxer.packages.${pkgs.stdenv.hostPlatform.system}.fluxer
     # Native .deb, not the Flatpak (no clipboard on Wayland, see packages/flectar-mail). Stays

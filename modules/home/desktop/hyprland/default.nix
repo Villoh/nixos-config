@@ -42,6 +42,14 @@ let
       mute = shortcut "ALT" "m" "title:^(concord)$";
       deafen = shortcut "ALT" "d" "title:^(concord)$";
     };
+    # RustCord has no CLI and its system-wide keys are Windows only, so Ctrl+Shift+M / D (its
+    # in-app mute and deafen) are forwarded to its window. Needs the window to exist: it does
+    # nothing while RustCord sits in the tray.
+    rustcord = {
+      launch = "rustcord";
+      mute = shortcut "CTRL SHIFT" "m" "class:^(rustcord)$";
+      deafen = shortcut "CTRL SHIFT" "d" "class:^(rustcord)$";
+    };
     # Serein registers its global shortcuts with the portal under a stable id per action
     # (see `hyprctl globalshortcuts`); the Nix build needs ViceVerse-cz/Serein#906 for that.
     serein = {
@@ -53,20 +61,6 @@ let
       deafen = {
         dsp = "global";
         args = "cz.viceverse.serein:toggle-deafen";
-      };
-    };
-    # Yapfast registers one portal shortcut per keybind created in Settings > Keybinds,
-    # named `keybind-<id>` (see `hyprctl globalshortcuts`). Do not delete and recreate the
-    # rows: the ids would change.
-    yapfast = {
-      launch = "yapfast";
-      mute = {
-        dsp = "global";
-        args = "io.github.yapfast.Yapfast:keybind-1";
-      };
-      deafen = {
-        dsp = "global";
-        args = "io.github.yapfast.Yapfast:keybind-2";
       };
     };
   };

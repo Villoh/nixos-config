@@ -50,20 +50,6 @@
       # Audited 2026-11-13: local credentials only go to their provider's API.
       aiOverviewControl.enable = true;
       wallhavenCarousel.enable = true;
-      orbitBluetooth = {
-        enable = true;
-        # Stock pill is always 2.4 icons wide, even with nothing connected; shrink to the
-        # bare icon when idle. --replace-fail breaks the build if upstream changes the line.
-        src = lib.mkForce (
-          pkgs.runCommandLocal "dms-plugin-orbitBluetooth-compact"
-            { base = inputs.dms-plugin-registry.packages.${pkgs.stdenv.hostPlatform.system}.orbitBluetooth; }
-            ''
-              cp -r --no-preserve=mode "$base" "$out"
-              substituteInPlace "$out/components/device/PillOrbit.qml" \
-                --replace-fail 'Math.round(orbit.iconSize * 2.4)' 'Math.round(orbit.iconSize * (orbit.devices.length > 0 ? 2.4 : 1))'
-            ''
-        );
-      };
       # Local: menu (overlay or window) for `game-capture` (../game-capture.nix).
       gameCapture = {
         enable = true;

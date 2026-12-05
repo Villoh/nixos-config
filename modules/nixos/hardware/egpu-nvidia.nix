@@ -36,10 +36,18 @@
   # If the machine ever reboots like this without the eGPU hang, delete the
   # hung_task_panic line (and kernel.panic) and keep only sysrq. Check with:
   # journalctl -b -1 -k | grep -iE 'hung_task|Kernel panic'
+  # Freeze with no trace (2026-12-05: journal cut off, no panic, fsck replayed the journal):
+  # CPU lockups and oopses panic too, so the machine reboots and efi_pstore keeps the dump
+  # (archived to /var/lib/systemd/pstore). Check next time with `sudo ls /sys/fs/pstore` or
+  # `journalctl -b -1 -k | grep -iE 'lockup|Oops|Kernel panic'`. Remove the three lines
+  # below if it reboots on harmless oopses.
   boot.kernel.sysctl = {
     "kernel.hung_task_panic" = 1;
     "kernel.panic" = 10;
     "kernel.sysrq" = 1;
+    "kernel.softlockup_panic" = 1;
+    "kernel.hardlockup_panic" = 1;
+    "kernel.panic_on_oops" = 1;
   };
 
   services.xserver.videoDrivers = [

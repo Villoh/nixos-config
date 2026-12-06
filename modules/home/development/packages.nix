@@ -63,6 +63,9 @@ in
     llm-agents.prime-agent
     llm-agents.tokscale
     llm-agents.happy-coder # CLI (npm `happy`), not the desktop app
+    llm-agents.goose-cli # `goose`
+    llm-agents.jcode
+    open-interpreter # `interpreter`
     opencode
     pi-coding-agent
     claude-desktop

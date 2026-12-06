@@ -285,6 +285,25 @@ hl.window_rule({
   move = { "monitor_w * 0.5 - 240", "monitor_h * 0.5 - 210" },
 })
 
+-- Cherry Studio Selection Assistant (XWayland, see packages/communication). All its windows share
+-- the main window's class, so they match by title. The toolbar is a transparent pill that
+-- draws its own corners and must follow the cursor on every workspace; the result and agent
+-- windows would otherwise be tiled.
+hl.window_rule({
+  match = { class = "^CherryStudio$", title = "^Cherry Studio Selection Toolbar$" },
+  float = true,
+  pin = true,
+  no_anim = true,
+  no_blur = true,
+  no_shadow = true,
+  border_size = 0,
+  rounding = 0,
+})
+hl.window_rule({
+  match = { class = "^CherryStudio$", title = "^Cherry Studio Selection (Assistant|Capsules)$" },
+  float = true,
+})
+
 -- Mechvibes is laid out as a narrow, phone-like window; tiled it fills the screen with a
 -- stretched column or leaves a hole beside it. shortcut: 520x900 is a guess at a comfortable
 -- size, adjust after the first run.

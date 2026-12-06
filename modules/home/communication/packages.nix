@@ -9,17 +9,28 @@
     # Flatpaks only update with `flatpak update`. Enable ONE:
     # update.onActivation = true; # on every `nh os switch`, so it needs the network
     # update.auto = { enable = true; onCalendar = "weekly"; }; # on its own, once a week
-    # Flatpak on NixOS can't resolve /etc/localtime, so the sandbox falls back to UTC.
-    overrides."com.cherry_ai.CherryStudio".Environment.TZ = "Europe/Madrid";
     packages = [
-      # nixpkgs ships Cherry Studio 1.9.11 on EOL Electron 40 (marked insecure); Flathub tracks 2.x.
-      "com.cherry_ai.CherryStudio"
       # PDF text editor; not in nixpkgs.
       "io.github.word_sys.word-sys-pdf-editor"
     ];
   };
 
   home.packages = with pkgs; [
+    # Native, not the Flatpak: the sandbox hides /dev/input and the Hyprland socket, which the
+    # Selection Assistant needs on Wayland. XWayland is what selection-hook recommends for
+    # Electron there (the flag can't be set from app code). Wrapped, not `.override`, so the
+    # cached build is reused instead of compiling Cherry Studio. force_zero_scaling leaves XWayland
+    # at 1x, so the scale is forced. shortcut: one value for all outputs, 1.5 fits the external
+    # monitors; on the Zenbook's eDP-1 (scale 2) it is too small, upgrade to a per-host value.
+    (symlinkJoin {
+      name = "cherry-studio-xwayland";
+      paths = [ cherry-studio ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/cherry-studio \
+          --add-flags "--ozone-platform=x11 --force-device-scale-factor=1.5"
+      '';
+    })
     meli
     himalaya
     telegram-desktop

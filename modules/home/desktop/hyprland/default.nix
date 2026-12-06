@@ -218,6 +218,12 @@ let
     (exec "SUPER + SHIFT + T" "System monitor" "${TERMINAL} -e btop")
     (exec "SUPER + SHIFT + A" "Claude" (launch "com.anthropic.Claude"))
     (exec "SUPER + SHIFT + ALT + A" "Codex" (launch "codex-desktop"))
+    # Cherry Studio's global shortcut is an X grab, which only sees keys while an XWayland window
+    # has focus. Set Ctrl+Alt+Shift+F9 as its Selection Assistant shortcut (Settings > Keyboard
+    # Shortcuts) and forward it from here. Needs Cherry Studio running with a mapped window.
+    (action "SUPER + CTRL + ALT + X" "Cherry Studio selection assistant" (
+      shortcut "CTRL ALT SHIFT" "F9" "class:^(CherryStudio)$"
+    ))
     (exec "SUPER + SHIFT + G" "Telegram" (launch "org.telegram.desktop"))
     (exec "SUPER + SHIFT + Z" "WhatsApp (ZapFast)" "zapfast")
     (exec "SUPER + SHIFT + ALT + G" "WhatsApp (ZapFast)" "zapfast")

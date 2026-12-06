@@ -48,8 +48,8 @@ let
         # Quick Capture plugin.
         screenshot = ipc "quickCapture screenshot region edit";
         screenshotCopy = ipc "quickCapture screenshot region copy";
-        screenshotWindow = ipc "quickCapture screenshot window copyAndSave";
-        screenshotFull = ipc "quickCapture screenshot full copyAndSave";
+        screenshotWindow = ipc "quickCapture screenshot window copy";
+        screenshotFull = ipc "quickCapture screenshot full copy";
         screenshotWindowEdit = ipc "quickCapture screenshot window edit";
         screenshotFullEdit = ipc "quickCapture screenshot full edit";
         captureMenu = ipc "quickCapture toggle";

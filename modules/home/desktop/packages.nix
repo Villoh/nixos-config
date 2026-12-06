@@ -24,6 +24,9 @@ in
     fluent-icon-theme
     kdePackages.dolphin
     krusader # two-pane commander with SFTP over KIO and a transfer queue
+    # Optional tools Krusader looks for in $PATH: file diff and batch rename.
+    kdiff3
+    krename
     kdePackages.kio-extras
     kdePackages.kde-cli-tools
     kdePackages.plasma-workspace

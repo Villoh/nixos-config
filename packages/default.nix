@@ -31,6 +31,12 @@ rec {
   parabolic = pkgs.callPackage ./parabolic/parabolic.nix { };
   # Tauri frontend for yt-dlp (imsyy): prebuilt .deb, yt-dlp and Deno taken from nixpkgs.
   yt-dlp-gui = pkgs.callPackage ./yt-dlp-gui/yt-dlp-gui.nix { };
+  # PS5 companion app (Tauri): prebuilt .deb. Needs a jailbroken PS5.
+  ps5upload = pkgs.callPackage ./ps5/ps5upload/package.nix { };
+  # PS5 save downloader/uploader (Electron + Python backend): prebuilt .deb.
+  garlic-transfer = pkgs.callPackage ./ps5/garlic-transfer/package.nix { };
+  # Local server for Payload Manager sources (it only takes a URL). A script, so no updateScript.
+  ps5serve = pkgs.callPackage ./ps5/payload-serve/package.nix { };
   # Touchscreen gestures plugin, built against the Hyprland of this nixpkgs.
   hyprgrass = pkgs.callPackage ./hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.

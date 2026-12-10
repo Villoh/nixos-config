@@ -14,6 +14,10 @@ in
     # Registers org.freedesktop.FileManager1 (what the previous in-tree package did).
     strata.fileManagerService
     pkgs.wealthfolio
+    # Learning apps (packages/learnharness, packages/deeptutor): prebuilt .deb. Bring your own model
+    # key. DeepTutor unpacks its Python runtime on first launch and needs nix-ld.
+    pkgs.learnharness
+    pkgs.deeptutor
     # PENDING: cache. Source build, swapped for the prebuilt release meanwhile.
     # inputs.arca.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.arca-bin

@@ -37,6 +37,10 @@ rec {
   garlic-transfer = pkgs.callPackage ./ps5/garlic-transfer/package.nix { };
   # Local server for Payload Manager sources (it only takes a URL). A script, so no updateScript.
   ps5serve = pkgs.callPackage ./ps5/payload-serve/package.nix { };
+  # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
+  learnharness = pkgs.callPackage ./learnharness/package.nix { };
+  # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).
+  deeptutor = pkgs.callPackage ./deeptutor/package.nix { };
   # Touchscreen gestures plugin, built against the Hyprland of this nixpkgs.
   hyprgrass = pkgs.callPackage ./hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.

@@ -22,6 +22,8 @@
       "inode/directory" = [ "io.github.lgse.Strata.desktop" ];
       # Strata browses trash:/// but its .desktop doesn't declare the scheme.
       "x-scheme-handler/trash" = [ "io.github.lgse.Strata.desktop" ];
+      # Dux Files also declares rar and Dolphin picked it over Ark (no explicit default); it fails on them.
+      "application/vnd.rar" = [ "org.kde.ark.desktop" ];
       "application/pdf" = [ "okularApplication_pdf.desktop" ];
       "x-scheme-handler/http" = [ "brave-origin.desktop" ];
       "x-scheme-handler/https" = [ "brave-origin.desktop" ];

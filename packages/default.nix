@@ -29,6 +29,9 @@ rec {
   gamepadla-plus = pkgs.callPackage ./gaming/gamepadla/plus.nix { };
   # Shadows nixpkgs' parabolic on purpose: nixpkgs ships the old C++ release, upstream is C# now.
   parabolic = pkgs.callPackage ./media/parabolic/parabolic.nix { };
+  # Shadows nixpkgs' varia on purpose: nixpkgs runs behind upstream.
+  aria2-next = pkgs.callPackage ./media/aria2-next/package.nix { };
+  varia = pkgs.callPackage ./media/varia/package.nix { inherit aria2-next; };
   # Tauri frontend for yt-dlp (imsyy): prebuilt .deb, yt-dlp and Deno taken from nixpkgs.
   yt-dlp-gui = pkgs.callPackage ./media/yt-dlp-gui/yt-dlp-gui.nix { };
   # PS5 companion app (Tauri): prebuilt .deb. Needs a jailbroken PS5.

@@ -62,9 +62,9 @@ in
     pkgs.frame-media-converter
     pkgs.aria2
     pkgs.transmission_4-gtk
-    # HTTP/BitTorrent/magnet download manager with queues and browser extension.
-    pkgs.gopeed
-    # GTK4 frontend for aria2 and yt-dlp, on trial next to gopeed: keep one.
+    # Qt6 download manager with its own KIO engine (HTTP/FTP, multi-segment, Metalink).
+    pkgs.kdePackages.kget
+    # GTK4 frontend for aria2 and yt-dlp.
     pkgs.varia
     pkgs.yt-dlp
     # yt-dlp frontends on trial (packages/media/parabolic, packages/media/yt-dlp-gui): keep one. Both use the

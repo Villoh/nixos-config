@@ -7,6 +7,9 @@
     plugins = [ pkgs.networkmanager-openvpn ];
   };
 
+  # Diagnostico de red: capturas con `sudo tcpdump -ni any host <ip> and port <puerto>`.
+  environment.systemPackages = [ pkgs.tcpdump ];
+
   # DNS cifrado (DoT) a nivel de sistema. NetworkManager empuja el DNS de cada
   # interfaz a systemd-resolved, pero `Domains = [ "~." ]` hace que estos
   # servidores ganen para todo lo que no tenga un dominio mas especifico.

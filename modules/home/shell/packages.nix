@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     usbutils
     lsof
+    lftp
     evtest
     wl-clipboard
     git

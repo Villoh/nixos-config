@@ -61,6 +61,8 @@ in
     pkgs.ffmpeg
     pkgs.frame-media-converter
     pkgs.aria2
+    # fuckingfast.co link resolver for aria2 (./ffx.nix): `ffx URL`.
+    (pkgs.callPackage ./ffx.nix { })
     pkgs.transmission_4-gtk
     # Qt6 download manager with its own KIO engine (HTTP/FTP, multi-segment, Metalink).
     pkgs.kdePackages.kget

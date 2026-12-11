@@ -1,5 +1,8 @@
 { ... }:
 
 {
-  imports = [ ./packages.nix ];
+  imports = [
+    ./obs.nix
+    ./packages.nix
+  ];
 }

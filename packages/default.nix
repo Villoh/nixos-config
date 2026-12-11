@@ -43,6 +43,8 @@ rec {
   # Americas Launcher (Linux build): Avalonia/.NET, prebuilt single-file release.
   vicelauncher = pkgs.callPackage ./gaming/vicelauncher/package.nix { };
   americas-launcher = pkgs.callPackage ./gaming/americas-launcher/package.nix { };
+  # MinGW gcc for ViceLauncher's source builds (Rust x86_64-pc-windows-gnu); not a runnable app.
+  mingw-w64-rust = pkgs.callPackage ./development/mingw-w64-rust/package.nix { };
   # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
   learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };
   # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).

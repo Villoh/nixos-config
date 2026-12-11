@@ -1,0 +1,12 @@
+--- a/linux/vicelauncher/ui/main_window.py
++++ b/linux/vicelauncher/ui/main_window.py
+@@ -4211,4 +4211,9 @@
+         if getattr(self, "paned", None) is not None:
+             self.settings.table_height = self.paned.get_position()
+             port_store.save_settings(self.settings)
++        # The Settings page is a SettingsWindow whose content was moved into this window. Left
++        # registered with the application, it keeps the process alive after this window closes.
++        settings_win = getattr(self, "settings_window", None)
++        if settings_win is not None:
++            settings_win.destroy()
+         return False

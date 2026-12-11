@@ -38,6 +38,11 @@ rec {
   ps5upload = pkgs.callPackage ./gaming/ps5upload/package.nix { };
   # PS5 save downloader/uploader (Electron + Python backend): prebuilt .deb.
   garlic-transfer = pkgs.callPackage ./gaming/garlic-transfer/package.nix { };
+  # Launchers for the community GTA VI PC ports (you bring your own game copy).
+  # ViceLauncher: GTK 4 + Python, plain source tarball.
+  # Americas Launcher (Linux build): Avalonia/.NET, prebuilt single-file release.
+  vicelauncher = pkgs.callPackage ./gaming/vicelauncher/package.nix { };
+  americas-launcher = pkgs.callPackage ./gaming/americas-launcher/package.nix { };
   # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
   learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };
   # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).

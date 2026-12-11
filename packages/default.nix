@@ -35,8 +35,6 @@ rec {
   ps5upload = pkgs.callPackage ./gaming/ps5upload/package.nix { };
   # PS5 save downloader/uploader (Electron + Python backend): prebuilt .deb.
   garlic-transfer = pkgs.callPackage ./gaming/garlic-transfer/package.nix { };
-  # Local server for Payload Manager sources (it only takes a URL). A script, so no updateScript.
-  ps5serve = pkgs.callPackage ./ps5/payload-serve/package.nix { };
   # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
   learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };
   # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).

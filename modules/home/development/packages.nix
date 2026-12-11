@@ -107,7 +107,7 @@ in
     python3
 
     # Version/package managers
-    # PENDING: cache. Source build (packages/aube, nixpkgs runs behind upstream),
+    # PENDING: cache. Source build (packages/development/aube, nixpkgs runs behind upstream),
     # swapped for the prebuilt release meanwhile.
     # aube
     aube-bin

@@ -14,7 +14,7 @@ in
     # Registers org.freedesktop.FileManager1 (what the previous in-tree package did).
     strata.fileManagerService
     pkgs.wealthfolio
-    # Learning apps (packages/learnharness, packages/deeptutor): prebuilt .deb. Bring your own model
+    # Learning apps (packages/desktop/learnharness, packages/desktop/deeptutor): prebuilt .deb. Bring your own model
     # key. DeepTutor unpacks its Python runtime on first launch and needs nix-ld.
     pkgs.learnharness
     pkgs.deeptutor

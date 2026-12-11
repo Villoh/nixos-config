@@ -23,7 +23,7 @@
 # upstream has since been rewritten in C# (.NET 10 + GirCore). Built framework-dependent, not
 # NativeAOT. yt-dlp, deno, ffmpeg and aria2 come from nixpkgs through PATH, so the startup update
 # check (app, yt-dlp, deno) is disabled: it would offer to download its own copies.
-# After a version bump: `nix build .#parabolic.passthru.fetch-deps && ./result packages/parabolic/deps.json`.
+# After a version bump: `nix build .#parabolic.passthru.fetch-deps && ./result packages/media/parabolic/deps.json`.
 buildDotnetModule (finalAttrs: {
   pname = "parabolic";
   version = "2026.5.0";

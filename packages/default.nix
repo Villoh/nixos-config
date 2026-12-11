@@ -9,41 +9,41 @@ let
   prebuilt = import ./prebuilt pkgs;
 in
 rec {
-  flectar-mail = pkgs.callPackage ./flectar-mail/package.nix { };
-  mailcraft = pkgs.callPackage ./mailcraft/package.nix { };
-  tunnel-agent = pkgs.callPackage ./tunnel-agent/package.nix { };
-  google-sans-flex = pkgs.callPackage ./google-sans-flex/package.nix { };
+  flectar-mail = pkgs.callPackage ./communication/flectar-mail/package.nix { };
+  mailcraft = pkgs.callPackage ./communication/mailcraft/package.nix { };
+  tunnel-agent = pkgs.callPackage ./development/tunnel-agent/package.nix { };
+  google-sans-flex = pkgs.callPackage ./desktop/google-sans-flex/package.nix { };
   # Herdr App under evaluation: a prebuilt release, so nothing is compiled.
-  herdr-core = pkgs.callPackage ./herdr-core/package.nix { };
-  herdr-app = pkgs.callPackage ./herdr-app/package.nix { inherit herdr-core; };
-  herdr-agent-icons = pkgs.callPackage ./herdr-agent-icons/package.nix { };
+  herdr-core = pkgs.callPackage ./terminals/herdr-core/package.nix { };
+  herdr-app = pkgs.callPackage ./terminals/herdr-app/package.nix { inherit herdr-core; };
+  herdr-agent-icons = pkgs.callPackage ./terminals/herdr-agent-icons/package.nix { };
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.
   # PENDING: cache. Source build, swapped for the prebuilt release (aube-bin) meanwhile.
-  # aube = pkgs.callPackage ./aube/package.nix { };
+  # aube = pkgs.callPackage ./development/aube/package.nix { };
   # Music player under evaluation: prebuilt release, upstream ships no flake.
-  meiro = pkgs.callPackage ./meiro/package.nix { };
+  meiro = pkgs.callPackage ./media/meiro/package.nix { };
   # Keyboard sound simulator: not in nixpkgs, prebuilt .deb (needs the `input` group).
-  mechvibes = pkgs.callPackage ./mechvibes/package.nix { };
+  mechvibes = pkgs.callPackage ./media/mechvibes/package.nix { };
   # Gamepad polling/latency testers: not in nixpkgs. The fork needs freesimpleguiqt for its GUI.
-  gamepadla = pkgs.callPackage ./gamepadla/package.nix { };
-  gamepadla-plus = pkgs.callPackage ./gamepadla/plus.nix { };
+  gamepadla = pkgs.callPackage ./gaming/gamepadla/package.nix { };
+  gamepadla-plus = pkgs.callPackage ./gaming/gamepadla/plus.nix { };
   # Shadows nixpkgs' parabolic on purpose: nixpkgs ships the old C++ release, upstream is C# now.
-  parabolic = pkgs.callPackage ./parabolic/parabolic.nix { };
+  parabolic = pkgs.callPackage ./media/parabolic/parabolic.nix { };
   # Tauri frontend for yt-dlp (imsyy): prebuilt .deb, yt-dlp and Deno taken from nixpkgs.
-  yt-dlp-gui = pkgs.callPackage ./yt-dlp-gui/yt-dlp-gui.nix { };
+  yt-dlp-gui = pkgs.callPackage ./media/yt-dlp-gui/yt-dlp-gui.nix { };
   # PS5 companion app (Tauri): prebuilt .deb. Needs a jailbroken PS5.
-  ps5upload = pkgs.callPackage ./ps5/ps5upload/package.nix { };
+  ps5upload = pkgs.callPackage ./gaming/ps5upload/package.nix { };
   # PS5 save downloader/uploader (Electron + Python backend): prebuilt .deb.
-  garlic-transfer = pkgs.callPackage ./ps5/garlic-transfer/package.nix { };
+  garlic-transfer = pkgs.callPackage ./gaming/garlic-transfer/package.nix { };
   # Local server for Payload Manager sources (it only takes a URL). A script, so no updateScript.
   ps5serve = pkgs.callPackage ./ps5/payload-serve/package.nix { };
   # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
-  learnharness = pkgs.callPackage ./learnharness/package.nix { };
+  learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };
   # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).
-  deeptutor = pkgs.callPackage ./deeptutor/package.nix { };
+  deeptutor = pkgs.callPackage ./desktop/deeptutor/package.nix { };
   # Touchscreen gestures plugin, built against the Hyprland of this nixpkgs.
-  hyprgrass = pkgs.callPackage ./hyprgrass/package.nix { };
+  hyprgrass = pkgs.callPackage ./desktop/hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.
-  hyprglass = pkgs.callPackage ./hyprglass/package.nix { };
+  hyprglass = pkgs.callPackage ./desktop/hyprglass/package.nix { };
 }
 // prebuilt

@@ -17,7 +17,7 @@
 # Copied from nixpkgs (pkgs/by-name/au/aube, with "aube: add missing dependencies"):
 # nixpkgs runs behind upstream. Built from source, so it waits for a binary cache; meanwhile
 # the system uses aube-bin (packages/prebuilt/aube). To switch, uncomment `aube` in
-# ../default.nix and swap the lines marked "PENDING: cache" in
+# ../../default.nix and swap the lines marked "PENDING: cache" in
 # modules/home/development/packages.nix; drop this directory once nixpkgs catches up.
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aube";

@@ -47,7 +47,7 @@ in
     pkgs.wordcraft
     pkgs.filmcraft
     pkgs.soundcraft
-    # Keyboard sound simulator (packages/mechvibes); needs the `input` group (users/mikel).
+    # Keyboard sound simulator (packages/media/mechvibes); needs the `input` group (users/mikel).
     pkgs.mechvibes
     pkgs.meiro
     pkgs.imv
@@ -67,7 +67,7 @@ in
     # GTK4 frontend for aria2 and yt-dlp, on trial next to gopeed: keep one.
     pkgs.varia
     pkgs.yt-dlp
-    # yt-dlp frontends on trial (packages/parabolic, packages/yt-dlp-gui): keep one. Both use the
+    # yt-dlp frontends on trial (packages/media/parabolic, packages/media/yt-dlp-gui): keep one. Both use the
     # yt-dlp and Deno from nixpkgs, not their own downloads.
     pkgs.parabolic
     pkgs.yt-dlp-gui

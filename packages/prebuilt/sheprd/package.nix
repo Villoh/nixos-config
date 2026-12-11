@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # The release bundles its own herdr-core (0.1.13) in bin/. It is left out: the profile
-  # already carries packages/herdr-core, and two bin/herdr-core would collide in the
+  # already carries packages/terminals/herdr-core, and two bin/herdr-core would collide in the
   # profile. The flake build did not bundle one either.
   installPhase = ''
     runHook preInstall

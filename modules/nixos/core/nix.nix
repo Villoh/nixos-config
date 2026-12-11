@@ -61,8 +61,8 @@
       # once a release fixes that.
       hyprland = prev.hyprland.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [
-          ../../../packages/hyprland/auto-hdr-opt-in.patch
-          ../../../packages/hyprland/opaque-surface-size.patch
+          ../../../packages/desktop/hyprland/auto-hdr-opt-in.patch
+          ../../../packages/desktop/hyprland/opaque-surface-size.patch
         ];
       });
       # Handy from its own flake (cached by handy-computer.cachix.org): 0.10 already ships the

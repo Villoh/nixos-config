@@ -85,7 +85,8 @@ branch, and the table shows the locked commit and its age.
 
 ## Own packages (`packages/`)
 
-Packages that are not in nixpkgs (or run ahead of it) live in `packages/<name>/package.nix`.
+Packages that are not in nixpkgs (or run ahead of it) live in `packages/<category>/<name>/package.nix`, with the same categories as `modules/home`
+(`communication`, `desktop`, `development`, `gaming`, `media`, `terminals`).
 The flake exposes them as `packages.<system>.*` and, through `overlays.default`, as
 `pkgs.<name>`. `nix flake update` does not touch them: their version is written in the
 file, and `passthru.updateScript` says how nix-update finds the next one. nixup reads
@@ -125,7 +126,7 @@ compile locally (no binary cache yet). They are bumped like the packages above, 
 
 Each module line that uses one carries a `PENDING: cache` comment next to the original
 source-built line, and the matching flake input is commented out in `flake.nix` with the same
-note, so it is not in `flake.lock`. To go back to a source build, uncomment both. `aube` also has a source package (`packages/aube`,
+note, so it is not in `flake.lock`. To go back to a source build, uncomment both. `aube` also has a source package (`packages/development/aube`,
 copied from nixpkgs, which runs behind upstream), commented out in
 `packages/default.nix` until then. `hex` is swapped in the overlay, so `pkgs.hex`
 keeps working; the modules use the other `-bin` packages by their own name.
@@ -161,7 +162,7 @@ log in again only if the profile moved: the host build keeps its data in
 
 An app outside nixpkgs reaches the system in one of three ways:
 
-- **Flake (source)**: a flake input or `packages/<name>/package.nix` that builds from source.
+- **Flake (source)**: a flake input or `packages/<category>/<name>/package.nix` that builds from source.
   Pinned by `flake.lock`, patchable, but it compiles here unless a binary cache serves it.
   The flake can also expose a prebuilt output (Sonora's `sonora-bin`).
 - **Binary**: upstream's release repackaged under `packages/` (see above). Nothing compiles;
@@ -182,16 +183,16 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | hex | yes (767 crates) | yes (.deb) | no | Binary |
 | handy | yes (own flake, handy-computer.cachix.org) | yes (.deb) | no | Flake (cached) |
 | wealthfolio | nixpkgs (cached, one patch behind upstream) | yes (.deb) | no | nixpkgs |
-| aube | nixpkgs (1.32, behind), and `packages/aube` (2.10, builds with 4 sandbox tests skipped) | yes (static musl tar.gz) | no | Binary |
+| aube | nixpkgs (1.32, behind), and `packages/development/aube` (2.10, builds with 4 sandbox tests skipped) | yes (static musl tar.gz) | no | Binary |
 | kopuz | yes (about 2,200 derivations) | nightly only (GPUI, same commit as the lock); the stable release is the legacy WebKit app | Flathub 0.67.1 is the legacy Dioxus app (`dx build`), not GPUI | Flake (cached, master) |
 | sonora | yes (`sonora-src`) | yes, `sonora-bin` in the same flake | yes (official repo) | Flake, binary output |
-| meiro | no (Bazel) | yes (minimal tarball, `packages/meiro`; ffmpeg, yt-dlp and Node from nixpkgs) | yes (release bundle; sign-in needs `--talk-name=org.freedesktop.Flatpak`) | Binary |
+| meiro | no (Bazel) | yes (minimal tarball, `packages/media/meiro`; ffmpeg, yt-dlp and Node from nixpkgs) | yes (release bundle; sign-in needs `--talk-name=org.freedesktop.Flatpak`) | Binary |
 | strata | yes (442 crates, `rarSupport = true`) | yes (tar.gz), but the official release omits non-free UnRAR and embeds no Nix store paths | no | Binary (no RAR); its helpers are in `environment.systemPackages` |
 | dux-calendar | nixpkgs module (`programs.dux-calendar`) | yes (`dcal`) | no | nixpkgs |
 | himalaya-tui | yes (482 crates) | no | no | Flake |
 | nixup | yes (own flake) | no | no | Flake |
 | serein | yes (764 derivations; needs a rev with ViceVerse-cz/Serein#906 for global shortcuts) | nightly only (all releases are pre-releases; Arch `pkg.tar.zst`) | yes (own repo), but its PID namespace breaks the tray hide: Serein sends Hyprland its sandbox PID | Binary (nightly) |
-| flectar-mail | no (no flake found, not in nixpkgs) | yes (`.deb` 33 MiB with a native binary and `libpdfium`, AppImage, `.rpm`), `packages/flectar-mail` | yes (release bundle), but alpha.7's has no clipboard on Wayland (flectar/mail#108, fixed on main, not released) | Binary (`.deb`), until upstream ships a flake |
+| flectar-mail | no (no flake found, not in nixpkgs) | yes (`.deb` 33 MiB with a native binary and `libpdfium`, AppImage, `.rpm`), `packages/communication/flectar-mail` | yes (release bundle), but alpha.7's has no clipboard on Wayland (flectar/mail#108, fixed on main, not released) | Binary (`.deb`), until upstream ships a flake |
 | rustdesk | nixpkgs `rustdesk` is the legacy Sciter UI; `rustdesk-flutter` is the current UI | yes (`.deb`, AppImage) | yes (Flathub) | nixpkgs `rustdesk-flutter` |
 | cherry-studio | nixpkgs 2.2.3 (Electron 45, cached) | ? | yes (Flathub), but its sandbox hides /dev/input and the Hyprland socket the Selection Assistant needs | nixpkgs, wrapped for XWayland |
 
@@ -216,9 +217,9 @@ official repo, no host integration and no wish to pin it from the flake.
 | omarchy-dms | Flake, own tool | `omarchy-dms` input |
 | waydroid-nvidia | Flake, community packaging | `waydroid-nvidia-nix` input |
 | lanzaboote | Flake (NixOS module) | `lanzaboote` input |
-| tunnel-agent | Binary, AppImage | `packages/tunnel-agent` |
-| herdr-core, herdr-app | Binary, upstream tarball (hosted outside GitHub) | `packages/herdr-*` |
-| herdr-agent-icons | Binary, a single font file | `packages/herdr-agent-icons` |
+| tunnel-agent | Binary, AppImage | `packages/development/tunnel-agent` |
+| herdr-core, herdr-app | Binary, upstream tarball (hosted outside GitHub) | `packages/terminals/herdr-*` |
+| herdr-agent-icons | Binary, a single font file | `packages/terminals/herdr-agent-icons` |
 | filen-desktop | nixpkgs | `modules/home/cloud/packages.nix` |
 
 ## Manual Nix profiles

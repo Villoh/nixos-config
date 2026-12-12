@@ -58,6 +58,7 @@ in
     # AI agents
     llm-agents.claude-code
     llm-agents.codex
+    llm-agents.antigravity-cli # `agy`
     llm-agents.omp
     llm-agents.cli-proxy-api
     llm-agents.prime-agent

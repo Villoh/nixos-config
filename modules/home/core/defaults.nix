@@ -1,13 +1,11 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }:
 
 let
-  helium = inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.helium;
   sessionVariables = {
     EDITOR = "zeditor";
     VISUAL = "zeditor";
@@ -23,9 +21,8 @@ let
     DICTATION = "hex";
     # Ask Nix-packaged Electron apps to use native Wayland.
     NIXOS_OZONE_WL = "1";
-    # pi-computer-use `launch_browser`: dedicated Chromium with a throwaway CDP profile.
-    PI_COMPUTER_USE_MANAGED_BROWSER = "helium";
-    PI_COMPUTER_USE_HELIUM_EXECUTABLE = "${helium}/bin/helium";
+    # pi's @avifen/computer-use-linux extension would otherwise download its own copy.
+    COMPUTER_USE_LINUX_BIN = "${pkgs.computer-use-linux}/bin/computer-use-linux";
   };
   uwsmEnvironment =
     lib.concatStringsSep "\n" (

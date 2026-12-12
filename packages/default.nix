@@ -12,6 +12,8 @@ rec {
   flectar-mail = pkgs.callPackage ./communication/flectar-mail/package.nix { };
   mailcraft = pkgs.callPackage ./communication/mailcraft/package.nix { };
   tunnel-agent = pkgs.callPackage ./development/tunnel-agent/package.nix { };
+  # Linux desktop control MCP server for agents (pi, opencode): not in nixpkgs, static prebuilt.
+  computer-use-linux = pkgs.callPackage ./development/computer-use-linux/package.nix { };
   google-sans-flex = pkgs.callPackage ./desktop/google-sans-flex/package.nix { };
   herdr-agent-icons = pkgs.callPackage ./terminals/herdr-agent-icons/package.nix { };
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.

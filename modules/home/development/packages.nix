@@ -69,6 +69,7 @@ in
     open-interpreter # `interpreter`
     opencode
     pi-coding-agent
+    computer-use-linux # MCP for opencode, binary for pi's @avifen extension
     claude-desktop
     t3code-desktop
     herdr

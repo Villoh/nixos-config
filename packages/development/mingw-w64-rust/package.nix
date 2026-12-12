@@ -34,6 +34,9 @@ symlinkJoin {
     done
   '';
 
+  # Tells nixup the version is on purpose: it is nixpkgs' MinGW gcc, so it moves with nixpkgs.
+  passthru.nixup.pinned = "nixpkgs' MinGW gcc; it moves when nixpkgs does";
+
   meta = {
     description = "MinGW-w64 gcc wired up for Rust's x86_64-pc-windows-gnu target";
     platforms = lib.platforms.linux;

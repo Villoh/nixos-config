@@ -13,9 +13,6 @@ rec {
   mailcraft = pkgs.callPackage ./communication/mailcraft/package.nix { };
   tunnel-agent = pkgs.callPackage ./development/tunnel-agent/package.nix { };
   google-sans-flex = pkgs.callPackage ./desktop/google-sans-flex/package.nix { };
-  # Herdr App under evaluation: a prebuilt release, so nothing is compiled.
-  herdr-core = pkgs.callPackage ./terminals/herdr-core/package.nix { };
-  herdr-app = pkgs.callPackage ./terminals/herdr-app/package.nix { inherit herdr-core; };
   herdr-agent-icons = pkgs.callPackage ./terminals/herdr-agent-icons/package.nix { };
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.
   # PENDING: cache. Source build, swapped for the prebuilt release (aube-bin) meanwhile.

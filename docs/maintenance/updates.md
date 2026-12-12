@@ -92,8 +92,6 @@ The flake exposes them as `packages.<system>.*` and, through `overlays.default`,
 file, and `passthru.updateScript` says how nix-update finds the next one. nixup reads
 those flags, so `nixup update <name>` follows the same rules:
 
-- `--url https://github.com/<owner>/<repo>`: versions come from that repository's tags
-  (herdr-app, herdr-core and the prebuilt releases hosted outside GitHub).
 - `--use-github-releases`: published releases instead of tags (google-sans-flex).
 - `--version=unstable`: prereleases count (flectar-mail, serein-bin).
 - `--version-regex`: one tag series out of several (meiro's `desktop-v*`).
@@ -218,7 +216,7 @@ official repo, no host integration and no wish to pin it from the flake.
 | waydroid-nvidia | Flake, community packaging | `waydroid-nvidia-nix` input |
 | lanzaboote | Flake (NixOS module) | `lanzaboote` input |
 | tunnel-agent | Binary, AppImage | `packages/development/tunnel-agent` |
-| herdr-core, herdr-app | Binary, upstream tarball (hosted outside GitHub) | `packages/terminals/herdr-*` |
+| herdr-app, herdr-core | `llm-agents` input | `modules/home/terminals/packages.nix` |
 | herdr-agent-icons | Binary, a single font file | `packages/terminals/herdr-agent-icons` |
 | filen-desktop | nixpkgs | `modules/home/cloud/packages.nix` |
 

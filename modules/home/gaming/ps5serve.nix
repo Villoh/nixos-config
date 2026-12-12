@@ -15,7 +15,8 @@
 #
 # `ps5serve update` keeps those catalogs current without a project list in this repo: every
 # payloads.json under the roots whose payloads carry a GitHub `source` is refreshed from that
-# repo's latest release (the asset is named like `filename`). Changed assets are downloaded and
+# repo's latest release (the asset is named like `filename`; if `filename` embeds the stored
+# `version`, e.g. app_v1.0.1.elf, the new tag is swapped in and `filename` rewritten). Changed assets are downloaded and
 # checked against GitHub's sha256; version, url, checksum and date are rewritten, every other
 # field is kept. To track a new project, drop a payloads.json next to its ELF with `id`, `name`,
 # `filename` and `source`. Projects that publish their own catalog (LPZ Framegen, VI-Patch) are
@@ -78,17 +79,22 @@ let
                 updated, tags = [], set()
                 for p in tracked:
                     rel = latest(github.match(p["source"]).group(1))
-                    asset = {a["name"]: a for a in rel["assets"]}.get(p["filename"])
+                    names = {a["name"]: a for a in rel["assets"]}
+                    name = p["filename"]
+                    if name not in names and p.get("version") and p["version"] in name:
+                        name = name.replace(p["version"], rel["tag_name"])
+                    asset = names.get(name)
                     if asset is None:
                         raise RuntimeError(rel["tag_name"] + " has no asset " + p["filename"])
-                    path = os.path.join(dirpath, p["filename"])
+                    path = os.path.join(dirpath, name)
                     want = (asset.get("digest") or "").removeprefix("sha256:")
                     have = sha256(path) if os.path.isfile(path) else None
                     if have is None or (want and have != want) or (not want and os.path.getsize(path) != asset["size"]):
                         fetch(asset, path)
-                        updated.append(p["filename"])
+                        updated.append(name)
                         have = sha256(path)
                     p.update(
+                        filename=name,
                         url=asset["browser_download_url"],
                         version=rel["tag_name"],
                         last_update=rel["published_at"][:10],

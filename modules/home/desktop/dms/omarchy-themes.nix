@@ -35,10 +35,13 @@ let
 
   # Still images only (no intro videos, no ~700-byte placeholders). Real copies,
   # not symlinks, so the dmsProfiles wallpaper picker lists them.
+  # Omarchy 4.6 moved the stills out of themes/*/backgrounds into omarchy-backgrounds/<theme>/.
+  # Every theme gets its folder, even one with no stills (Omarchy generates its background).
   wallpapers = pkgs.runCommand "omarchy-wallpapers" { } ''
-    for dir in ${root}/*/backgrounds; do
-      t=$(basename "$(dirname "$dir")")
+    for t in ${lib.escapeShellArgs names}; do
       mkdir -p "$out/$t"
+      dir=${inputs.omarchy-backgrounds}/$t
+      [ -d "$dir" ] || continue
       find "$dir" -maxdepth 1 -type f -size +2k \
         \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
         -exec cp {} "$out/$t/" \;

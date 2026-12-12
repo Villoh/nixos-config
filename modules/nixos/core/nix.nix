@@ -68,6 +68,15 @@
       # Handy from its own flake (cached by handy-computer.cachix.org): 0.10 already ships the
       # WEBKIT_DMABUF_RENDERER_FORCE_SHM fix that nixpkgs' 0.9.x needed a patch for.
       handy = inputs.handy.packages.${prev.stdenv.hostPlatform.system}.default;
+      # nixpkgs a349d4b: nanopb's generator ships nanopb_generator.py as a bash wrapper, and
+      # chiaki-ng runs it with python ("SyntaxError"). Point it at the wrapped Python script.
+      # Drop this once NixOS/nixpkgs#599542 is in the locked nixpkgs.
+      chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace lib/protobuf/CMakeLists.txt \
+            --replace-fail '"''${NANOPB_GENERATOR_PY}"' '"${prev.nanopb}/bin/.nanopb_generator.py-wrapped"'
+        '';
+      });
       # PENDING: cache. hex is the prebuilt release (packages/prebuilt) meanwhile; the source
       # build below is kept for when a binary cache serves it.
       hex = final.hex-bin;

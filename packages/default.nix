@@ -37,12 +37,10 @@ rec {
   ps5upload = pkgs.callPackage ./gaming/ps5upload/package.nix { };
   # PS5 save downloader/uploader (Electron + Python backend): prebuilt .deb.
   garlic-transfer = pkgs.callPackage ./gaming/garlic-transfer/package.nix { };
-  # Launchers for the community GTA VI PC ports (you bring your own game copy).
-  # ViceLauncher: GTK 4 + Python, plain source tarball.
+  # Launcher for the community GTA VI PC ports (you bring your own game copy).
   # Americas Launcher (Linux build): Avalonia/.NET, prebuilt single-file release.
-  vicelauncher = pkgs.callPackage ./gaming/vicelauncher/package.nix { };
   americas-launcher = pkgs.callPackage ./gaming/americas-launcher/package.nix { };
-  # MinGW gcc for ViceLauncher's source builds (Rust x86_64-pc-windows-gnu); not a runnable app.
+  # MinGW gcc for Rust's x86_64-pc-windows-gnu target; not a runnable app.
   mingw-w64-rust = pkgs.callPackage ./development/mingw-w64-rust/package.nix { };
   # Agent harness for learning (Electron): not in nixpkgs, prebuilt .deb.
   learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };

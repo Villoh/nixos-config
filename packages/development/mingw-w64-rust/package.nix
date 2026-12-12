@@ -5,8 +5,8 @@
   symlinkJoin,
 }:
 
-# MinGW cross-compiler for Rust's x86_64-pc-windows-gnu target, as ViceLauncher's source builds
-# expect it: `x86_64-w64-mingw32-gcc` (plus -g++ and -ar) on PATH, with libgcc and libgcc_eh.
+# MinGW cross-compiler for Rust's x86_64-pc-windows-gnu target:
+# `x86_64-w64-mingw32-gcc` (plus -g++ and -ar) on PATH, with libgcc and libgcc_eh.
 # nixpkgs' MinGW gcc is built with mcfgthread and does not search its thread libraries by itself
 # (no pthread.h, "cannot find -lmcfgthread"), so the include and library paths are baked into the
 # compiler wrappers; NIX_LDFLAGS goes last on the ld line, so -lmcfgthread follows every object

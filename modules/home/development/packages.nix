@@ -97,8 +97,7 @@ in
     #   rustup component add rust-analyzer
     # (default stable installs cargo, clippy, rustfmt, rust-docs, rust-std and rustc.)
     rustup
-    # Linker for `rustup target add x86_64-pc-windows-gnu` (also what ViceLauncher's source builds look
-    # for; its own download lacks libgcc_eh). packages/development/mingw-w64-rust.
+    # Linker for `rustup target add x86_64-pc-windows-gnu`. packages/development/mingw-w64-rust.
     mingw-w64-rust
     directx-shader-compiler
     go

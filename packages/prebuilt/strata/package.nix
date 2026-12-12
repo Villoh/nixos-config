@@ -17,6 +17,14 @@
   librsvg,
   adwaita-icon-theme,
   gst_all_1,
+  libglvnd,
+  libx11,
+  libxcursor,
+  libxi,
+  libxkbcommon,
+  libxrandr,
+  vulkan-loader,
+  wayland,
   bubblewrap,
   coreutils,
   ffmpeg,
@@ -101,6 +109,17 @@ stdenv.mkDerivation (finalAttrs: {
     gst_all_1.gst-plugins-good
     gst_all_1.gst-libav
   ];
+  # winit dlopens the windowing and GPU libraries at run time.
+  runtimeDependencies = [
+    libglvnd
+    libx11
+    libxcursor
+    libxi
+    libxkbcommon
+    libxrandr
+    vulkan-loader
+    wayland
+  ];
 
   installPhase = ''
     runHook preInstall
@@ -140,6 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
       --set STRATA_SANDBOX_ROOT /nix/store
       --set STRATA_SANDBOX_PRLIMIT ${lib.getBin util-linux}/bin/prlimit
       --set STRATA_SANDBOX_GDK_PIXBUF_MODULE_FILE ${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+      --suffix LD_LIBRARY_PATH : /run/opengl-driver/lib
     )
   '';
 

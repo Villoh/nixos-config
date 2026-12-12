@@ -27,11 +27,11 @@
 # screen sharing or camera yet, and on Wayland it runs through XWayland.
 stdenv.mkDerivation (finalAttrs: {
   pname = "rustcord";
-  version = "0.4.43";
+  version = "0.4.48";
 
   src = fetchurl {
     url = "https://github.com/VRonGitHub/RustCord/releases/download/v${finalAttrs.version}/RustCord-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-8mP/XdbBCFc5pSU0Gb+39oRGPjT2yj1H9+FnMId9Crg=";
+    hash = "sha256-DdoVJEwOvLEc7EpUPD4YkLUcHcjbs++UD4kqVZ8DFOM=";
   };
 
   nativeBuildInputs = [

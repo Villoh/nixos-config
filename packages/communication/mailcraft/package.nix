@@ -22,11 +22,11 @@
 # and the keyring work as is).
 stdenv.mkDerivation (finalAttrs: {
   pname = "mailcraft";
-  version = "0.15.0";
+  version = "0.17.1";
 
   src = fetchurl {
     url = "https://github.com/UCSLabs/mailcraft/releases/download/v${finalAttrs.version}/mailcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-GM1tP+mtaQbmm6yRVHxlFQSeYm0zH24M+amnJmqx7nk=";
+    hash = "sha256-0SVc4K5KnvTgIj/4RJgc7bjvC23MSaSaxVxUcEX+atI=";
   };
 
   nativeBuildInputs = [

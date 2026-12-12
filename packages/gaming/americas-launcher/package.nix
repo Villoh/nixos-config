@@ -40,11 +40,11 @@
 # "Install" step fetch them with pkexec and a distro package manager (it cannot on NixOS).
 stdenv.mkDerivation (finalAttrs: {
   pname = "americas-launcher";
-  version = "0.1.5";
+  version = "0.1.6";
 
   src = fetchurl {
     url = "https://github.com/isaac-btw/AmericasLauncher-linux/releases/download/v${finalAttrs.version}/AmericasLauncher-v${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-Lv0tb+V+F6OiaNNTqYsqbdR3533kEqgW9rx/RNGBpJc=";
+    hash = "sha256-JOq1t0B+xQJu69Z6X7pAhuIq4hBjUg2KxA2w4ZtCpac=";
   };
 
   icon = fetchurl {

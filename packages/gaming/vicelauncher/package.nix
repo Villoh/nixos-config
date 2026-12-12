@@ -31,11 +31,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "vicelauncher";
-  version = "2.3.7";
+  version = "2.3.8";
 
   src = fetchurl {
     url = "https://github.com/LuckyHead11/ViceLauncher/releases/download/v${finalAttrs.version}/ViceLauncher-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-Lx4hB3bH9S+NHzQWyDlJ/hKKLPAehG2blZMvJkYhI0E=";
+    hash = "sha256-FXFAjUWI/kkmaW4Bu8aM4vFnZoelgXXRkh4bYJiHQ7A=";
   };
 
   nativeBuildInputs = [

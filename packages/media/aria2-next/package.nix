@@ -11,11 +11,11 @@
 # Prebuilt release, so nothing is compiled. Pinned to the version Varia's CI ships.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "aria2-next";
-  version = "3.1.0";
+  version = "3.1.4";
 
   src = fetchurl {
     url = "https://github.com/AnInsomniacy/aria2-next/releases/download/v${finalAttrs.version}/aria2-next-${finalAttrs.version}-linux-x86_64";
-    hash = "sha256-WiZPw5MSzBq8bRLP0tlkZNJ/A0n9fLXgy/HuW9aG6JA=";
+    hash = "sha256-wtPqRPs4PgJ+lUrqdoejwHvog9riEhHXRqMgYzZNJwo=";
   };
 
   dontUnpack = true;

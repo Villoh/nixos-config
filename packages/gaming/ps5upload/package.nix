@@ -24,11 +24,11 @@
 # only takes effect if this package is added to `services.udev.packages`.
 stdenv.mkDerivation (finalAttrs: {
   pname = "ps5upload";
-  version = "13.1.13";
+  version = "13.1.32";
 
   src = fetchurl {
     url = "https://github.com/phantomptr/ps5upload/releases/download/v${finalAttrs.version}/PS5Upload-${finalAttrs.version}-linux-x64.deb";
-    hash = "sha256-CIqGyrZ9D4Bqvn0sxgmC/j8k/Gy/MofZFqUohirXi2c=";
+    hash = "sha256-CUaQyShrftD2hcC3SKYuV/xFcE3ESoPOnqFu2qDbpPA=";
   };
 
   nativeBuildInputs = [

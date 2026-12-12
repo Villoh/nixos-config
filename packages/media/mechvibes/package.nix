@@ -29,11 +29,11 @@
 # otherwise the window opens and nothing sounds.
 stdenv.mkDerivation (finalAttrs: {
   pname = "mechvibes";
-  version = "3.5.11";
+  version = "3.5.12";
 
   src = fetchurl {
     url = "https://github.com/hainguyents13/mechvibes/releases/download/v${finalAttrs.version}/mechvibes_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-S/L0C4MKHAqBWM77++DG4+YyC9xkPAxEe+elJZSyWJw=";
+    hash = "sha256-bIULfxzRrm0/JqQb7Ac99TCNJYuiv5BBMmjspE2Yk2k=";
   };
 
   nativeBuildInputs = [

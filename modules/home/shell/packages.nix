@@ -1,6 +1,19 @@
 { pkgs, ... }:
 
 {
+  programs.gh = {
+    enable = true;
+    # config.yml is now a read-only store file, so change settings here. hosts.yml (the
+    # login) is left alone.
+    settings = {
+      git_protocol = "ssh";
+      aliases.co = "pr checkout";
+    };
+    # ~/.config/git/config belongs to chezmoi and has no credential helper section.
+    gitCredentialHelper.enable = false;
+    extensions = [ pkgs.gh-stack ];
+  };
+
   home.packages = with pkgs; [
     usbutils
     lsof
@@ -10,7 +23,6 @@
     git
     git-lfs
     nix-index
-    gh
     glab # GitLab CLI, the gh equivalent for gitlab.com
     tea # Gitea/Forgejo CLI, works against codeberg.org
     forgejo-cli # fj: Forgejo-native CLI, browser login for codeberg.org

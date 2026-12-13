@@ -10,6 +10,10 @@ let
     }).affinity-v3;
 in
 {
+  # JDownloader is not in nixpkgs. It is the one with a VikingFile extractor (Varia, KGet and Gopeed
+  # only fetch direct links). Needs the nix-flatpak import in ../communication/packages.nix.
+  services.flatpak.packages = [ "org.jdownloader.JDownloader" ];
+
   home.packages = [
     inputs.ytm-player.packages.${pkgs.stdenv.hostPlatform.system}.ytm-player-full
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora
@@ -43,8 +47,6 @@ in
     # fuckingfast.co link resolver for aria2 (./ffx.nix): `ffx URL`.
     (pkgs.callPackage ./ffx.nix { })
     pkgs.transmission_4-gtk
-    # Qt6 download manager with its own KIO engine (HTTP/FTP, multi-segment, Metalink).
-    pkgs.kdePackages.kget
     # GTK4 frontend for aria2 and yt-dlp.
     pkgs.varia
     pkgs.yt-dlp

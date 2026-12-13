@@ -222,6 +222,23 @@ local function restore_width()
   end
 end
 
+-- Grow the active window's width by step px. A relative resize moves one edge, so on a tiled
+-- window at the left of its split a positive step shrinks it: if it did, undo it and grow the
+-- other way (one dispatch of -2*step, net +step).
+-- Returns the bind function (like clip() and cycle()): hl.bind needs a function, not a call result.
+local function grow_width(step)
+  return function()
+    local w = hl.get_active_window()
+    if not w then return end
+    local window = window_selector(w)
+    local before = w.size.x
+    hl.dispatch(hl.dsp.window.resize({ window = window, x = step, y = 0, relative = true }))
+    if w.size.x < before then
+      hl.dispatch(hl.dsp.window.resize({ window = window, x = -2 * step, y = 0, relative = true }))
+    end
+  end
+end
+
 -- Toggle the active workspace between dwindle and scrolling, like Omarchy.
 local function layout_toggle()
   local ws = hl.get_active_workspace()

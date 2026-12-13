@@ -139,6 +139,8 @@ let
     (lua "SUPER + CTRL + F" "Tiled fullscreen" "tiled_fullscreen")
     (lua "SUPER + ALT + Home" "Save window width" "save_width")
     (lua "SUPER + CTRL + Home" "Restore window width" "restore_width")
+    # Letter key for the laptop keyboard (DMS has SUPER+equal, which is a shifted key on es).
+    (lua "SUPER + ALT + W" "Grow window width" "grow_width(100)" // { opts.repeating = true; })
     (lua "SUPER + SHIFT + mouse_down" "Next window" "cycle(true)")
     (lua "SUPER + SHIFT + mouse_up" "Previous window" "cycle(false)")
 

@@ -10,21 +10,21 @@
   fontconfig,
   gdk-pixbuf,
   glib,
-  gtk-layer-shell,
-  gtk3,
+  gtk4,
+  gtk4-layer-shell,
   harfbuzz,
-  libappindicator-gtk3,
   libepoxy,
   libglvnd,
   libsecret,
   libx11,
   nodejs,
   pango,
+  vulkan-loader,
   yt-dlp,
   nix-update-script,
 }:
 
-# The minimal release: a static Go binary that dlopens GTK, the tray and ALSA at run time.
+# The minimal release: a static Go binary that dlopens GTK 4, gtk4-layer-shell and ALSA at run time.
 # ffmpeg, yt-dlp and Node come from nixpkgs instead of the full build's bundled copies (about
 # 56 MiB of ffmpeg, yt-dlp and Python), so yt-dlp follows nixpkgs; upstream says an old
 # yt-dlp makes playback slow or fail.
@@ -52,7 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out/lib/meiro
     cp -a meiro bin licenses *.png THIRD-PARTY-NOTICES.md $out/lib/meiro/
+    # dmabuf off: on the Intel+NVIDIA hybrid GPU GTK 4 dies with "format + modifier pair is not supported".
     makeWrapper $out/lib/meiro/meiro $out/bin/meiro \
+      --set-default GDK_DISABLE dmabuf \
       --prefix PATH : ${
         lib.makeBinPath [
           ffmpeg-headless
@@ -67,15 +69,15 @@ stdenv.mkDerivation (finalAttrs: {
           fontconfig
           gdk-pixbuf
           glib
-          gtk-layer-shell
-          gtk3
+          gtk4
+          gtk4-layer-shell
           harfbuzz
-          libappindicator-gtk3
           libepoxy
           libglvnd
           libsecret
           libx11
           pango
+          vulkan-loader
         ]
       }
     install -Dm644 meiro.desktop $out/share/applications/meiro.desktop

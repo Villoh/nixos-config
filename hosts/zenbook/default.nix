@@ -160,12 +160,17 @@
   services.fwupd.enable = true;
 
   # Always on AC (eGPU + hub): cap charge at 80% to cut high-voltage wear. The BIOS
-  # has no such setting; asus-wmi exposes it through sysfs.
+  # has no such setting; asus-wmi exposes it through sysfs. Re-applied after resume and
+  # on every AC plug/unplug: the firmware can reset it. No RemainAfterExit, so each
+  # start really reruns.
   systemd.services.battery-charge-limit = {
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = [
+      "multi-user.target"
+      "post-resume.target"
+    ];
+    after = [ "post-resume.target" ];
     serviceConfig = {
       Type = "oneshot";
-      RemainAfterExit = true;
       ExecStart = "/bin/sh -c 'echo 80 > /sys/class/power_supply/BAT0/charge_control_end_threshold'";
     };
   };
@@ -173,6 +178,7 @@
   # Wake-on-LAN (magic packet) on the dock's USB NIC. Matched by driver, not name: the
   # enp0s13f0u1u4u2 name follows the USB port path and changes if the dock moves port.
   services.udev.extraRules = ''
+    ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="AC0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="battery-charge-limit.service"
     ACTION=="add", SUBSYSTEM=="net", DRIVERS=="r8152", RUN+="${pkgs.ethtool}/bin/ethtool -s $name wol g"
   '';
 

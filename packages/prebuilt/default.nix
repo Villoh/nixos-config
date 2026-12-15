@@ -7,6 +7,7 @@
 # valid `packages.<system>` output).
 pkgs: {
   arca-bin = pkgs.callPackage ./arca/package.nix { };
+  codewhale-bin = pkgs.callPackage ./codewhale/package.nix { };
   aube-bin = pkgs.callPackage ./aube/package.nix { };
   hex-bin = pkgs.callPackage ./hex/package.nix { };
   rustcord-bin = pkgs.callPackage ./rustcord/package.nix { };

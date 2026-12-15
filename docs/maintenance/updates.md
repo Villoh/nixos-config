@@ -98,7 +98,7 @@ those flags, so `nixup update <name>` follows the same rules:
 - `passthru.nixup.versionUrl`: a URL that serves the latest version, for a project whose
   GitHub tags mix release channels (none here now; brave-origin used it while it was out
   of nixpkgs).
-- `passthru.nixup.pinned`: kept where it is on purpose (herdr-agent-icons; hyprgrass, whose
+- `passthru.nixup.pinned`: kept where it is on purpose (hyprgrass, whose
   tag `hl-<version>` must match Hyprland: bump `rev`, `tag` and the hash by hand when a
   Hyprland update fails to load the plugin).
 
@@ -217,7 +217,6 @@ official repo, no host integration and no wish to pin it from the flake.
 | lanzaboote | Flake (NixOS module) | `lanzaboote` input |
 | tunnel-agent | Binary, AppImage | `packages/development/tunnel-agent` |
 | herdr-app, herdr-core | `llm-agents` input | `modules/home/terminals/packages.nix` |
-| herdr-agent-icons | Binary, a single font file | `packages/terminals/herdr-agent-icons` |
 | filen-desktop | nixpkgs | `modules/home/cloud/packages.nix` |
 
 ## Manual Nix profiles

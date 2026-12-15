@@ -17,8 +17,6 @@ in
     superfile
     # SFTP/SCP/FTP/S3 client with two panes in the terminal.
     termscp
-    # Logos of the herdr-agent-usage sidebar; Sheprd maps them via `[sidebar] fallback`.
-    herdr-agent-icons
 
     # Modern workspaces under evaluation; keep the ones that stay and drop the rest.
     warp-terminal

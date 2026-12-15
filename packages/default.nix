@@ -1,7 +1,6 @@
 # Packages that are not in nixpkgs (or run ahead of it). Every one carries
 # `passthru.updateScript`, so `nix-update --flake <name>` bumps version and hashes,
-# except herdr-agent-icons (a single font file pinned to a commit), and hyprgrass and
-# hyprglass (tags that track the Hyprland version).
+# except hyprgrass and hyprglass (tags that track the Hyprland version).
 # Exposed as `packages.<system>.*` and, through `overlays.default`, as `pkgs.<name>`.
 pkgs:
 let
@@ -15,7 +14,6 @@ rec {
   # Linux desktop control MCP server for agents (pi, opencode): not in nixpkgs, static prebuilt.
   computer-use-linux = pkgs.callPackage ./development/computer-use-linux/package.nix { };
   google-sans-flex = pkgs.callPackage ./desktop/google-sans-flex/package.nix { };
-  herdr-agent-icons = pkgs.callPackage ./terminals/herdr-agent-icons/package.nix { };
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.
   # PENDING: cache. Source build, swapped for the prebuilt release (aube-bin) meanwhile.
   # aube = pkgs.callPackage ./development/aube/package.nix { };

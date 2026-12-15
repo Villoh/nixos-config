@@ -7,6 +7,7 @@
       pkgs.fira-code
       pkgs.liberation_ttf
       pkgs.nerd-fonts.jetbrains-mono # kitty and ghostty
+      pkgs.nerd-fonts.symbols-only # Nerd Font icons for apps whose own font has none (Sheprd `fallback`)
       pkgs.google-sans-flex # Dux Shell 2.0's UI font
       pkgs.noto-fonts # GTK's UI font (Noto Sans) and the glyph fallback
       # Real Tahoma and Tahoma Bold (corefonts only has Tahoma Regular), Segoe UI, Consolas,

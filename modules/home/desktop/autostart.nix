@@ -32,6 +32,27 @@ let
   );
 in
 {
+  # The AT-SPI bus starts with IsEnabled=false and Hyprland has no gsettings/GNOME to flip it,
+  # so computer-use-linux would see no UI trees. Toolkits pick the change up at runtime.
+  systemd.user.services.at-spi-enable = {
+    Unit = {
+      Description = "Enable AT-SPI accessibility";
+      Requires = [ "at-spi-dbus-bus.service" ];
+      After = [ "at-spi-dbus-bus.service" ];
+      # The flag lives in the bus, so re-run whenever the bus restarts.
+      PartOf = [ "at-spi-dbus-bus.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true; # PartOf only restarts active units
+      ExecStart = "${pkgs.systemd}/bin/busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true";
+    };
+    Install.WantedBy = [
+      "default.target"
+      "at-spi-dbus-bus.service"
+    ];
+  };
+
   # App-generated autostarts bypass Nix wrappers and lose their runtime environment.
   xdg.configFile = afterDms // {
     "autostart/Handy.desktop" = lib.mkIf (dictation == "handy") {

@@ -12,8 +12,6 @@
     umu-launcher
     protonup-qt
     protonplus
-    # Launcher for the community GTA VI PC ports (packages/gaming); it runs against your own game copy.
-    americas-launcher
     # Same wrapper trick as nixpkgs' programs.steam.protontricks: protontricks
     # runs outside Steam, so it does not see the STEAM_EXTRA_COMPAT_TOOLS_PATHS
     # that only Steam's own wrapper sets (see steam.nix). Without this it fails

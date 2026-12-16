@@ -33,11 +33,11 @@
 # the .flatpak/<id>/xdg-run copies, and this build has no sandbox.
 stdenv.mkDerivation (finalAttrs: {
   pname = "meiro";
-  version = "0.9.3";
+  version = "0.9.4";
 
   src = fetchurl {
     url = "https://github.com/elianiva/meiro/releases/download/desktop-v${finalAttrs.version}/meiro-${finalAttrs.version}-linux-amd64-minimal.tar.gz";
-    hash = "sha256-mITWrTHmsgc/3XD1rNonJNphgzAIcXx8Ed9GVSgf2SA=";
+    hash = "sha256-e0CCEeu7TD9NuGmMFEQij4pLt8mGP7uMkWTzmGIHacE=";
   };
 
   sourceRoot = ".";
@@ -52,9 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out/lib/meiro
     cp -a meiro bin licenses *.png THIRD-PARTY-NOTICES.md $out/lib/meiro/
-    # dmabuf off: on the Intel+NVIDIA hybrid GPU GTK 4 dies with "format + modifier pair is not supported".
     makeWrapper $out/lib/meiro/meiro $out/bin/meiro \
-      --set-default GDK_DISABLE dmabuf \
       --prefix PATH : ${
         lib.makeBinPath [
           ffmpeg-headless

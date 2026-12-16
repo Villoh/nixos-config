@@ -106,6 +106,17 @@ in
     # Linker for `rustup target add x86_64-pc-windows-gnu`. packages/development/mingw-w64-rust.
     mingw-w64-rust
     directx-shader-compiler
+    # pdflatex, with what career-ops' LaTeX CV template needs.
+    (texliveSmall.withPackages (
+      ps: with ps; [
+        preprint # fullpage
+        titlesec
+        marvosym
+        enumitem
+        fancyhdr
+        fontawesome
+      ]
+    ))
     go
     gcc
     gnumake

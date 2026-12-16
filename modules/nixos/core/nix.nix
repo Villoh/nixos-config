@@ -42,6 +42,14 @@
 
   # Allow Pi's prebuilt Linux computer-use helper to run on NixOS.
   programs.nix-ld.enable = true;
+  # Libraries for downloaded Chromium builds (Playwright, agent-browser).
+  programs.nix-ld.libraries = with pkgs; [
+    glib nspr nss atk at-spi2-atk at-spi2-core cups dbus cairo pango gtk3
+    gdk-pixbuf expat alsa-lib systemd libgbm libdrm libglvnd mesa
+    vulkan-loader fontconfig freetype libxkbcommon libxcb libx11
+    libxcomposite libxdamage libxext libxfixes libxrandr libxi libxtst
+    libxcursor libxrender
+  ];
   nixpkgs.config.allowUnfree = true;
 
   # uv's standalone Pythons look for the CA bundle in /etc/ssl/cert.pem (NixOS has no such file),

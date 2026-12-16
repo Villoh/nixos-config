@@ -19,6 +19,12 @@ let
     paths = [ llm-agents.opencode2 ];
     postBuild = "ln -sf $out/bin/opencode2 $out/bin/opencode";
   };
+
+  # Herdr 1 TUI as `herdr-tui` only: Sheprd starts Herdr 1 whenever `herdr` is on PATH.
+  herdr-tui = pkgs.runCommand "herdr-tui" { } ''
+    mkdir -p $out/bin
+    ln -s ${pkgs.herdr}/bin/herdr $out/bin/herdr-tui
+  '';
 in
 {
   home.packages = with pkgs; [
@@ -72,7 +78,7 @@ in
     computer-use-linux # MCP for opencode, binary for pi's @avifen extension
     claude-desktop
     t3code-desktop
-    herdr
+    herdr-tui
     openspec
     spec-kit
     graphify

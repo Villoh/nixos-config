@@ -93,7 +93,7 @@ file, and `passthru.updateScript` says how nix-update finds the next one. nixup 
 those flags, so `nixup update <name>` follows the same rules:
 
 - `--use-github-releases`: published releases instead of tags (google-sans-flex).
-- `--version=unstable`: prereleases count (flectar-mail, serein-bin).
+- `--version=unstable`: prereleases count (flectar-mail, yapfast-bin).
 - `--version-regex`: one tag series out of several (meiro's `desktop-v*`).
 - `passthru.nixup.versionUrl`: a URL that serves the latest version, for a project whose
   GitHub tags mix release channels (none here now; brave-origin used it while it was out
@@ -118,7 +118,7 @@ libraries (nixpkgs 44cddf9, 2026-10-12).
 
 ## Prebuilt releases (`packages/prebuilt/`, temporary)
 
-`arca`, `aube`, `hex`, `serein`, `sheprd`, `strata` and `workmux` are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
+`arca`, `aube`, `hex`, `sheprd`, `strata`, `workmux` and `yapfast` are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
 compile locally (no binary cache yet). They are bumped like the packages above, with
 `nixup update workmux-bin`.
 
@@ -148,13 +148,21 @@ binaries are `kopuz`/`kopuzd` (the old `.deb` nightly used `*-nightly` names and
 `kopuzd-nightly.sock`). The cache only holds some commits: before `nixup update kopuz`, check the
 new head's output in `kopuz.cachix.org`, or it compiles about 2,200 derivations.
 
-`serein-bin` is the nightly Arch package (upstream publishes only pre-releases, tagged
-`v1.0.0-nightly.YYYYMMDD.N`), so it moves with Serein's `main` branch. The Flatpak is
-not an option: its PID namespace makes Serein hand Hyprland a sandbox PID, so the tray hide
-never finds the window. Global shortcuts need a build with ViceVerse-cz/Serein#906; they
-register as `cz.viceverse.serein:toggle-mute` and `:toggle-deafen`. After an update,
-log in again only if the profile moved: the host build keeps its data in
-`~/.local/share/serein`, not in the Flatpak's.
+`yapfast-bin` is the nightly Arch package (upstream publishes only pre-releases, tagged
+`v0.6.0-nightly.YYYYMMDD.N`), used as an archive, so it needs `--version=unstable`. Its global
+shortcuts register as `io.github.yapfast.Yapfast:keybind-<id>`, one per row of Settings >
+Keybinds; keep the rows, their ids would change.
+
+`sunbird` (packages/desktop/sunbird) is Discord Phoenix, Discord's native client, plus the
+Sunbird mod, in an FHS env. Its one version is Sunbird's release: the Discord build is read from
+`web/discord.json` at that tag (the build the loader is tested with), and only the loader keeps
+a hash of its own (`--subpackage loader`). `nixup update sunbird` moves all of it. Do not move
+Discord ahead of Sunbird: the loader finds its hooks by scanning the binary. Phoenix builds
+expire after 14 days; Sunbird's loader turns that off (`patch_build_expiry` in
+`~/.local/share/discord-phoenix/sunbird/launcher.conf`), the banner still shows. Leave its
+"Start on login" and "Auto-update" off: both need the launcher script of the upstream
+installer, which this package replaces. Login start is `autostart/sunbird.desktop` in
+`modules/home/desktop/autostart.nix`.
 
 ## Package formats: flake, binary or Flatpak
 
@@ -189,7 +197,7 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | dux-calendar | nixpkgs module (`programs.dux-calendar`) | yes (`dcal`) | no | nixpkgs |
 | himalaya-tui | yes (482 crates) | no | no | Flake |
 | nixup | yes (own flake) | no | no | Flake |
-| serein | yes (764 derivations; needs a rev with ViceVerse-cz/Serein#906 for global shortcuts) | nightly only (all releases are pre-releases; Arch `pkg.tar.zst`) | yes (own repo), but its PID namespace breaks the tray hide: Serein sends Hyprland its sandbox PID | Binary (nightly) |
+| yapfast | yes (about 10 min measured) | yes (pkg.tar.zst, nightly) | no | Binary |
 | flectar-mail | no (no flake found, not in nixpkgs) | yes (`.deb` 33 MiB with a native binary and `libpdfium`, AppImage, `.rpm`), `packages/communication/flectar-mail` | yes (release bundle), but alpha.7's has no clipboard on Wayland (flectar/mail#108, fixed on main, not released) | Binary (`.deb`), until upstream ships a flake |
 | rustdesk | nixpkgs `rustdesk` is the legacy Sciter UI; `rustdesk-flutter` is the current UI | yes (`.deb`, AppImage) | yes (Flathub) | nixpkgs `rustdesk-flutter` |
 | cherry-studio | nixpkgs 2.2.3 (Electron 45, cached) | ? | yes (Flathub), but its sandbox hides /dev/input and the Hyprland socket the Selection Assistant needs | nixpkgs, wrapped for XWayland |
@@ -207,7 +215,7 @@ official repo, no host integration and no wish to pin it from the flake.
 |---|---|---|
 | ytm-player | Flake | `ytm-player` input |
 | zen-browser | Flake, upstream tarball repackaged (Home Manager module) | `zen-browser` input (`modules/home/desktop/zen.nix`) |
-| helium-browser | Flake, `.deb` repackaged | `helium-browser` input |
+| helium | Binary, upstream `.deb` repackaged | `packages/helium` (`nix-update --flake helium`) |
 | claude-desktop | Flake, official `.deb` repackaged | `llm-agents` input |
 | t3code-desktop | Flake | `llm-agents` input |
 | codex-desktop | Flake (Home Manager module) | `codex-desktop-linux` input |

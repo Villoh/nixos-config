@@ -25,7 +25,7 @@ let
         "Handy"
         "anomaly.hex"
         "zapfast"
-        "serein"
+        "sunbird"
         "tunnelagent"
         "org.kde.kdeconnect.daemon"
       ]
@@ -91,15 +91,15 @@ in
       StartupNotify=false
       Terminal=false
     '';
-    # Serein has no built-in autostart on Linux; `--start-minimized` keeps the window hidden
-    # (it stays reachable from the tray and its global shortcuts keep working).
-    "autostart/serein.desktop".text = ''
+    # Discord Phoenix with the Sunbird mod (packages/desktop/sunbird). Leave Discord's own
+    # "open on startup" off: it writes an entry that bypasses the Nix wrapper and the loader.
+    "autostart/sunbird.desktop".text = ''
       [Desktop Entry]
       Type=Application
       Version=1.0
-      Name=Serein
-      Comment=Start Serein at login
-      Exec=${lib.getExe pkgs.serein-bin} --start-minimized
+      Name=Sunbird
+      Comment=Start Discord Phoenix with Sunbird at login
+      Exec=${lib.getExe pkgs.sunbird} --start-minimized
       StartupNotify=false
       Terminal=false
     '';

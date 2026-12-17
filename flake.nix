@@ -181,16 +181,13 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    # Host build (modules/home/communication/packages.nix): 764 derivations compile locally until
-    # a cache serves them. Needs a rev with #906 (host app ID for global shortcuts). It follows our
-    # nixpkgs so it shares the system's glibc and Mesa (wgpu needs a matching Vulkan stack, as with
-    # hex). Cost: every nixpkgs bump rebuilds it, so the pipeline must rebuild it too. The cache
-    # hits when the pipeline builds `inputs.serein.packages.<system>.serein` from this same lock.
-    # Dropping the follows avoids those rebuilds but risks the glibc/Vulkan mismatch.
-    # PENDING: cache. Off while the modules use serein-bin (packages/prebuilt): uncomment it
+    # Follows our nixpkgs although upstream tests against 25.11: it builds and starts on ours
+    # (glibc 2.44). Its build hardcodes llvmPackages_21; if a nixpkgs bump drops it, go back to
+    # `yapfast.url = "github:yapfast/yapfast";` without follows.
+    # PENDING: cache. Off while the modules use yapfast-bin (packages/prebuilt): uncomment it
     # together with the source-built line next to that package.
-    # serein = {
-    #   url = "github:ViceVerse-cz/Serein";
+    # yapfast = {
+    #   url = "github:yapfast/yapfast";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
@@ -259,7 +256,7 @@
     {
       # Own packages (packages/): overlay for the hosts, plain outputs for nix-update/CI.
       overlays.default = _final: prev: import ./packages prev;
-      # allowUnfree like the hosts: rustcord-bin is PolyForm Noncommercial.
+      # allowUnfree like the hosts: sunbird bundles Discord's unfree client.
       packages.${system} = import ./packages (import nixpkgs {
         inherit system;
         config.allowUnfree = true;

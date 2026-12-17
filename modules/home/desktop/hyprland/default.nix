@@ -42,25 +42,26 @@ let
       mute = shortcut "ALT" "m" "title:^(concord)$";
       deafen = shortcut "ALT" "d" "title:^(concord)$";
     };
-    # RustCord has no CLI and its system-wide keys are Windows only, so Ctrl+Shift+M / D (its
-    # in-app mute and deafen) are forwarded to its window. Needs the window to exist: it does
-    # nothing while RustCord sits in the tray.
-    rustcord = {
-      launch = "rustcord";
-      mute = shortcut "CTRL SHIFT" "m" "class:^(rustcord)$";
-      deafen = shortcut "CTRL SHIFT" "d" "class:^(rustcord)$";
+    # Discord Phoenix (with Sunbird) registers no global shortcuts on Linux, so Ctrl+Shift+M / D
+    # are forwarded to its window. Set those keys in Settings > Keybinds (Toggle Mute and Toggle
+    # Deafen). Needs the window to exist: it does nothing while Discord sits in the tray.
+    sunbird = {
+      launch = "sunbird";
+      mute = shortcut "CTRL SHIFT" "m" "class:^(com.discord.libdiscord)$";
+      deafen = shortcut "CTRL SHIFT" "d" "class:^(com.discord.libdiscord)$";
     };
-    # Serein registers its global shortcuts with the portal under a stable id per action
-    # (see `hyprctl globalshortcuts`); the Nix build needs ViceVerse-cz/Serein#906 for that.
-    serein = {
-      launch = "serein";
+    # Yapfast registers one portal shortcut per keybind created in Settings > Keybinds,
+    # named `keybind-<id>` (see `hyprctl globalshortcuts`). Do not delete and recreate the
+    # rows: the ids would change.
+    yapfast = {
+      launch = "yapfast";
       mute = {
         dsp = "global";
-        args = "cz.viceverse.serein:toggle-mute";
+        args = "io.github.yapfast.Yapfast:keybind-1";
       };
       deafen = {
         dsp = "global";
-        args = "cz.viceverse.serein:toggle-deafen";
+        args = "io.github.yapfast.Yapfast:keybind-2";
       };
     };
   };

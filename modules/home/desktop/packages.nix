@@ -18,6 +18,8 @@ in
     # key. DeepTutor unpacks its Python runtime on first launch and needs nix-ld.
     pkgs.learnharness
     pkgs.deeptutor
+    # Discord Phoenix (official, bundled) with the Sunbird mod. Needs early access on the account.
+    pkgs.sunbird
     # PENDING: cache. Source build, swapped for the prebuilt release meanwhile.
     # inputs.arca.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.arca-bin

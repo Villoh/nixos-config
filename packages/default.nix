@@ -41,6 +41,8 @@ rec {
   learnharness = pkgs.callPackage ./desktop/learnharness/package.nix { };
   # DeepTutor desktop app: prebuilt .deb. Unpacks its own Python/Node runtime on first launch (needs nix-ld).
   deeptutor = pkgs.callPackage ./desktop/deeptutor/package.nix { };
+  # Sunbird (Discord Phoenix client mod) plus the official Discord Phoenix, in an FHS env.
+  sunbird = pkgs.callPackage ./desktop/sunbird/package.nix { };
   # Touchscreen gestures plugin, built against the Hyprland of this nixpkgs.
   hyprgrass = pkgs.callPackage ./desktop/hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.

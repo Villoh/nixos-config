@@ -86,7 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/usr/bin/mechvibes $out/bin/mechvibes
   '';
 
-  passthru.updateScript = nix-update-script { };
+  # v3.5.13 is a tag-only source snapshot; the latest release with Linux assets is v3.5.12.
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Mechanical keyboard and mouse sound simulator";

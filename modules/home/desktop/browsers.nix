@@ -1,8 +1,4 @@
-{
-  inputs,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 let
   # Icon themes (Colloid, Papirus...) ship `brave` but not `brave-origin`, so the
@@ -18,6 +14,6 @@ in
 {
   home.packages = [
     brave-origin
-    inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.helium
+    pkgs.helium
   ];
 }

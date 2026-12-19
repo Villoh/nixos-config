@@ -47,11 +47,11 @@
 # Those binaries run through nix-ld, which the host enables in modules/nixos/core/nix.nix.
 stdenv.mkDerivation (finalAttrs: {
   pname = "deeptutor";
-  version = "1.7.6";
+  version = "1.7.7";
 
   src = fetchurl {
     url = "https://github.com/HKUDS/DeepTutor/releases/download/v${finalAttrs.version}/Open-DeepTutor-Linux-v${finalAttrs.version}.deb";
-    hash = "sha256-D653xXfTD5eyjDdfsieGgfkwOPJH93ulxGjzmt2xMw8=";
+    hash = "sha256-Bld7RyOTfLy9v4jGDTwBa6Go0rHIL7gQdHOfNwBAcIs=";
   };
 
   nativeBuildInputs = [

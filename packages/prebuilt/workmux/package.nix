@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "workmux";
-  version = "0.1.286";
+  version = "0.1.289";
 
   src = fetchurl {
     url = "https://github.com/raine/workmux/releases/download/v${finalAttrs.version}/workmux-linux-amd64.tar.gz";
-    hash = "sha256-anGwbGW5AGnqqsVZJ6ufZfNwm/M5z+BanfYO46R2lA8=";
+    hash = "sha256-3+U58ji5Kpi6iCEpaX3WCHCuQG+PFyF7455IO+bESV4=";
   };
 
   # The tarball holds the bare binary, no top-level folder.

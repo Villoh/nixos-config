@@ -12,16 +12,16 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "computer-use-linux";
-  version = "0.7.68";
+  version = "0.7.72";
 
   srcs = [
     (fetchurl {
       url = "${base}/v${finalAttrs.version}/computer-use-linux-x86_64-unknown-linux-musl";
-      hash = "sha256-y8AdUNG4Gf0GmX+ycCjuUfBxcxEnV0YfktxgKoxrU08=";
+      hash = "sha256-dT9CvOLVpQEkpkQNEn45Sc1tS+aSYkBbAcF59wXiMSc=";
     })
     (fetchurl {
       url = "${base}/v${finalAttrs.version}/computer-use-linux-indicator-x86_64-unknown-linux-musl";
-      hash = "sha256-05uX7n3Krs+JN6AU1SsP5ddJ1zMwRN4ZIBkKlBhX6bQ=";
+      hash = "sha256-eseobMgNcqjz58WWCaMTLXlnqSNLcx6YN9a77QlvB04=";
     })
   ];
 

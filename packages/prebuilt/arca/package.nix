@@ -16,11 +16,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "arca";
-  version = "1.1.0";
+  version = "1.2.0";
 
   src = fetchurl {
     url = "https://github.com/beyondhumane/arca/releases/download/v${finalAttrs.version}/arca-v${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-IXUy5n15hnNPhShsn33CiZvaoOmCobheRiEtluIKuJg=";
+    hash = "sha256-W/1aUx0bgZuxbdNivt/5E20L9hOhW42FqQQCqrU0Fyw=";
   };
 
   # The release tarball ships no icon; the same file the source build installs, at the tag.

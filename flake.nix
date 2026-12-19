@@ -79,7 +79,7 @@
     # Vice (instant-replay game clipper, NixOS module services.vice) on trial next to gsr-ui, see
     # modules/nixos/desktop/default.nix. Third party: review the diff before `nix flake update vice`.
     vice = {
-      url = "github:splitshotz/Vice/v2.19.1";
+      url = "github:splitshotz/Vice/v2.21.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -132,11 +132,6 @@
       };
     };
 
-    helium-browser = {
-      url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     ytm-player = {
       url = "github:peternaame-boop/ytm-player/v2.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -146,7 +141,7 @@
     # No nixpkgs follows on purpose: its CI cache (sonora.cachix.org, see modules/nixos/core/nix.nix)
     # only matches the build against the nixpkgs its own flake.lock pins.
     sonora = {
-      url = "github:sonorahq/sonora/v0.53.0";
+      url = "github:sonorahq/sonora/v0.55.0";
     };
 
     # Kopuz (GPUI), following master: its tags are no use here, nixup would offer the stray v2.0
@@ -203,7 +198,7 @@
 
     # Upstream flake (added after v1.1.1, so tracked on main until a release has it).
     strata = {
-      url = "github:lgse/strata/v1.3.1";
+      url = "github:lgse/strata/v1.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

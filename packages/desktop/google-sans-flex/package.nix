@@ -9,11 +9,11 @@
 # family name ("Google Sans Flex") that Dux Shell 2.0 asks for.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "google-sans-flex";
-  version = "5.000";
+  version = "6.000";
 
   src = fetchzip {
     url = "https://github.com/googlefonts/googlesans-flex/releases/download/v${finalAttrs.version}/GoogleSansFlex-v${finalAttrs.version}.zip";
-    hash = "sha256-NkCK4oZtmkuVuMFnZiVMeJyG0zuy9Ew0sxUQXzA4oKY=";
+    hash = "sha256-kq+svBYy+L+QY3JyAwbkdP9zKQdK+aA1rROoqWbNyGs=";
     stripRoot = false;
   };
 

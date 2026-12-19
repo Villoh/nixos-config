@@ -25,11 +25,11 @@
 # for old WebKitGTK crashes). Override with GDK_BACKEND=x11 if the window misbehaves.
 stdenv.mkDerivation (finalAttrs: {
   pname = "yt-dlp-gui";
-  version = "1.0.0";
+  version = "1.0.1";
 
   src = fetchurl {
     url = "https://github.com/imsyy/yt-dlp-gui/releases/download/v${finalAttrs.version}/YDL.GUI_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-DgScei/IIjP3KHITeZZVBy0js49pChZ+sxXFQIJ8OJ0=";
+    hash = "sha256-8+X6+kIu+rsD8sElJDqlrr9dGVQQT5dgSHdUpRFvHDk=";
   };
 
   nativeBuildInputs = [
@@ -67,7 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
     )
   '';
 
-  passthru.updateScript = nix-update-script { };
+  # The v1.1.0 tag has no Linux binary; v1.0.1 is the latest release with Linux assets.
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Desktop GUI for yt-dlp (Tauri), with yt-dlp and Deno from nixpkgs";

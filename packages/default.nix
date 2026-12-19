@@ -14,6 +14,8 @@ rec {
   # Linux desktop control MCP server for agents (pi, opencode): not in nixpkgs, static prebuilt.
   computer-use-linux = pkgs.callPackage ./development/computer-use-linux/package.nix { };
   google-sans-flex = pkgs.callPackage ./desktop/google-sans-flex/package.nix { };
+  # Helium browser: not in nixpkgs, prebuilt .deb. Replaces the oxcl/nix-flake-helium-browser input.
+  helium = pkgs.callPackage ./helium/package.nix { };
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.
   # PENDING: cache. Source build, swapped for the prebuilt release (aube-bin) meanwhile.
   # aube = pkgs.callPackage ./development/aube/package.nix { };

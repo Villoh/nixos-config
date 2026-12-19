@@ -51,11 +51,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "garlic-transfer";
-  version = "0.4.26";
+  version = "0.4.30";
 
   src = fetchurl {
     url = "https://github.com/earthonion/GarlicTransfer/releases/download/v${finalAttrs.version}/garlic-transfer_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-IE/IFShPmgsz6Ykk2yT1FpWZRBlUu5UsPyqi9+M12h4=";
+    hash = "sha256-c3FS7FuKroH8fQC8qSCFVdvaPaMRVtiBnxZQpnwazpA=";
   };
 
   nativeBuildInputs = [

@@ -33,11 +33,11 @@
 # the .flatpak/<id>/xdg-run copies, and this build has no sandbox.
 stdenv.mkDerivation (finalAttrs: {
   pname = "meiro";
-  version = "0.9.4";
+  version = "0.9.5";
 
   src = fetchurl {
     url = "https://github.com/elianiva/meiro/releases/download/desktop-v${finalAttrs.version}/meiro-${finalAttrs.version}-linux-amd64-minimal.tar.gz";
-    hash = "sha256-e0CCEeu7TD9NuGmMFEQij4pLt8mGP7uMkWTzmGIHacE=";
+    hash = "sha256-yvLPyR2o+MStQM1Kh3G9UUvHApQNSdcxYipKqOVRlww=";
   };
 
   sourceRoot = ".";

@@ -29,11 +29,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sheprd";
-  version = "20261211.129";
+  version = "20261220.350";
 
   src = fetchurl {
     url = "https://github.com/sheprd-labs/sheprd/releases/download/v${finalAttrs.version}/Sheprd-${finalAttrs.version}-x86_64-unknown-linux-gnu.tar.gz";
-    hash = "sha256-FvnTQvEYujNHbZ5eQreg/XovJqDDK1D63nRKxFet0kk=";
+    hash = "sha256-ZaWT/MfgxpgcrfoFovl5LMDGDmdZJauTaF8FUyD7Nss=";
   };
 
   sourceRoot = "Sheprd-${finalAttrs.version}-x86_64-unknown-linux-gnu";

@@ -36,7 +36,7 @@
 # keeps it apart from nixpkgs' unrelated `tern`.
 stdenv.mkDerivation (finalAttrs: {
   pname = "tern-bin";
-  version = "1.0.0";
+  version = "1.0.1";
 
   # The tarball URL embeds a build id that the version does not give, so a fixed-output
   # derivation asks the build service for it. src then depends on version and hash alone,
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
           jq
         ];
         SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-        outputHash = "sha256-2TnacVwsRalZentFTJZXa5iWHPOJ9MnLTRVA/LqrlEM=";
+        outputHash = "sha256-qfRVenGzHYBBJRl0kqe/fIhLm3tZ7EF+lfrjcYFf23E=";
       }
       ''
         url=$(curl -fsS https://build.stencil.so/api/products/tern/versions/${finalAttrs.version}/linux-x86_64 | jq -r .download)

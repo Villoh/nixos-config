@@ -11,11 +11,11 @@
 # waiting for a binary cache is ./package.nix.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "aube";
-  version = "2.12.1";
+  version = "2.13.0";
 
   src = fetchurl {
     url = "https://github.com/aubepkg/aube/releases/download/v${finalAttrs.version}/aube-v${finalAttrs.version}-x86_64-unknown-linux-musl.tar.gz";
-    hash = "sha256-FigzAbvmBGlncH4T2n8nITuBeRMLu6lrHidZswk11Z0=";
+    hash = "sha256-Wl//ohQydrK5UDGdppr2TpIKpc7LeKl28X/AXTGfZWs=";
   };
 
   # The tarball holds the bare binaries, no top-level folder.

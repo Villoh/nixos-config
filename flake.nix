@@ -114,7 +114,7 @@
 
     # Wallpapers of Omarchy's themes: since v4.6 they live in their own repo, not in themes/*/backgrounds.
     omarchy-backgrounds = {
-      url = "github:omacom/omarchy-themes-backgrounds/v2026.12.01";
+      url = "github:omacom/omarchy-themes-backgrounds/v2026.12.21";
       flake = false;
     };
 
@@ -141,7 +141,7 @@
     # No nixpkgs follows on purpose: its CI cache (sonora.cachix.org, see modules/nixos/core/nix.nix)
     # only matches the build against the nixpkgs its own flake.lock pins.
     sonora = {
-      url = "github:sonorahq/sonora/v0.55.0";
+      url = "github:sonorahq/sonora/v0.55.1";
     };
 
     # Kopuz (GPUI), following master: its tags are no use here, nixup would offer the stray v2.0
@@ -198,7 +198,7 @@
 
     # Upstream flake (added after v1.1.1, so tracked on main until a release has it).
     strata = {
-      url = "github:lgse/strata/v1.4.0";
+      url = "github:lgse/strata/v1.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

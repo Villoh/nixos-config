@@ -77,11 +77,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "strata";
-  version = "1.4.0";
+  version = "1.5.0";
 
   src = fetchurl {
     url = "https://github.com/lgse/strata/releases/download/v${finalAttrs.version}/strata-${finalAttrs.version}-x86_64-unknown-linux-gnu.tar.gz";
-    hash = "sha256-OQrKYsm3iwLgoATaQUMVTIAvfAYipHeQBMYP2WnNLqI=";
+    hash = "sha256-JdDVhPIN53dhaHD29qa0vA00f7UWGgmsnLO4K2/a6BM=";
   };
 
   sourceRoot = "strata-${finalAttrs.version}-x86_64-unknown-linux-gnu";

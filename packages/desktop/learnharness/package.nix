@@ -40,11 +40,11 @@
 # 127.0.0.1, so it is only patched, not rebuilt. Data lives under ~/.config/LearnHarness.
 stdenv.mkDerivation (finalAttrs: {
   pname = "learnharness";
-  version = "0.9.2";
+  version = "0.9.3";
 
   src = fetchurl {
     url = "https://github.com/amosblomqvist/learnharness/releases/download/v${finalAttrs.version}/LearnHarness-${finalAttrs.version}-amd64.deb";
-    hash = "sha256-QS0yveINgLhhqurMv6AtFD8DLmzmOjDSNLIYT1wQtmw=";
+    hash = "sha256-4UjMvro2rKmvrr6zx10ZrYuD9imu1ZZR1icUlouPh8Q=";
   };
 
   nativeBuildInputs = [

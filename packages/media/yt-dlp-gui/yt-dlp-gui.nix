@@ -25,11 +25,11 @@
 # for old WebKitGTK crashes). Override with GDK_BACKEND=x11 if the window misbehaves.
 stdenv.mkDerivation (finalAttrs: {
   pname = "yt-dlp-gui";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchurl {
     url = "https://github.com/imsyy/yt-dlp-gui/releases/download/v${finalAttrs.version}/YDL.GUI_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-8+X6+kIu+rsD8sElJDqlrr9dGVQQT5dgSHdUpRFvHDk=";
+    hash = "sha256-y7y2rMFkPMdeEvicFaKGY33rnEnlE0NF5H2dPIRu5nQ=";
   };
 
   nativeBuildInputs = [

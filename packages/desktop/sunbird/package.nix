@@ -43,7 +43,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sunbird";
-  version = "0.8.5";
+  version = "0.8.6";
 
   # Only the two files used, not the whole repository.
   src = fetchFromGitHub {
@@ -54,7 +54,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       "web/discord.json"
       ".github/assets"
     ];
-    hash = "sha256-dfLVsZQtATp1mhbsVhW8J6ZiYgxMsdkK6Az8PW0F0tg=";
+    hash = "sha256-uAlAh+IcvLKk5l2tryTlTLYN1IRMU8DldNxylw3PJlc=";
   };
 
   nativeBuildInputs = [ copyDesktopItems ];
@@ -95,7 +95,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     loader =
       (fetchurl {
         url = "https://github.com/sunbird-tools/sunbird/releases/download/v${finalAttrs.version}/libphoenix-linux-x86_64.so";
-        hash = "sha256-+522ZpQjygPczH8j9DfSxpjMy0Q9ZmVwrRpW7wSUhlg=";
+        hash = "sha256-NNDV0Dnmt3I92mFBPD2C15vSUCPCr8a28zLvREZtxrA=";
       }).overrideAttrs
         { inherit (finalAttrs) version; };
 

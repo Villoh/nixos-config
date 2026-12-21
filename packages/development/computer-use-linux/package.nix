@@ -12,7 +12,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "computer-use-linux";
-  version = "0.7.72";
+  version = "0.7.73";
 
   srcs = [
     (fetchurl {

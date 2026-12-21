@@ -1,41 +1,9 @@
 { lib, pkgs, ... }:
 
-# Tern is a prebuilt, self-updating binary installed by hand in
-# ~/.local/opt/tern (download needs a build.stencil.so login). This only
-# supplies the GUI libraries it needs, scoped to Tern instead of the global
-# programs.nix-ld.libraries. Requires programs.nix-ld.enable.
+# Tern comes from packages/development/tern (prebuilt release, read-only in the store, so its
+# self-updater has nothing to replace: bump the package instead).
 let
-  libs = with pkgs; [
-    libxcb
-    libx11
-    libxcursor
-    libxi
-    libxrandr
-    libxext
-    libxfixes
-    libxrender
-    libxinerama
-    libxkbcommon
-    wayland
-    libglvnd
-    mesa
-    vulkan-loader
-    fontconfig
-    freetype
-    libpulseaudio
-    linux-pam
-    dbus
-  ];
-
-  tern = pkgs.writeShellApplication {
-    name = "tern";
-    # gdbus; zenity draws the confirm-before-close dialog (without it Tern never closes)
-    runtimeInputs = [ pkgs.glib pkgs.zenity ];
-    text = ''
-      export NIX_LD_LIBRARY_PATH=${lib.makeLibraryPath libs}''${NIX_LD_LIBRARY_PATH:+:$NIX_LD_LIBRARY_PATH}
-      exec "$HOME/.local/opt/tern/tern" "$@"
-    '';
-  };
+  tern = pkgs.tern-bin;
 in
 {
   home.packages = [ tern ];

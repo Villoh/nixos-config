@@ -55,4 +55,7 @@ rec {
   sheprd-bin = pkgs.callPackage ./development/sheprd/package.nix { };
   workmux-bin = pkgs.callPackage ./development/workmux/package.nix { };
   yapfast-bin = pkgs.callPackage ./communication/yapfast/package.nix { };
+  # Stencil's Tern terminal: no source build here (needs a pinned nightly), so plain prebuilt.
+  # `-bin` also keeps it apart from nixpkgs' unrelated `tern`.
+  tern-bin = pkgs.callPackage ./development/tern/package.nix { };
 }

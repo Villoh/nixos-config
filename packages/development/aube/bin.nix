@@ -8,7 +8,7 @@
 
 # Upstream's static musl release: nothing to patch. nixpkgs' aube is behind (1.32 when
 # this was written) and its source build is not in cache.nixos.org; the source package
-# waiting for a binary cache is ../../aube.
+# waiting for a binary cache is ./package.nix.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "aube";
   version = "2.12.1";

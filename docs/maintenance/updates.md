@@ -116,9 +116,9 @@ only while the package still lacks the fix and warns once it is there, as was do
 rustdesk-flutter when `cargoSetupHook` started forcing Rust `-sys` crates onto system
 libraries (nixpkgs 44cddf9, 2026-10-12).
 
-## Prebuilt releases (`packages/prebuilt/`, temporary)
+## Prebuilt releases (`-bin` packages, temporary)
 
-`arca`, `aube`, `hex`, `sheprd`, `strata`, `workmux` and `yapfast` are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
+`arca`, `aube`, `hex`, `sheprd`, `strata`, `workmux` and `yapfast` (they live in `packages/<category>/` with the rest) are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
 compile locally (no binary cache yet). They are bumped like the packages above, with
 `nixup update workmux-bin`.
 
@@ -126,10 +126,9 @@ Each module line that uses one carries a `PENDING: cache` comment next to the or
 source-built line, and the matching flake input is commented out in `flake.nix` with the same
 note, so it is not in `flake.lock`. To go back to a source build, uncomment both. `aube` also has a source package (`packages/development/aube`,
 copied from nixpkgs, which runs behind upstream), commented out in
-`packages/default.nix` until then. `hex` is swapped in the overlay, so `pkgs.hex`
+`packages/default.nix` until then (its prebuilt is `packages/development/aube/bin.nix`). `hex` is swapped in the overlay, so `pkgs.hex`
 keeps working; the modules use the other `-bin` packages by their own name.
-Once a binary cache serves the source builds, revert those lines and delete
-`packages/prebuilt/`.
+Once a binary cache serves the source builds, revert those lines and delete the `-bin` packages.
 
 `strata-bin` has no RAR support (the official release omits UnRAR) and is built for Arch: it
 finds ffmpeg, ffmpegthumbnailer, imagemagick, bubblewrap and the other helpers only in system

@@ -85,7 +85,7 @@
             --replace-fail '"''${NANOPB_GENERATOR_PY}"' '"${prev.nanopb}/bin/.nanopb_generator.py-wrapped"'
         '';
       });
-      # PENDING: cache. hex is the prebuilt release (packages/prebuilt) meanwhile; the source
+      # PENDING: cache. hex is the prebuilt release (packages/*) meanwhile; the source
       # build below is kept for when a binary cache serves it.
       hex = final.hex-bin;
       # Upstream's Russian i18n test fails on a missing macOS string at this rev; skip checks.

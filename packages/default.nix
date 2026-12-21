@@ -3,10 +3,6 @@
 # except hyprgrass and hyprglass (tags that track the Hyprland version).
 # Exposed as `packages.<system>.*` and, through `overlays.default`, as `pkgs.<name>`.
 pkgs:
-let
-  # TEMPORARY prebuilt releases, see prebuilt/default.nix.
-  prebuilt = import ./prebuilt pkgs;
-in
 rec {
   flectar-mail = pkgs.callPackage ./communication/flectar-mail/package.nix { };
   mailcraft = pkgs.callPackage ./communication/mailcraft/package.nix { };
@@ -19,6 +15,7 @@ rec {
   # Shadows nixpkgs' aube on purpose: nixpkgs runs behind upstream.
   # PENDING: cache. Source build, swapped for the prebuilt release (aube-bin) meanwhile.
   # aube = pkgs.callPackage ./development/aube/package.nix { };
+  aube-bin = pkgs.callPackage ./development/aube/bin.nix { };
   # Music player under evaluation: prebuilt release, upstream ships no flake.
   meiro = pkgs.callPackage ./media/meiro/package.nix { };
   # Keyboard sound simulator: not in nixpkgs, prebuilt .deb (needs the `input` group).
@@ -49,5 +46,13 @@ rec {
   hyprgrass = pkgs.callPackage ./desktop/hyprgrass/package.nix { };
   # Liquid Glass plugin, built against the Hyprland of this nixpkgs.
   hyprglass = pkgs.callPackage ./desktop/hyprglass/package.nix { };
+  # Prebuilt upstream Linux releases (`-bin`) of apps whose source builds compile locally, no
+  # binary cache yet. TEMPORARY: see docs/maintenance/updates.md, "Prebuilt releases".
+  arca-bin = pkgs.callPackage ./desktop/arca/package.nix { };
+  hex-bin = pkgs.callPackage ./desktop/hex/package.nix { };
+  strata-bin = pkgs.callPackage ./desktop/strata/package.nix { };
+  codewhale-bin = pkgs.callPackage ./development/codewhale/package.nix { };
+  sheprd-bin = pkgs.callPackage ./development/sheprd/package.nix { };
+  workmux-bin = pkgs.callPackage ./development/workmux/package.nix { };
+  yapfast-bin = pkgs.callPackage ./communication/yapfast/package.nix { };
 }
-// prebuilt

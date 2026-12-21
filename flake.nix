@@ -169,7 +169,7 @@
 
     # Local voice dictation. Must follow our nixpkgs: its own pinned glibc can be older than the
     # graphics drivers need, and the window then finds no Vulkan adapter.
-    # PENDING: cache. Off while the modules use hex-bin (packages/prebuilt): uncomment it
+    # PENDING: cache. Off while the modules use hex-bin (packages/*): uncomment it
     # together with the source-built line next to that package.
     # hex = {
     #   url = "github:anomalyco/hex";
@@ -179,7 +179,7 @@
     # Follows our nixpkgs although upstream tests against 25.11: it builds and starts on ours
     # (glibc 2.44). Its build hardcodes llvmPackages_21; if a nixpkgs bump drops it, go back to
     # `yapfast.url = "github:yapfast/yapfast";` without follows.
-    # PENDING: cache. Off while the modules use yapfast-bin (packages/prebuilt): uncomment it
+    # PENDING: cache. Off while the modules use yapfast-bin (packages/*): uncomment it
     # together with the source-built line next to that package.
     # yapfast = {
     #   url = "github:yapfast/yapfast";
@@ -188,7 +188,7 @@
 
     # Builds from source with the toolchain its rust-toolchain.toml pins, so it keeps its own
     # nixpkgs: a nixpkgs bump here does not recompile it, only a new Sheprd commit does.
-    # PENDING: cache. Off while the modules use sheprd-bin (packages/prebuilt): uncomment it
+    # PENDING: cache. Off while the modules use sheprd-bin (packages/*): uncomment it
     # together with the source-built line next to that package.
     # sheprd.url = "github:sheprd-labs/sheprd";
 
@@ -220,7 +220,7 @@
       url = "github:numtide/llm-agents.nix";
     };
 
-    # PENDING: cache. Off while the modules use arca-bin (packages/prebuilt): uncomment it
+    # PENDING: cache. Off while the modules use arca-bin (packages/*): uncomment it
     # together with the source-built line next to that package.
     # arca = {
     #   url = "github:beyondhumane/arca";
@@ -234,7 +234,7 @@
     };
 
     # Git worktrees plus agent status in tmux; not in nixpkgs, upstream ships a flake.
-    # PENDING: cache. Off while the modules use workmux-bin (packages/prebuilt): uncomment it
+    # PENDING: cache. Off while the modules use workmux-bin (packages/*): uncomment it
     # together with the source-built line next to that package.
     # workmux = {
     #   url = "github:raine/workmux";

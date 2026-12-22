@@ -19,8 +19,6 @@ in
     # Aeri (YouTube Music, egui): prebuilt release (packages/media/aeri), its flake has no cache.
     pkgs.aeri-bin
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora
-    # Source build served by kopuz.cachix.org (modules/nixos/core/nix.nix).
-    inputs.kopuz.packages.${pkgs.stdenv.hostPlatform.system}.kopuz
     # Affinity on Wine; needs the Serif installer from archive.org, fetched at build time.
     affinity
     # Native Rust image editor (PSD/PSB); photocraft-cli also serves MCP (photocraft-cli mcp).
@@ -34,7 +32,6 @@ in
     pkgs.soundcraft
     # Keyboard sound simulator (packages/media/mechvibes); needs the `input` group (users/mikel).
     pkgs.mechvibes
-    pkgs.meiro
     pkgs.imv
     pkgs.mpv
     pkgs.wf-recorder

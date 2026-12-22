@@ -137,22 +137,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Music players under evaluation; both ship their own flake.
+    # Music player; ships its own flake.
     # No nixpkgs follows on purpose: its CI cache (sonora.cachix.org, see modules/nixos/core/nix.nix)
     # only matches the build against the nixpkgs its own flake.lock pins.
     sonora = {
       url = "github:sonorahq/sonora/v0.55.1";
-    };
-
-    # Kopuz (GPUI), following master: its tags are no use here, nixup would offer the stray v2.0
-    # tag. No nixpkgs follows on purpose: its Cachix cache (kopuz.cachix.org, see
-    # modules/nixos/core/nix.nix) only holds the build against the nixpkgs its own flake.lock pins,
-    # and only for some commits. Before `nixup update kopuz`, check that the new head is cached
-    # (narinfo of the kopuz output at kopuz.cachix.org), or it compiles about 2,200 derivations.
-    # Fetched as git with submodules, not as `github:`: its CI builds from a checkout, so the
-    # `github:` tarball (no apps/ submodules) gives other store paths and never hits that cache.
-    kopuz = {
-      url = "git+https://github.com/Kopuz-org/kopuz?submodules=1";
     };
 
     # Affinity v3 on Wine. No nixpkgs follows on purpose: cache.forall.systems (see

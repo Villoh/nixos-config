@@ -347,12 +347,12 @@ The eGPU is meant for monitors, games and LLMs, so it is Hyprland's primary rend
 
 ### Binary caches before the first build
 
-`modules/nixos/core/nix.nix` trusts three Cachix caches (`sonora`, `kopuz`, `handy-computer`), so
+`modules/nixos/core/nix.nix` trusts two Cachix caches (`sonora`, `handy-computer`), so
 their packages are downloaded instead of compiled. That file only applies **after** this
 configuration is active, so the first build, on the installer's system, would use only
 `cache.nixos.org`. A dry run of the `zenbook` build against an empty store counted 5035
-derivations to build without them and 969 with them, for about 12 GiB to download either way.
-Compiling `kopuz` alone is about 2200 derivations.
+derivations to build without them and 969 with them, for about 12 GiB to download either way
+(counted when `kopuz`, since removed, was still installed).
 
 Put them in the installer's own configuration first. Keep the values identical to
 `modules/nixos/core/nix.nix` (that file is the source of truth). Add to `/etc/nixos/configuration.nix`:
@@ -361,12 +361,10 @@ Put them in the installer's own configuration first. Keep the values identical t
 nix.settings = {
   extra-substituters = [
     "https://sonora.cachix.org"
-    "https://kopuz.cachix.org"
     "https://handy-computer.cachix.org"
   ];
   extra-trusted-public-keys = [
     "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
-    "kopuz.cachix.org-1:J2X3AnAYhKTJW5S3aCLoA1ckonQXVNZMQvhZA0YAufw="
     "handy-computer.cachix.org-1:Sihzctn6DC0CJM5QeL+9nBEL3CL8c33m777C+eIv748="
   ];
 };
@@ -383,9 +381,10 @@ restriction applies to `~/.config/nix/nix.conf` and to a flake's `nixConfig`. Ru
 `sudo` would work, but then root fetches the private `git+ssh` input and needs its own SSH agent
 access and `known_hosts`. Editing `/etc/nixos/configuration.nix` is the simplest.
 
-In that dry run, with the caches `kopuz` and `handy` no longer appear among the derivations to
-build, but some of `sonora` still does (`sonora-deps`, `sonora-alsa-plugins`, a git crate), so its
-cache does not seem to cover all of it. It is an estimate, not a measurement.
+Rechecked on 2026-12-22 with an empty store (`nix build --dry-run --store /tmp/x` on `zenbook`,
+with the `sonora` cache added): `sonora` (the package, `sonora-alsa-plugins` and
+`sonora-soloist`) is fetched from `sonora.cachix.org`. `handy` was not rechecked. The derivation
+counts above come from the earlier dry run.
 
 ### Build
 
@@ -395,7 +394,7 @@ git diff
 nh os build . -H zenbook
 ```
 
-Expect a long first build: about 12 GiB to download plus some local compilation (NVIDIA, `sonora`,
+Expect a long first build: about 12 GiB to download plus some local compilation (NVIDIA,
 `xwayland`, `dux-shell`, the Windows fonts, which are extracted in a VM). Stopping it with `Ctrl-C`
 is safe: finished derivations stay in the store and the next run resumes.
 

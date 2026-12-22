@@ -138,14 +138,15 @@ switches that stay on. Reverting to the source build means restoring the `callPa
 `modules/home/desktop/packages.nix` and `modules/nixos/desktop/portals.nix` and removing the
 helpers.
 
-`kopuz` and `handy` are not in this folder: their upstream flakes now have a Cachix cache
-(`kopuz.cachix.org`, `handy-computer.cachix.org`, trusted in `modules/nixos/core/nix.nix`), so
-they are flake inputs again, without `nixpkgs.follows` (the cache only matches the nixpkgs their
-own `flake.lock` pins). Kopuz is
-the GPUI app, following `master` (its tags are no use: nixup would offer the stray `v2.0`). Its
-binaries are `kopuz`/`kopuzd` (the old `.deb` nightly used `*-nightly` names and
-`kopuzd-nightly.sock`). The cache only holds some commits: before `nixup update kopuz`, check the
-new head's output in `kopuz.cachix.org`, or it compiles about 2,200 derivations.
+`handy` is not in this folder: its upstream flake now has a Cachix cache
+(`handy-computer.cachix.org`, trusted in `modules/nixos/core/nix.nix`), so it is a flake input
+again, without `nixpkgs.follows` (the cache only matches the nixpkgs its own `flake.lock` pins).
+
+Kopuz was a flake input (GPUI, following `master`, cache at `kopuz.cachix.org`) until
+2026-12-22. It was removed because it is not used: the cache only holds some commits and the
+locked one was missing, so it compiled on an empty store. To bring it back, check the new head's
+output in `kopuz.cachix.org` first. Meiro was also dropped from the home packages, but
+`packages/media/meiro` is kept.
 
 `yapfast-bin` is the nightly Arch package (upstream publishes only pre-releases, tagged
 `v0.6.0-nightly.YYYYMMDD.N`), used as an archive, so it needs `--version=unstable`. Its global
@@ -189,9 +190,9 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | handy | yes (own flake, handy-computer.cachix.org) | yes (.deb) | no | Flake (cached) |
 | wealthfolio | nixpkgs (cached, one patch behind upstream) | yes (.deb) | no | nixpkgs |
 | aube | nixpkgs (1.32, behind), and `packages/development/aube` (2.10, builds with 4 sandbox tests skipped) | yes (static musl tar.gz) | no | Binary |
-| kopuz | yes (about 2,200 derivations) | nightly only (GPUI, same commit as the lock); the stable release is the legacy WebKit app | Flathub 0.67.1 is the legacy Dioxus app (`dx build`), not GPUI | Flake (cached, master) |
+| kopuz | yes (about 2,200 derivations) | nightly only (GPUI, same commit as the lock); the stable release is the legacy WebKit app | Flathub 0.67.1 is the legacy Dioxus app (`dx build`), not GPUI | Flake (cached, master); removed 2026-12-22, not used |
 | sonora | yes (`sonora-src`) | yes, `sonora-bin` in the same flake | yes (official repo) | Flake, binary output |
-| meiro | no (Bazel) | yes (minimal tarball, `packages/media/meiro`; ffmpeg, yt-dlp and Node from nixpkgs) | yes (release bundle; sign-in needs `--talk-name=org.freedesktop.Flatpak`) | Binary |
+| meiro | no (Bazel) | yes (minimal tarball, `packages/media/meiro`; ffmpeg, yt-dlp and Node from nixpkgs) | yes (release bundle; sign-in needs `--talk-name=org.freedesktop.Flatpak`) | Binary; no longer installed, package kept |
 | strata | yes (442 crates, `rarSupport = true`) | yes (tar.gz), but the official release omits non-free UnRAR and embeds no Nix store paths | no | Binary (no RAR); its helpers are in `environment.systemPackages` |
 | dux-calendar | nixpkgs module (`programs.dux-calendar`) | yes (`dcal`) | no | nixpkgs |
 | himalaya-tui | yes (482 crates) | no | no | Flake |

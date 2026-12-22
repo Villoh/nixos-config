@@ -225,7 +225,7 @@ let
     (exec "SUPER + SHIFT + Z" "WhatsApp (ZapFast)" "zapfast")
     (exec "SUPER + SHIFT + ALT + G" "WhatsApp (ZapFast)" "zapfast")
     # YouTube Music; Omarchy's music key (SUPER+SHIFT+M) is mail here.
-    (exec "SUPER + SHIFT + Y" "Music (Meiro)" (launch "meiro"))
+    (exec "SUPER + SHIFT + Y" "Music (Aeri)" (launch "ytm-rs"))
     # V for vault; Omarchy's SUPER+SHIFT+/ stays the DMS cheatsheet.
     (exec "SUPER + SHIFT + V" "Password manager (Bitwarden)" (launch "bitwarden"))
     (exec "SUPER + SHIFT + D" "Discord" discord.launch)

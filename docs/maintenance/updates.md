@@ -199,6 +199,8 @@ configuration installs today. Release availability was checked on 2026-11-08.
 | nixup | yes (own flake) | no | no | Flake |
 | yapfast | yes (about 10 min measured) | yes (pkg.tar.zst, nightly) | no | Binary |
 | flectar-mail | no (no flake found, not in nixpkgs) | yes (`.deb` 33 MiB with a native binary and `libpdfium`, AppImage, `.rpm`), `packages/communication/flectar-mail` | yes (release bundle), but alpha.7's has no clipboard on Wayland (flectar/mail#108, fixed on main, not released) | Binary (`.deb`), until upstream ships a flake |
+| nimbra | no (GPUI plus WPE WebKit, not tried) | yes (tarball with its own WPE WebKit, `.deb`, `.rpm`, AppImage), `packages/communication/nimbra` | no | Binary (tarball), on trial; its self-updater cannot write to the store |
+| penguin-mail | yes (579 crates, about 5 min; upstream's `packaging/nix`, `packaging-nix` feature) | yes (tarball, `.deb`, `.rpm`, AppImage, Flatpak), but the Nix build has no self-update | yes (own repository, not Flathub) | Source via `packages/communication/penguin-mail`, on trial; bump `tag` and hash by hand |
 | rustdesk | nixpkgs `rustdesk` is the legacy Sciter UI; `rustdesk-flutter` is the current UI | yes (`.deb`, AppImage) | yes (Flathub) | nixpkgs `rustdesk-flutter` |
 | cherry-studio | nixpkgs 2.2.3 (Electron 45, cached) | ? | yes (Flathub), but its sandbox hides /dev/input and the Hyprland socket the Selection Assistant needs | nixpkgs, wrapped for XWayland |
 

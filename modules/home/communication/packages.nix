@@ -51,5 +51,9 @@
     flectar-mail
     # Native .deb (beta, Microsoft accounts first); upstream ships no flake.
     mailcraft
+    # Mail clients on trial. Nimbra: prebuilt tarball (alpha), turn its updater off in Settings.
+    # Penguin Mail: built from source with upstream's Nix package (about 5 min, no cache).
+    nimbra
+    penguin-mail
   ];
 }

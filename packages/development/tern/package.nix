@@ -87,11 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # gdbus; zenity draws the confirm-before-close dialog (without it Tern never closes).
+  # STENCIL_GPU: 1.0.1 draws on the Intel iGPU of hybrid laptops and shows a black window.
   installPhase = ''
     runHook preInstall
     install -Dm755 tern $out/bin/tern
     install -Dm644 LICENSE THIRD-PARTY-NOTICES.txt -t $out/share/doc/tern-bin
-    wrapProgram $out/bin/tern --prefix PATH : ${
+    wrapProgram $out/bin/tern --set-default STENCIL_GPU high-performance --prefix PATH : ${
       lib.makeBinPath [
         glib
         zenity

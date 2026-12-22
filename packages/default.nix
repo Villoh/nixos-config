@@ -54,6 +54,8 @@ rec {
   codewhale-bin = pkgs.callPackage ./development/codewhale/package.nix { };
   sheprd-bin = pkgs.callPackage ./development/sheprd/package.nix { };
   workmux-bin = pkgs.callPackage ./development/workmux/package.nix { };
+  # Aeri (YouTube Music client): upstream's flake has no cache. Repo and binary are still ytm-rs.
+  aeri-bin = pkgs.callPackage ./media/aeri/package.nix { };
   yapfast-bin = pkgs.callPackage ./communication/yapfast/package.nix { };
   # Stencil's Tern terminal: no source build here (needs a pinned nightly), so plain prebuilt.
   # `-bin` also keeps it apart from nixpkgs' unrelated `tern`.

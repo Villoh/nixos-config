@@ -16,6 +16,8 @@ in
 
   home.packages = [
     inputs.ytm-player.packages.${pkgs.stdenv.hostPlatform.system}.ytm-player-full
+    # Aeri (YouTube Music, egui): prebuilt release (packages/media/aeri), its flake has no cache.
+    pkgs.aeri-bin
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora
     # Source build served by kopuz.cachix.org (modules/nixos/core/nix.nix).
     inputs.kopuz.packages.${pkgs.stdenv.hostPlatform.system}.kopuz

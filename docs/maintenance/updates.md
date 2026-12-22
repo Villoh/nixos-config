@@ -118,7 +118,7 @@ libraries (nixpkgs 44cddf9, 2026-10-12).
 
 ## Prebuilt releases (`-bin` packages, temporary)
 
-`arca`, `aube`, `hex`, `sheprd`, `strata`, `workmux` and `yapfast` (they live in `packages/<category>/` with the rest) are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
+`aeri`, `arca`, `aube`, `hex`, `sheprd`, `strata`, `workmux` and `yapfast` (they live in `packages/<category>/` with the rest) are upstream's prebuilt Linux releases, named `<name>-bin`, because their source builds
 compile locally (no binary cache yet). They are bumped like the packages above, with
 `nixup update workmux-bin`.
 
@@ -215,6 +215,7 @@ official repo, no host integration and no wish to pin it from the flake.
 | ytm-player | Flake | `ytm-player` input |
 | zen-browser | Flake, upstream tarball repackaged (Home Manager module) | `zen-browser` input (`modules/home/desktop/zen.nix`) |
 | helium | Binary, upstream `.deb` repackaged | `packages/helium` (`nix-update --flake helium`) |
+| Aeri (ytm-rs) | Binary, upstream release (its flake has no cache) | `packages/media/aeri` (`nix-update --flake aeri-bin`) |
 | claude-desktop | Flake, official `.deb` repackaged | `llm-agents` input |
 | t3code-desktop | Flake | `llm-agents` input |
 | codex-desktop | Flake (Home Manager module) | `codex-desktop-linux` input |

@@ -311,6 +311,16 @@ hl.window_rule({
   move = { "monitor_w * 0.5 - 190", "monitor_h * 0.5 - 320" },
 })
 
+-- Aeri's mini player (Ctrl+M) shrinks the window by asking for a smaller size, which Hyprland
+-- ignores on a tiled window (its log shows "mini player ... (timed out)"). Floating, it honours
+-- the request. Cost: the main window floats too. shortcut: 1200x780 is Aeri's default size.
+hl.window_rule({
+  match = { class = "^ytm-rs$" },
+  float = true,
+  size = { 1200, 780 },
+  move = { "monitor_w * 0.5 - 600", "monitor_h * 0.5 - 390" },
+})
+
 -- Mechvibes is laid out as a narrow, phone-like window; tiled it fills the screen with a
 -- stretched column or leaves a hole beside it. shortcut: 520x900 is a guess at a comfortable
 -- size, adjust after the first run.

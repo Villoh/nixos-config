@@ -8,7 +8,6 @@ rec {
   # Mail clients on trial: not installed by any module, try with `nix run .#<name>`.
   nimbra = pkgs.callPackage ./communication/nimbra/package.nix { };
   penguin-mail = pkgs.callPackage ./communication/penguin-mail/package.nix { };
-  mailcraft = pkgs.callPackage ./communication/mailcraft/package.nix { };
   tunnel-agent = pkgs.callPackage ./development/tunnel-agent/package.nix { };
   # Linux desktop control MCP server for agents (pi, opencode): not in nixpkgs, static prebuilt.
   computer-use-linux = pkgs.callPackage ./development/computer-use-linux/package.nix { };

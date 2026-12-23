@@ -312,14 +312,25 @@ hl.window_rule({
 })
 
 -- Aeri's mini player (Ctrl+M) shrinks the window by asking for a smaller size, which Hyprland
--- ignores on a tiled window (its log shows "mini player ... (timed out)"). Floating, it honours
--- the request. Cost: the main window floats too. shortcut: 1200x780 is Aeri's default size.
-hl.window_rule({
-  match = { class = "^ytm-rs$" },
-  float = true,
-  size = { 1200, 780 },
-  move = { "monitor_w * 0.5 - 600", "monitor_h * 0.5 - 390" },
-})
+-- ignores on a tiled window (its log shows "mini player ... (timed out)"). So Ctrl+M (still
+-- delivered to Aeri) floats the window at once, and shortly after tiles it back if it ended up
+-- big (leaving the mini player). shortcut: only Ctrl+M is caught, not the mini player button or
+-- auto-mini; 300 px is the height cut between the mini strip (~112) and the full window.
+hl.bind("CTRL + M", function()
+  local w = hl.get_active_window()
+  if not w or w.class ~= "ytm-rs" then return end
+  local window = "address:" .. w.address
+  if not w.floating then
+    hl.dispatch(hl.dsp.window.float({ window = window, action = "on" }))
+  end
+  hl.timer(function()
+    for _, c in ipairs(hl.get_windows({ class = "ytm-rs" })) do
+      if c.address == w.address and c.size.y > 300 then
+        hl.dispatch(hl.dsp.window.float({ window = window, action = "off" }))
+      end
+    end
+  end, { timeout = 500, type = "oneshot" })
+end, { non_consuming = true, description = "Aeri mini player: float while mini, tile when full" })
 
 -- Mechvibes is laid out as a narrow, phone-like window; tiled it fills the screen with a
 -- stretched column or leaves a hole beside it. shortcut: 520x900 is a guess at a comfortable

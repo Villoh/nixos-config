@@ -13,6 +13,9 @@ in
   # JDownloader is not in nixpkgs. It is the one with a VikingFile extractor (Varia, KGet and Gopeed
   # only fetch direct links). Needs the nix-flatpak import in ../communication/packages.nix.
   services.flatpak.packages = [ "org.jdownloader.JDownloader" ];
+  # Java AWT draws a blank window under Hyprland (non-reparenting WM) without this.
+  services.flatpak.overrides.settings."org.jdownloader.JDownloader".Environment._JAVA_AWT_WM_NONREPARENTING =
+    "1";
 
   home.packages = [
     inputs.ytm-player.packages.${pkgs.stdenv.hostPlatform.system}.ytm-player-full

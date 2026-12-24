@@ -173,6 +173,16 @@
     fi
   '';
 
+  # The greeter's Hyprland does not go through uwsm, so it never read the file above: it
+  # rendered on the boot GPU (Intel) and copied every 4K frame to the eGPU monitors over
+  # Thunderbolt (lag). Same order here, with hl.env (Hyprland wiki: set before the display
+  # server initializes). greetd does not pass its own environment to the session, so
+  # systemd.services.greetd.environment does nothing. dms-greeter is in `video`, which owns
+  # both cards.
+  services.displayManager.dux-greeter.compositor.customConfig = lib.mkBefore ''
+    hl.env("AQ_DRM_DEVICES", "/dev/dri/egpu:/dev/dri/igpu")
+  '';
+
   # Run one program on the eGPU: nvidia-offload <program>. Same variables as
   # NVIDIA's PRIME render offload README and the Arch wiki. Only needed when the
   # session variables above are not set (eGPU attached after login).

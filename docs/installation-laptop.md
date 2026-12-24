@@ -306,7 +306,9 @@ The eGPU is meant for monitors, games and LLMs, so it is Hyprland's primary rend
 - `/dev/dri/igpu` and `/dev/dri/egpu` are udev aliases matched by vendor and class, so no bus
   ID is needed. `AQ_DRM_DEVICES=egpu:igpu` in `/etc/xdg/uwsm/env-hyprland` makes the first
   available card the primary renderer: the eGPU if it is attached when you log in, otherwise
-  the iGPU. Attach it before logging in; attaching it later is untested.
+  the iGPU. Attach it before logging in; attaching it later is untested. The greeter does not
+  read that file (no uwsm), so the same order is set with `hl.env` in the greeter's
+  `compositor.customConfig`; without it the greeter rendered on the iGPU and lagged on 4K.
 - Hyprland's primary GPU does not decide where a game renders: Vulkan and GL choose their
   own device. If the eGPU is attached at login, `env-hyprland` exports the NVIDIA offload
   variables for the whole session, so games and other programs need no wrapper. Without the
